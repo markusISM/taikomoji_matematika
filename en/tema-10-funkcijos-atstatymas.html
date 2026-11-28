@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recovering a Function · Applied Mathematics</title>
+<meta name="description" content="Recovering a function from its rate of change: the initial condition, integrating the rate of change and finding the constant, values at a given time, the time when a level is reached, the largest value. Examples and practice problems.">
+<meta name="theme-color" content="#001a52">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="lt" href="../lt/tema-10-funkcijos-atstatymas.html">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/style.css?v=104">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/site.js?v=104"></script>
+</head>
+<body data-page="m102">
+<noscript><p class="noscript">Please enable JavaScript for this website to work.</p></noscript>
+<header id="site-header" class="site-header"></header>
+
+<main id="main" class="wrap">
+  <nav id="crumbs" class="crumbs"></nav>
+
+  <header class="page-head">
+    <span class="eyebrow">Topic 10 · Applications · Section 2</span>
+    <h1>Recovering a Function</h1>
+    <p class="lead">In this section a function that describes how the number of customers, the sales, the price, the value of an asset or the output changes is recovered by integration, when the rate of change of this quantity and one of its values are known.</p>
+    <ul class="jump">
+      <li><a href="#tempas">Rate of change</a></li>
+      <li><a href="#salyga">Initial condition</a></li>
+      <li><a href="#eiga">How to solve</a></li>
+      <li><a href="#pavyzdziai">Examples</a></li>
+      <li><a href="#savarankiskai">Practice</a></li>
+    </ul>
+  </header>
+
+  <!-- ============ 1. THE RATE OF CHANGE ============ -->
+  <section class="section" id="tempas" aria-labelledby="h-rate">
+    <h2 id="h-rate">The rate of change and the recovered function</h2>
+    <article class="card">
+      <p>In the <a href="tema-10-ribine-analize.html">marginal analysis section</a> the revenue, total cost and profit functions were recovered by integrating the marginal functions. The same method can be used for the number of customers, the sales, the price, the value of an asset or the output. If we know the <strong>rate of change</strong> of a quantity and at least one of its values, the function that describes how the quantity changes can be recovered by integration.</p>
+      <p>A quantity \(f(t)\) depends on time \(t\) or on another variable, for example the quantity \(x\). Its derivative \(f'(t)\) shows how fast this quantity changes (see the <a href="tema-6-pokyciu-analize.html">change analysis of Topic 6</a>). The rate of change is given per unit of \(t\), for example per week, per month or per year. On the intervals where \(f'(t) &gt; 0\), the quantity increases, and where \(f'(t) &lt; 0\), it decreases. The function \(f(t)\) is an antiderivative of its derivative:</p>
+      <div class="formula">\[ f(t) = \int f'(t)\, dt = F(t) + C \]</div>
+      <p>The units of the rate of change show the units of the quantity. If \(p'(t)\) is measured in euros per month, then \(p(t)\) is measured in euros.</p>
+      <p>The integrals are found by the methods of the <a href="tema-10.html#skaiciavimas">calculating integrals</a> sections: the basic formulas, the useful formulas or substitution.</p>
+    </article>
+  </section>
+
+  <!-- ============ 2. THE INITIAL CONDITION ============ -->
+  <section class="section" id="salyga" aria-labelledby="h-init">
+    <h2 id="h-init">The initial condition</h2>
+    <article class="card">
+      <p>An indefinite integral gives a family of functions. To find the actual function, one of its values has to be known: \(f(t_0) = y_0\). This is the <strong>initial condition</strong> – in the same way as the <a href="tema-10.html#atskiroji">particular antiderivative</a> is found. In the marginal analysis section it was given by the fixed costs at \(x = 0\). However, the value of the function may be known at any point. The initial condition is read from the text of the problem:</p>
+      <div class="tbl-wrap">
+        <table class="vtable compact">
+          <thead>
+            <tr><th scope="col">The text of the problem</th><th scope="col">The initial condition</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>“The club currently has 200 members” (\(t\) months from now)</td><td>\(N(0) = 200\)</td></tr>
+            <tr><td>“In 2023 the price was 2.274 thousand euros” (\(t\) years after 2020)</td><td>\(p(3) = 2.274\)</td></tr>
+            <tr><td>“With an investment of 16 thousand euros, the output is 2&nbsp;600 units”</td><td>\(Q(16) = 2600\)</td></tr>
+            <tr><td>“At the price of 200 euros, no headphones are demanded”</td><td>\(p(0) = 200\)</td></tr>
+            <tr><td>“Before the campaign, the brand had 2&nbsp;000 followers”</td><td>\(N(0) = 2000\)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tip"><strong>Important.</strong> The value \(t_0\) is substituted into the whole antiderivative, the resulting expression is set equal to the known value \(y_0\), and \(C\) is found from the resulting equation. The constant \(C\) equals the known value of the function only if the sum of the other terms of the antiderivative is zero at \(t_0\). For example, when \(t_0 = 0\), their sum is calculated at \(t = 0\).</p>
+    </article>
+  </section>
+
+  <!-- ============ 3. HOW TO SOLVE ============ -->
+  <section class="section" id="eiga" aria-labelledby="h-how">
+    <h2 id="h-how">How to solve</h2>
+    <article class="card">
+      <ol class="steps-list">
+        <li>Identify the function to be recovered, its variable and the given rate of change.</li>
+        <li>Integrate the rate of change by the basic or useful integration formulas or by substitution. Write the function obtained with the integration constant \(C\).</li>
+        <li>Write the initial condition \(f(t_0) = y_0\) from the text of the problem.</li>
+        <li>Substitute \(t_0\) into the function, set it equal to \(y_0\), find \(C\) from the equation and write the function obtained.</li>
+        <li>Answer the questions of the problem. For example, find the value at a given time, find when a given value is reached, or find the largest value.</li>
+      </ol>
+
+      <details class="more more--mistake">
+        <summary><span class="ico" aria-hidden="true">!</span>Common mistakes</summary>
+        <div class="more-body">
+          <ul>
+            <li><strong>The initial condition is always written with \(t = 0\).</strong> If the value in 2023 is known and \(t\) is counted from 2020, the condition is \(f(3) = y_0\).</li>
+            <li><strong>\(C = y_0\) is written at once.</strong> This is possible only if the other terms are zero at \(t_0\). The values of the terms \(\ln(t + 10)\), \(\sqrt{t + 4}\), \(e^{-0.2t}\) at \(t = 0\) are not zero.</li>
+            <li><strong>The quantity and its rate of change are confused.</strong> The value of the quantity at a given time is found from the recovered function \(f(t)\), not from the rate of change \(f'(t)\).</li>
+            <li><strong>The units are ignored.</strong> If the quantity is measured in hundreds or thousands, the initial condition and the answer are written in the same units.</li>
+            <li><strong>The solution of the equation is not checked.</strong> When looking for the time when a given value is reached, solutions that make no sense (for example, a negative time) are rejected.</li>
+          </ul>
+        </div>
+      </details>
+    </article>
+  </section>
+
+  <!-- ============ 4. EXAMPLES ============ -->
+  <section class="section" id="pavyzdziai" aria-labelledby="h-ex">
+    <h2 id="h-ex">Examples</h2>
+    <p class="section-intro">Try to solve each problem yourself first, then reveal the solution one step at a time.</p>
+    <h3 class="subhead">Polynomial and power functions</h3>
+
+    <!-- Example 1: AM 10.5, Example 1 -->
+    <article class="card example" id="pavyzdys-1">
+      <header class="example-head">
+        <span class="example-tag">Example 1</span>
+        <h3>The number of members of a fitness club</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        The manager of a new fitness club estimates that \(t\) months after the opening the number of members \(N(t)\) will be growing at the rate of \(N'(t) = 60 - 3t\) members per month (\(0 \le t \le 20\)). On the opening day the club has 200 members. a) Find the number of members as a function of time. b) How many members will the club have after one year? c) When will the number of members stop growing, and what is the largest number of members?
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>Integration</span></h4>
+          <p>We integrate the rate of growth of the number of members:</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} N(t) &amp;= \int (60 - 3t)\, dt \\ &amp;= 60t - 3\cdot\frac{t^2}{2} + C = 60t - 1.5t^2 + C \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;N(t) = \int (60 - 3t)\, dt \\ &amp;= 60t - 3\cdot\frac{t^2}{2} + C \\ &amp;= 60t - 1.5t^2 + C \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>The initial condition</span></h4>
+          <p>The opening of the club corresponds to \(t = 0\), so the initial condition is \(N(0) = 200\):</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} N(0) &amp;= 60\cdot 0 - 1.5\cdot 0^2 + C = 200 \;\Longrightarrow\; C = 200 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;N(0) = 60\cdot 0 - 1.5\cdot 0^2 + C \\ &amp;= 200 \\ &amp;\Longrightarrow\; C = 200 \end{aligned} \]</div>
+          <div class="fit-sm">\[ N(t) = 60t - 1.5t^2 + 200 \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>The number of members after one year</span></h4>
+          <p>One year is 12 months, so \(t = 12\):</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} N(12) &amp;= 60\cdot 12 - 1.5\cdot 12^2 + 200 \\ &amp;= 720 - 216 + 200 = 704 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;N(12) = 60\cdot 12 - 1.5\cdot 12^2 + 200 \\ &amp;= 720 - 216 + 200 = 704 \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">4</span><span>The largest number of members</span></h4>
+          <p>The number of members grows while the rate of change is positive. It stops growing when \(N'(t) = 0\):</p>
+          <div class="fit-sm">\[ 60 - 3t = 0 \;\Longrightarrow\; t = 20 \]</div>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} N(20) &amp;= 60\cdot 20 - 1.5\cdot 20^2 + 200 \\ &amp;= 1200 - 600 + 200 = 800 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;N(20) = 60\cdot 20 - 1.5\cdot 20^2 + 200 \\ &amp;= 1200 - 600 + 200 = 800 \end{aligned} \]</div>
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            <p>a) \(N(t)\)&#8203;\({}= 60t - 1.5t^2 + 200\).</p><p>b) After one year the club will have 704 members.</p><p style="margin:0">c) The number of members will stop growing 20 months after the opening, when it reaches 800.</p>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- Example 2: AM 10.5, Example 2 -->
+    <article class="card example" id="pavyzdys-2">
+      <header class="example-head">
+        <span class="example-tag">Example 2</span>
+        <h3>The price of one square metre of a flat</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        Market analysts estimate that the average price \(p(t)\) of one square metre of a new flat in a city, \(t\) years after 2020, has been changing at the rate of \(p'(t)\)&#8203;\({}= 0.006t^2 - 0.04t\)&#8203;\({}+ 0.2\) thousand euros per square metre per year. In 2023 the average price was 2.274 thousand euros per square metre. a) Find the price function. b) What average price is expected in 2028?
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>Integration</span></h4>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} p(t) &amp;= \int\left(0.006t^2 - 0.04t + 0.2\right) dt \\ &amp;= 0.006\cdot\frac{t^3}{3} - 0.04\cdot\frac{t^2}{2} + 0.2t + C \\ &amp;= 0.002t^3 - 0.02t^2 + 0.2t + C \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;p(t) \\ &amp;= \int\left(0.006t^2 - 0.04t + 0.2\right) dt \\ &amp;= 0.006\cdot\frac{t^3}{3} - 0.04\cdot\frac{t^2}{2} + 0.2t + C \\ &amp;= 0.002t^3 - 0.02t^2 + 0.2t + C \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>The initial condition</span></h4>
+          <p>The year 2023 corresponds to \(t = 2023 - 2020 = 3\), so the initial condition is \(p(3) = 2.274\):</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} p(3) &amp;= 0.002\cdot 27 - 0.02\cdot 9 + 0.2\cdot 3 + C \\ &amp;= 0.474 + C = 2.274 \;\Longrightarrow\; C = 1.8 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;p(3) \\ &amp;= 0.002\cdot 27 - 0.02\cdot 9 + 0.2\cdot 3 + C \\ &amp;= 0.474 + C = 2.274 \\ &amp;\Longrightarrow\; C = 1.8 \end{aligned} \]</div>
+          <div class="fit-sm">\[ p(t) = 0.002t^3 - 0.02t^2 + 0.2t + 1.8 \]</div>
+          <p>At \(t = 0\) the model gives the price in 2020: \(p(0) = C = 1.8\) thousand euros per square metre.</p>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>The price in 2028</span></h4>
+          <p>The year 2028 corresponds to \(t = 8\):</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} p(8) &amp;= 0.002\cdot 512 - 0.02\cdot 64 + 0.2\cdot 8 + 1.8 \\ &amp;= 1.024 - 1.28 + 1.6 + 1.8 = 3.144 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;p(8) \\ &amp;= 0.002\cdot 512 - 0.02\cdot 64 + 0.2\cdot 8 + 1.8 \\ &amp;= 1.024 - 1.28 + 1.6 + 1.8 = 3.144 \end{aligned} \]</div>
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            <p>a) \(p(t)\)&#8203;\({}= 0.002t^3 - 0.02t^2\)&#8203;\({}+ 0.2t + 1.8\).</p><p style="margin:0">b) In 2028 the average price is expected to be 3.144 thousand euros, i.e. 3&nbsp;144 euros per square metre.</p>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- Example 3: AM 10.5, Example 3 -->
+    <article class="card example" id="pavyzdys-3">
+      <header class="example-head">
+        <span class="example-tag">Example 3</span>
+        <h3>The output of garden furniture and the investment</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        A manufacturer of garden furniture plans to invest in new equipment. When \(K\) thousand euros are invested, the monthly output \(Q\) is changing at the rate of \(Q'(K)\)&#8203;\({}= \frac{150}{\sqrt{K}}\) units per additional thousand euros invested. With an investment of 16 thousand euros, the output is 2&nbsp;600 units per month. a) Find the output as a function of the investment. b) What monthly output can be expected if 36 thousand euros are invested? c) What investment is required to produce 4&nbsp;400 units per month?
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>Integration</span></h4>
+          <p>The rate is written as a power, \(\frac{150}{\sqrt{K}}\)&#8203;\({}= 150K^{-\frac{1}{2}}\), and integrated with respect to \(K\):</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} Q(K) &amp;= \int 150K^{-\frac{1}{2}}\, dK \\ &amp;= 150\cdot\frac{K^{\frac{1}{2}}}{\frac{1}{2}} + C = 300\sqrt{K} + C \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;Q(K) = \int 150K^{-\frac{1}{2}}\, dK \\ &amp;= 150\cdot\frac{K^{\frac{1}{2}}}{\frac{1}{2}} + C \\ &amp;= 300\sqrt{K} + C \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>The initial condition</span></h4>
+          <p>With an investment of 16 thousand euros, the output is 2&nbsp;600 units, so \(Q(16) = 2600\):</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} Q(16) &amp;= 300\sqrt{16} + C = 1200 + C = 2600 \;\Longrightarrow\; C = 1400 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;Q(16) = 300\sqrt{16} + C \\ &amp;= 1200 + C = 2600 \\ &amp;\Longrightarrow\; C = 1400 \end{aligned} \]</div>
+          <div class="fit-sm">\[ Q(K) = 300\sqrt{K} + 1400 \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>The output at \(K = 36\)</span></h4>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} Q(36) &amp;= 300\sqrt{36} + 1400 = 1800 + 1400 = 3200 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;Q(36) = 300\sqrt{36} + 1400 \\ &amp;= 1800 + 1400 = 3200 \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">4</span><span>The required investment</span></h4>
+          <p>We solve the equation \(Q(K) = 4400\):</p>
+          <div class="fit-sm m-wide bp-lg">\[ 300\sqrt{K} + 1400 = 4400 \;\Longrightarrow\; \sqrt{K} = 10 \;\Longrightarrow\; K = 100 \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;300\sqrt{K} + 1400 = 4400 \\ &amp;\Longrightarrow\; \sqrt{K} = 10 \;\Longrightarrow\; K = 100 \end{aligned} \]</div>
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            <p>a) \(Q(K)\)&#8203;\({}= 300\sqrt{K} + 1400\).</p><p>b) An investment of 36 thousand euros would give 3&nbsp;200 units per month.</p><p style="margin:0">c) To produce 4&nbsp;400 units per month, an investment of 100 thousand euros is required.</p>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- Example 4: AM 10.5, Example 4 -->
+    <article class="card example" id="pavyzdys-4">
+      <header class="example-head">
+        <span class="example-tag">Example 4</span>
+        <h3>Sales of a car model</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        Currently 1&nbsp;500 cars of one model are sold per month. It is expected that \(t\) months from now the monthly sales \(S(t)\) will be changing at the rate of \(S'(t) = -20\sqrt[3]{t}\) cars per month. The company will stop producing this model when the monthly sales fall to 285 cars. a) Find the sales function. b) How long will the company continue to produce this model?
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>Integration</span></h4>
+          <p>The cube root is written as a power, \(\sqrt[3]{t}\)&#8203;\({}= t^{\frac{1}{3}}\):</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} S(t) &amp;= \int\left(-20t^{\frac{1}{3}}\right) dt \\ &amp;= -20\cdot\frac{t^{\frac{4}{3}}}{\frac{4}{3}} + C = -15t^{\frac{4}{3}} + C \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;S(t) = \int\left(-20t^{\frac{1}{3}}\right) dt \\ &amp;= -20\cdot\frac{t^{\frac{4}{3}}}{\frac{4}{3}} + C \\ &amp;= -15t^{\frac{4}{3}} + C \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>The initial condition</span></h4>
+          <p>“Currently” means \(t = 0\), so the initial condition is \(S(0) = 1500\):</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} S(0) &amp;= -15\cdot 0^{\frac{4}{3}} + C = 1500 \;\Longrightarrow\; C = 1500 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;S(0) = -15\cdot 0^{\frac{4}{3}} + C \\ &amp;= 1500 \\ &amp;\Longrightarrow\; C = 1500 \end{aligned} \]</div>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} S(t) &amp;= 1500 - 15t^{\frac{4}{3}} = 1500 - 15t\sqrt[3]{t} \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;S(t) = 1500 - 15t^{\frac{4}{3}} \\ &amp;= 1500 - 15t\sqrt[3]{t} \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>How long the model is produced</span></h4>
+          <p>The time when the sales fall to 285 cars is found from the equation \(S(t) = 285\):</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} 1500 - 15t^{\frac{4}{3}} = 285 &amp;\;\Longrightarrow\; 15t^{\frac{4}{3}} = 1215 \;\Longrightarrow\; t^{\frac{4}{3}} = 81 \\ &amp;\;\Longrightarrow\; t = 81^{\frac{3}{4}} = \left(\sqrt[4]{81}\right)^3 = 3^3 = 27 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;1500 - 15t^{\frac{4}{3}} = 285 \\ &amp;\Longrightarrow\; 15t^{\frac{4}{3}} = 1215 \;\Longrightarrow\; t^{\frac{4}{3}} = 81 \\ &amp;\Longrightarrow\; t = 81^{\frac{3}{4}} = \left(\sqrt[4]{81}\right)^3 \\ &amp;\phantom{\Longrightarrow\; t} = 3^3 = 27 \end{aligned} \]</div>
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            <p>a) \(S(t)\)&#8203;\({}= 1500 - 15t\sqrt[3]{t}\).</p><p style="margin:0">b) The company will continue to produce the model for 27 more months.</p>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <h3 class="subhead">Exponential, logarithmic and trigonometric functions</h3>
+
+    <!-- Example 5: AM 10.5, Example 5 -->
+    <article class="card example" id="pavyzdys-5">
+      <header class="example-head">
+        <span class="example-tag">Example 5</span>
+        <h3>The value of a printing machine</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        A printing company bought a new printing machine for 52&nbsp;000 euros. As the machine ages, its value \(V(t)\) decreases. When the machine is \(t\) years old, its value is changing at the rate of \(V'(t)\)&#8203;\({}= -9600e^{-0.2t}\) euros per year. a) Express the value of the machine as a function of its age. b) What will the value of the machine be after five years?
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>Integration</span></h4>
+          <p>The exponential function has a linear argument (\(a = -0.2\)), so it is integrated by the useful formula:</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} V(t) &amp;= \int\left(-9600e^{-0.2t}\right) dt \\ &amp;= -9600\cdot\frac{1}{-0.2}e^{-0.2t} + C = 48\,000e^{-0.2t} + C \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;V(t) \\ &amp;= \int\left(-9600e^{-0.2t}\right) dt \\ &amp;= -9600\cdot\frac{1}{-0.2}e^{-0.2t} + C \\ &amp;= 48\,000e^{-0.2t} + C \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>The initial condition</span></h4>
+          <p>The purchase price is the value of the new machine at \(t = 0\), so \(V(0) = 52\,000\):</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} V(0) &amp;= 48\,000e^0 + C = 48\,000 + C = 52\,000 \;\Longrightarrow\; C = 4000 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;V(0) \\ &amp;= 48\,000e^0 + C \\ &amp;= 48\,000 + C = 52\,000 \\ &amp;\Longrightarrow\; C = 4000 \end{aligned} \]</div>
+          <div class="fit-sm">\[ V(t) = 48\,000e^{-0.2t} + 4000 \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>The value after five years</span></h4>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} V(5) &amp;= 48\,000e^{-0.2\cdot 5} + 4000 \\ &amp;= 48\,000e^{-1} + 4000 \approx 21\,658.21 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;V(5) = 48\,000e^{-0.2\cdot 5} + 4000 \\ &amp;= 48\,000e^{-1} + 4000 \approx 21\,658.21 \end{aligned} \]</div>
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            <p>a) \(V(t)\)&#8203;\({}= 48\,000e^{-0.2t} + 4000\).</p><p style="margin:0">b) After five years the machine will be worth about 21&nbsp;658.21 euros.</p>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- Example 6: AM 10.5, Example 6 -->
+    <article class="card example" id="pavyzdys-6">
+      <header class="example-head">
+        <span class="example-tag">Example 6</span>
+        <h3>The users of an online store</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        Before an advertising campaign, an online store had 4&nbsp;000 registered users. The marketing department estimates that \(t\) weeks after the start of the campaign the number of registered users \(N(t)\) will be increasing at the rate of \(N'(t)\)&#8203;\({}= \frac{3000}{t + 10}\) users per week. a) Find the number of registered users as a function of time. b) How many registered users will there be after 10 weeks? c) When will this number reach 10&nbsp;000?
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>Integration</span></h4>
+          <p>The denominator is a linear function (\(a = 1\)), so the useful formula is applied. Since \(t + 10 &gt; 0\), the absolute value is not needed:</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} N(t) &amp;= \int \frac{3000}{t + 10}\, dt = 3000\ln(t + 10) + C \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;N(t) = \int \frac{3000}{t + 10}\, dt \\ &amp;= 3000\ln(t + 10) + C \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>The initial condition</span></h4>
+          <p>The start of the campaign corresponds to \(t = 0\), so \(N(0) = 4000\):</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} N(0) &amp;= 3000\ln(0 + 10) + C = 4000 \;\Longrightarrow\; C = 4000 - 3000\ln 10 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;N(0) \\ &amp;= 3000\ln(0 + 10) + C = 4000 \\ &amp;\Longrightarrow\; C = 4000 - 3000\ln 10 \end{aligned} \]</div>
+          <p>By the property of logarithms \(\ln a - \ln b\)&#8203;\({}= \ln\frac{a}{b}\) and the equality \(\frac{t + 10}{10}\)&#8203;\({}= 0.1t + 1\), the function can be written in a shorter form:</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} N(t) &amp;= 3000\ln(t + 10) - 3000\ln 10 + 4000 \\ &amp;= 3000\ln\frac{t + 10}{10} + 4000 \\ &amp;= 3000\ln(0.1t + 1) + 4000 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;N(t) = 3000\ln(t + 10) \\ &amp;\phantom{=}\; {}- 3000\ln 10 + 4000 \\ &amp;= 3000\ln\frac{t + 10}{10} + 4000 \\ &amp;= 3000\ln(0.1t + 1) + 4000 \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>The number of users after 10 weeks</span></h4>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} N(10) &amp;= 3000\ln(0.1\cdot 10 + 1) + 4000 \\ &amp;= 3000\ln 2 + 4000 \approx 6079 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;N(10) = 3000\ln(0.1\cdot 10 + 1) + 4000 \\ &amp;= 3000\ln 2 + 4000 \approx 6079 \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">4</span><span>When there will be 10 000 users</span></h4>
+          <p>We solve the equation \(N(t) = 10\,000\):</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} 3000\ln(0.1t + 1) + 4000 = 10\,000 &amp;\;\Longrightarrow\; \ln(0.1t + 1) = 2 \;\Longrightarrow\; 0.1t + 1 = e^2 \\ &amp;\;\Longrightarrow\; t = 10e^2 - 10 \approx 63.9 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;3000\ln(0.1t + 1) + 4000 = 10\,000 \\ &amp;\Longrightarrow\; \ln(0.1t + 1) = 2 \\ &amp;\Longrightarrow\; 0.1t + 1 = e^2 \\ &amp;\Longrightarrow\; t = 10e^2 - 10 \approx 63.9 \end{aligned} \]</div>
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            <p>a) \(N(t)\)&#8203;\({}= 3000\ln(0.1t + 1) + 4000\).</p><p>b) After 10 weeks the store will have about 6&nbsp;079 registered users.</p><p style="margin:0">c) The number of registered users will reach 10&nbsp;000 after about 64 weeks.</p>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- Example 7: AM 10.5, Example 7 -->
+    <article class="card example" id="pavyzdys-7">
+      <header class="example-head">
+        <span class="example-tag">Example 7</span>
+        <h3>The price of a smartphone</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        After a new model of a smartphone is launched, its price \(p(t)\) decreases. \(t\) months after the launch, the price is changing at the rate of \(p'(t)\)&#8203;\({}= -\frac{40}{\sqrt{t + 4}}\) euros per month. At the launch, the price was 900 euros. a) Find the price as a function of time. b) What will the price be after one year? c) When will the price fall to 580 euros?
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>Integration</span></h4>
+          <p>We apply the useful formula \(\int\frac{1}{\sqrt{ax + b}}\, dx\) \(= \frac{1}{a}\cdot 2\sqrt{ax + b}\)&#8203;\({}+ C\) with \(a = 1\):</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} p(t) &amp;= \int\left(-\frac{40}{\sqrt{t + 4}}\right) dt \\ &amp;= -40\cdot 2\sqrt{t + 4} + C = -80\sqrt{t + 4} + C \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;p(t) = \int\left(-\frac{40}{\sqrt{t + 4}}\right) dt \\ &amp;= -40\cdot 2\sqrt{t + 4} + C \\ &amp;= -80\sqrt{t + 4} + C \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>The initial condition</span></h4>
+          <p>At \(t = 0\) the term with the root is not zero. We apply the initial condition \(p(0) = 900\):</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} p(0) &amp;= -80\sqrt{0 + 4} + C = -160 + C = 900 \;\Longrightarrow\; C = 1060 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;p(0) = -80\sqrt{0 + 4} + C \\ &amp;= -160 + C = 900 \\ &amp;\Longrightarrow\; C = 1060 \end{aligned} \]</div>
+          <div class="fit-sm">\[ p(t) = 1060 - 80\sqrt{t + 4} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>The price after one year</span></h4>
+          <p>One year is 12 months:</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} p(12) &amp;= 1060 - 80\sqrt{16} = 1060 - 320 = 740 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;p(12) = 1060 - 80\sqrt{16} \\ &amp;= 1060 - 320 = 740 \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">4</span><span>When the price will be 580 euros</span></h4>
+          <p>We solve the equation \(p(t) = 580\):</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} 1060 - 80\sqrt{t + 4} = 580 &amp;\;\Longrightarrow\; \sqrt{t + 4} = 6 \;\Longrightarrow\; t + 4 = 36 \;\Longrightarrow\; t = 32 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;1060 - 80\sqrt{t + 4} = 580 \\ &amp;\Longrightarrow\; \sqrt{t + 4} = 6 \\ &amp;\Longrightarrow\; t + 4 = 36 \;\Longrightarrow\; t = 32 \end{aligned} \]</div>
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            <p>a) \(p(t)\)&#8203;\({}= 1060 - 80\sqrt{t + 4}\).</p><p>b) After one year the phone will cost 740 euros.</p><p style="margin:0">c) The price will fall to 580 euros 32 months after the launch.</p>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- Example 8: AM 10.5, Example 8 -->
+    <article class="card example" id="pavyzdys-8">
+      <header class="example-head">
+        <span class="example-tag">Example 8</span>
+        <h3>Seasonal demand for ice cream</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        The monthly demand \(D(t)\) for ice cream produced by a dairy company is seasonal. The analysts estimate that \(t\) months after the beginning of the year the demand is changing at the rate of \(D'(t)\)&#8203;\({}= 5\pi\sin\frac{\pi t}{6}\) thousand litres per month. At the beginning of the year (\(t = 0\)) the monthly demand is 20 thousand litres. a) Find the demand function. b) Find the monthly demand at the beginning of April (\(t = 3\)) and at the beginning of July (\(t = 6\)).
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>Integration</span></h4>
+          <p>The argument \(\frac{\pi t}{6}\)&#8203;\({}= \frac{\pi}{6}t\) is linear (\(a = \frac{\pi}{6}\)), so the useful formula for \(\sin(ax + b)\) is applied:</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} D(t) &amp;= \int 5\pi\sin\frac{\pi t}{6}\, dt \\ &amp;= 5\pi\cdot\left(-\frac{1}{\frac{\pi}{6}}\right)\cos\frac{\pi t}{6} + C = -30\cos\frac{\pi t}{6} + C \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;D(t) \\ &amp;= \int 5\pi\sin\frac{\pi t}{6}\, dt \\ &amp;= 5\pi\cdot\left(-\frac{1}{\frac{\pi}{6}}\right)\cos\frac{\pi t}{6} + C \\ &amp;= -30\cos\frac{\pi t}{6} + C \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>The initial condition</span></h4>
+          <p>We apply the condition \(D(0) = 20\), taking into account that \(\cos 0 = 1\):</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} D(0) &amp;= -30\cos 0 + C = -30 + C = 20 \;\Longrightarrow\; C = 50 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;D(0) = -30\cos 0 + C \\ &amp;= -30 + C = 20 \\ &amp;\Longrightarrow\; C = 50 \end{aligned} \]</div>
+          <div class="fit-sm">\[ D(t) = 50 - 30\cos\frac{\pi t}{6} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>The demand at the beginning of April and July</span></h4>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} D(3) &amp;= 50 - 30\cos\frac{\pi}{2} = 50 - 0 = 50 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;D(3) = 50 - 30\cos\frac{\pi}{2} \\ &amp;= 50 - 0 = 50 \end{aligned} \]</div>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} D(6) &amp;= 50 - 30\cos\pi = 50 + 30 = 80 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;D(6) = 50 - 30\cos\pi \\ &amp;= 50 + 30 = 80 \end{aligned} \]</div>
+          <p>The cosine is never less than \(-1\), so the largest demand is \(50 + 30 = 80\) thousand litres. It is reached at the beginning of July.</p>
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            <p>a) \(D(t)\)&#8203;\({}= 50 - 30\cos\frac{\pi t}{6}\).</p><p style="margin:0">b) The monthly demand is 50 thousand litres at the beginning of April and 80 thousand litres at the beginning of July; this is the largest monthly demand.</p>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <h3 class="subhead">Rates requiring substitution</h3>
+    <p class="section-intro">In these examples the integrand includes a function and its (almost) derivative, so the integral is found <a href="tema-10-kintamojo-keitimas.html">by substitution</a>.</p>
+
+    <!-- Example 9: AM 10.5, Example 9 -->
+    <article class="card example" id="pavyzdys-9">
+      <header class="example-head">
+        <span class="example-tag">Example 9</span>
+        <h3>The followers of a brand</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        A cosmetics brand starts an advertising campaign on social media. The marketing team estimates that \(t\) days after the start of the campaign the number of followers \(N(t)\) will be increasing at the rate of \(N'(t)\)&#8203;\({}= \frac{600\ln(t + 1)}{t + 1}\) followers per day. Before the campaign, the brand had 2&nbsp;000 followers. a) Find the number of followers as a function of time. b) How many followers will the brand have after 9 days? c) When will the number of followers reach 3&nbsp;200?
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>Integration</span></h4>
+          <p>The integrand is written as a product, \(\frac{600\ln(t + 1)}{t + 1}\)&#8203;\({}= 600\ln(t + 1)\cdot\frac{1}{t + 1}\). It includes the function \(\ln(t + 1)\) and its derivative \(\frac{1}{t + 1}\), so we substitute, \(a = \ln(t + 1)\):</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} N(t) = \int \frac{600\ln(t + 1)}{t + 1}\, dt &amp;= \left[\begin{array}{l} a = \ln(t + 1) \\ da = a^{\prime}\,dt = \frac{1}{t + 1}\,dt \;\big|:\frac{1}{t + 1} \\ dt = (t + 1)\,da \end{array}\right] \\ &amp;= \int \frac{600a}{\cancel{(t + 1)}}\cdot\cancel{(t + 1)}\, da = 600\int a\, da \\ &amp;= 600\cdot\frac{a^2}{2} + C = 300\ln^2(t + 1) + C \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;N(t) = \int \frac{600\ln(t + 1)}{t + 1}\, dt \\ &amp;= \left[\begin{array}{l} a = \ln(t + 1) \\ da = a^{\prime}\,dt = \frac{1}{t + 1}\,dt \;\big|:\frac{1}{t + 1} \\ dt = (t + 1)\,da \end{array}\right] \\ &amp;= \int \frac{600a}{\cancel{(t + 1)}}\cdot\cancel{(t + 1)}\, da \\ &amp;= 600\int a\, da = 600\cdot\frac{a^2}{2} + C \\ &amp;= 300\ln^2(t + 1) + C \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>The initial condition</span></h4>
+          <p>The start of the campaign corresponds to \(t = 0\), so \(N(0) = 2000\). In the calculation we use the equality \(\ln 1 = 0\):</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} N(0) &amp;= 300\ln^2(0 + 1) + C = 2000 \;\Longrightarrow\; C = 2000 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;N(0) = 300\ln^2(0 + 1) + C \\ &amp;= 2000 \\ &amp;\Longrightarrow\; C = 2000 \end{aligned} \]</div>
+          <div class="fit-sm">\[ N(t) = 300\ln^2(t + 1) + 2000 \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>The number of followers after 9 days</span></h4>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} N(9) &amp;= 300\ln^2 10 + 2000 \approx 3591 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;N(9) = 300\ln^2 10 + 2000 \approx 3591 \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">4</span><span>When there will be 3 200 followers</span></h4>
+          <p>We solve the equation \(N(t) = 3200\). For \(t \ge 0\) the logarithm is not negative, so the positive root is taken:</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} 300\ln^2(t + 1) + 2000 = 3200 &amp;\;\Longrightarrow\; \ln^2(t + 1) = 4 \;\Longrightarrow\; \ln(t + 1) = 2 \\ &amp;\;\Longrightarrow\; t + 1 = e^2 \;\Longrightarrow\; t = e^2 - 1 \approx 6.39 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;300\ln^2(t + 1) + 2000 = 3200 \\ &amp;\Longrightarrow\; \ln^2(t + 1) = 4 \;\Longrightarrow\; \ln(t + 1) = 2 \\ &amp;\Longrightarrow\; t + 1 = e^2 \;\Longrightarrow\; t = e^2 - 1 \approx 6.39 \end{aligned} \]</div>
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            <p>a) \(N(t)\)&#8203;\({}= 300\ln^2(t + 1) + 2000\).</p><p>b) After 9 days the brand will have about 3&nbsp;591 followers.</p><p style="margin:0">c) The number of followers will reach 3&nbsp;200 about 6.4 days after the start of the campaign.</p>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- Example 10: AM 10.5, Example 10 -->
+    <article class="card example" id="pavyzdys-10">
+      <header class="example-head">
+        <span class="example-tag">Example 10</span>
+        <h3>The price and the demand for wireless headphones</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        A retailer estimates that the price \(p\) of wireless headphones is changing at the rate of \(p'(x)\)&#8203;\({}= -12xe^{-0.04x^2}\) euros per hundred pairs. The price is measured in euros, and \(x\) is the weekly quantity demanded in hundreds of pairs. At the price of 200 euros, no headphones are demanded. a) Find the demand (price) function. b) What price corresponds to a demand of 500 pairs (\(x = 5\))? c) What price corresponds to a demand of 1&nbsp;000 pairs?
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>Integration</span></h4>
+          <p>The argument \(-0.04x^2\) of the exponential function is not linear. Its derivative is \(-0.08x\), and the factor \(-12x\) is its almost derivative, so we substitute, \(a = -0.04x^2\):</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} p(x) = \int\left(-12xe^{-0.04x^2}\right) dx &amp;= \left[\begin{array}{l} a = -0.04x^2 \\ da = a^{\prime}\,dx = -0.08x\,dx \;\big|:(-0.08x) \\ dx = -\dfrac{da}{0.08x} \end{array}\right] \\ &amp;= \int\left(-12\cancel{x}\,e^{a}\right)\cdot\left(-\frac{da}{0.08\cancel{x}}\right) = 150\int e^{a}\, da \\ &amp;= 150e^{a} + C = 150e^{-0.04x^2} + C \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg" style="font-size:.9em">\[ \begin{aligned} &amp;p(x) = \int\left(-12xe^{-0.04x^2}\right) dx \\ &amp;= \left[\begin{array}{l} a = -0.04x^2 \\ da = a^{\prime}\,dx = -0.08x\,dx \;\big|:(-0.08x) \\ dx = -\dfrac{da}{0.08x} \end{array}\right] \\ &amp;= \int\left(-12\cancel{x}\,e^{a}\right)\cdot\left(-\frac{da}{0.08\cancel{x}}\right) \\ &amp;= 150\int e^{a}\, da = 150e^{a} + C \\ &amp;= 150e^{-0.04x^2} + C \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>The initial condition</span></h4>
+          <p>A zero quantity demanded corresponds to \(x = 0\), so \(p(0) = 200\):</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} p(0) &amp;= 150e^0 + C = 150 + C = 200 \;\Longrightarrow\; C = 50 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;p(0) = 150e^0 + C \\ &amp;= 150 + C = 200 \\ &amp;\Longrightarrow\; C = 50 \end{aligned} \]</div>
+          <div class="fit-sm">\[ p(x) = 150e^{-0.04x^2} + 50 \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>The prices</span></h4>
+          <p>500 pairs correspond to \(x = 5\), and 1&nbsp;000 pairs to \(x = 10\):</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} p(5) &amp;= 150e^{-0.04\cdot 25} + 50 = 150e^{-1} + 50 \approx 105.18 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;p(5) = 150e^{-0.04\cdot 25} + 50 \\ &amp;= 150e^{-1} + 50 \approx 105.18 \end{aligned} \]</div>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} p(10) &amp;= 150e^{-0.04\cdot 100} + 50 = 150e^{-4} + 50 \approx 52.75 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;p(10) = 150e^{-0.04\cdot 100} + 50 \\ &amp;= 150e^{-4} + 50 \approx 52.75 \end{aligned} \]</div>
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            <p>a) \(p(x)\)&#8203;\({}= 150e^{-0.04x^2} + 50\).</p><p>b) When the weekly demand is 500 pairs, the price is about 105.18 euros.</p><p style="margin:0">c) When the weekly demand is 1&nbsp;000 pairs, the price is about 52.75 euros.</p>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- Example 11: AM 10.5, Example 11 -->
+    <article class="card example" id="pavyzdys-11">
+      <header class="example-head">
+        <span class="example-tag">Example 11</span>
+        <h3>Seasonal sales of air conditioners</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        The monthly sales \(S(t)\) of air conditioners in an electronics store (in hundreds of units) are seasonal. \(t\) months after the beginning of April, the sales are changing at the rate of \(S'(t)\)&#8203;\({}= 2\pi\sin\frac{\pi t}{6}\cos\frac{\pi t}{6}\) hundred units per month. At the beginning of April, the monthly sales are 200 units. a) Find the sales function. b) Find the monthly sales at the beginning of June (\(t = 2\)) and at the beginning of July (\(t = 3\)). c) What are the largest monthly sales?
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>Integration</span></h4>
+          <p>The integrand includes the function \(\sin\frac{\pi t}{6}\) and its almost derivative \(\cos\frac{\pi t}{6}\): by the <a href="tema-6.html#sudetines">chain rule</a>, \(\left(\sin\frac{\pi t}{6}\right)'\)&#8203;\({}= \frac{\pi}{6}\cos\frac{\pi t}{6}\). Therefore we substitute:</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} S(t) = \int 2\pi\sin\frac{\pi t}{6}\cos\frac{\pi t}{6}\, dt &amp;= \left[\begin{array}{l} a = \sin\frac{\pi t}{6} \\ da = a^{\prime}\,dt = \frac{\pi}{6}\cos\frac{\pi t}{6}\,dt \;\big|:\frac{\pi}{6}\cos\frac{\pi t}{6} \\ dt = \dfrac{6\,da}{\pi\cos\frac{\pi t}{6}} \end{array}\right] \\ &amp;= \int 2\cancel{\pi}\,a\,\cancel{\cos\frac{\pi t}{6}}\cdot\frac{6\, da}{\cancel{\pi}\cancel{\cos\frac{\pi t}{6}}} = 12\int a\, da \\ &amp;= 12\cdot\frac{a^2}{2} + C = 6\sin^2\frac{\pi t}{6} + C \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg" style="font-size:.9em">\[ \begin{aligned} &amp;S(t) = \int 2\pi\sin\frac{\pi t}{6}\cos\frac{\pi t}{6}\, dt \\ &amp;= \left[\begin{array}{l} a = \sin\frac{\pi t}{6} \\ da = a^{\prime}\,dt = \frac{\pi}{6}\cos\frac{\pi t}{6}\,dt \;\big|:\frac{\pi}{6}\cos\frac{\pi t}{6} \\ dt = \dfrac{6\,da}{\pi\cos\frac{\pi t}{6}} \end{array}\right] \\ &amp;= \int 2\cancel{\pi}\,a\,\cancel{\cos\frac{\pi t}{6}}\cdot\frac{6\, da}{\cancel{\pi}\cancel{\cos\frac{\pi t}{6}}} \\ &amp;= 12\int a\, da = 12\cdot\frac{a^2}{2} + C \\ &amp;= 6\sin^2\frac{\pi t}{6} + C \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>The initial condition</span></h4>
+          <p>The sales are measured in hundreds of units, so the initial condition is \(S(0) = 2\). In the calculation we use the equality \(\sin 0 = 0\):</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} S(0) &amp;= 6\sin^2 0 + C = 2 \;\Longrightarrow\; C = 2 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;S(0) = 6\sin^2 0 + C \\ &amp;= 2 \\ &amp;\Longrightarrow\; C = 2 \end{aligned} \]</div>
+          <div class="fit-sm">\[ S(t) = 6\sin^2\frac{\pi t}{6} + 2 \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>The sales at the beginning of June and July</span></h4>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} S(2) &amp;= 6\sin^2\frac{\pi}{3} + 2 = 6\cdot\frac{3}{4} + 2 = 6.5 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;S(2) = 6\sin^2\frac{\pi}{3} + 2 \\ &amp;= 6\cdot\frac{3}{4} + 2 = 6.5 \end{aligned} \]</div>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} S(3) &amp;= 6\sin^2\frac{\pi}{2} + 2 = 6 + 2 = 8 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;S(3) = 6\sin^2\frac{\pi}{2} + 2 \\ &amp;= 6 + 2 = 8 \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">4</span><span>The largest sales</span></h4>
+          <p>Since \(\sin^2\frac{\pi t}{6} \le 1\), the largest monthly sales are \(6 + 2 = 8\) hundred units. They are reached at the beginning of July, when \(t = 3\).</p>
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            <p>a) \(S(t)\)&#8203;\({}= 6\sin^2\frac{\pi t}{6} + 2\).</p><p>b) The monthly sales are 650 air conditioners at the beginning of June and 800 at the beginning of July.</p><p style="margin:0">c) The largest monthly sales are 800 air conditioners (at the beginning of July).</p>
+          </div>
+        </section>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ 5. PRACTICE ============ -->
+  <section class="section" id="savarankiskai" aria-labelledby="h-self">
+    <h2 id="h-self">Practice problems</h2>
+    <p class="section-intro">Write the solutions out as in the examples: integrate the rate of change, write the initial condition from the text of the problem, find the integration constant and answer the questions. The answer gives the functions, the interim calculations and the final results – use them to check your work.</p>
+
+    <div class="quiz" data-numbering="task">
+      <!-- AM 10.4–10.5 Problem Set, chapter 2, Problem 1 -->
+      <article class="card q" data-type="open">
+        <div class="q-text">
+          <p>The manager of a new coworking space estimates that \(t\) months after the opening the number of members \(N(t)\) will be growing at the rate of \(N'(t)\)&#8203;\({}= 40 + 6t - 0.3t^2\) members per month (\(0 \le t \le 20\)). On the opening day the coworking space has 150 members. Find the number of members as a function of time. How many members will there be after 10 months?</p>
+        </div>
+        <div class="q-answer">
+          <p>\(N(t)\)&#8203;\({}= 40t + 3t^2 - 0.1t^3 + C\).</p>
+          <p>\(N(0) = 0 + C = 150\) \(\Longrightarrow C = 150\).</p>
+          <p>Answer: \(N(t)\)&#8203;\({}= 40t + 3t^2 - 0.1t^3\)&#8203;\({}+ 150\). \(N(10) = 750\) members.</p>
+        </div>
+      </article>
+
+      <!-- Problem 2 -->
+      <article class="card q" data-type="open">
+        <div class="q-text">
+          <p>The average monthly rent of office space in a city, \(t\) years after 2020, has been changing at the rate of \(r'(t)\)&#8203;\({}= 0.3 + 0.04t\) euros per square metre per year. In 2024 the average monthly rent was 14.92 euros per square metre. Find the rent function. What average monthly rent is expected in 2030?</p>
+        </div>
+        <div class="q-answer">
+          <p>\(r(t)\)&#8203;\({}= 0.3t + 0.02t^2 + C\).</p>
+          <p>\(r(4)\)&#8203;\({}= 1.52 + C\)&#8203;\({}= 14.92\) \(\Longrightarrow C = 13.4\).</p>
+          <p>Answer: \(r(t)\)&#8203;\({}= 0.02t^2 + 0.3t\)&#8203;\({}+ 13.4\). \(r(10) = 18.4\) euros per square metre.</p>
+        </div>
+      </article>
+
+      <!-- Problem 3 -->
+      <article class="card q" data-type="open">
+        <div class="q-text">
+          <p>In a packaging plant, the weekly output \(Q\) (in units) depends on the number of workers \(L\). The output is changing at the rate of \(Q'(L)\)&#8203;\({}= \frac{90}{\sqrt{L}}\) units per worker. With 25 workers, the plant produces 1&nbsp;200 units a week. Find the output as a function of the number of workers. What weekly output can be expected with 64 workers? How many workers are needed to produce 2&nbsp;100 units a week?</p>
+        </div>
+        <div class="q-answer">
+          <p>\(Q(L)\)&#8203;\({}= \int 90L^{-\frac{1}{2}}\, dL\)&#8203;\({}= 180\sqrt{L} + C\).</p>
+          <p>\(Q(25) = 900 + C = 1200\) \(\Longrightarrow C = 300\).</p>
+          <p>\(180\sqrt{L} + 300\)&#8203;\({}= 2100\)&#8203;\({}\Longrightarrow \sqrt{L}\)&#8203;\({}= 10\)&#8203;\({}\Longrightarrow L\)&#8203;\({}= 100\).</p>
+          <p>Answer: \(Q(L)\)&#8203;\({}= 180\sqrt{L} + 300\). \(Q(64) = 1740\) units. 100 workers are needed.</p>
+        </div>
+      </article>
+
+      <!-- Problem 4 -->
+      <article class="card q" data-type="open">
+        <div class="q-text">
+          <p>A regional newspaper has 50 thousand subscribers of its printed edition. Their number \(S(t)\) (in thousands) is expected to change at the rate of \(S'(t)\)&#8203;\({}= -0.75\sqrt{t}\) thousand subscribers per month, \(t\) months from now. When the number of subscribers falls to 18 thousand, the newspaper plans to stop printing. Find the number of subscribers as a function of time. How many subscribers will there be after 9 months? When will the printed edition be stopped?</p>
+        </div>
+        <div class="q-answer">
+          <p>\(S(t)\)&#8203;\({}= \int\left(-0.75t^{\frac{1}{2}}\right) dt\)&#8203;\({}= -0.5t^{\frac{3}{2}} + C\).</p>
+          <p>\(S(0) = 0 + C = 50\) \(\Longrightarrow C = 50\).</p>
+          <p>\(50 - 0.5t^{\frac{3}{2}}\)&#8203;\({}= 18\)&#8203;\({}\Longrightarrow t^{\frac{3}{2}}\)&#8203;\({}= 64\)&#8203;\({}\Longrightarrow t\)&#8203;\({}= 64^{\frac{2}{3}}\)&#8203;\({}= 16\).</p>
+          <p>Answer: \(S(t)\)&#8203;\({}= 50 - 0.5t\sqrt{t}\). \(S(9) = 36.5\) thousand subscribers. The printed edition will be stopped after 16 months.</p>
+        </div>
+      </article>
+
+      <!-- Problem 5 -->
+      <article class="card q" data-type="open">
+        <div class="q-text">
+          <p>After a TV advertisement, the daily sales \(S(t)\) of a new energy drink were 500 packs. \(t\) days after the advertisement, the daily sales are changing at the rate of \(S'(t)\)&#8203;\({}= -36e^{-0.12t}\) packs per day. Find the daily sales as a function of time. How many packs a day will be sold 10 days after the advertisement? When will the daily sales fall to 260 packs?</p>
+        </div>
+        <div class="q-answer">
+          <p>\(S(t)\)&#8203;\({}= \int\left(-36e^{-0.12t}\right) dt\)&#8203;\({}= 300e^{-0.12t} + C\).</p>
+          <p>\(S(0) = 300 + C = 500\) \(\Longrightarrow C = 200\).</p>
+          <p>\(300e^{-0.12t} + 200\)&#8203;\({}= 260\)&#8203;\({}\Longrightarrow e^{-0.12t}\)&#8203;\({}= 0.2\)&#8203;\({}\Longrightarrow t\)&#8203;\({}= \dfrac{\ln 5}{0.12} \approx 13.4\).</p>
+          <p>Answer: \(S(t)\)&#8203;\({}= 300e^{-0.12t} + 200\). \(S(10) \approx 290\) packs. The level of 260 packs is reached after about 13.4 days.</p>
+        </div>
+      </article>
+
+      <!-- Problem 6 -->
+      <article class="card q" data-type="open">
+        <div class="q-text">
+          <p>A coffee chain currently has 25 franchise stores. The management expects that \(t\) years from now the number of stores \(N(t)\) will be increasing at the rate of \(N'(t)\)&#8203;\({}= \frac{60}{2t + 3}\) stores per year. Find the number of stores as a function of time. How many stores will the chain have after 6 years?</p>
+        </div>
+        <div class="q-answer">
+          <p>\(N(t)\)&#8203;\({}= 60\cdot\dfrac{1}{2}\ln(2t + 3)\)&#8203;\({}+ C\)&#8203;\({}= 30\ln(2t + 3) + C\).</p>
+          <p>\(N(0)\)&#8203;\({}= 30\ln 3 + C\)&#8203;\({}= 25\) \(\Longrightarrow C = 25 - 30\ln 3\).</p>
+          <p>Answer: \(N(t)\)&#8203;\({}= 30\ln\dfrac{2t + 3}{3}\)&#8203;\({}+ 25\). \(N(6)\)&#8203;\({}= 30\ln 5 + 25 \approx 73\) stores.</p>
+        </div>
+      </article>
+
+      <!-- Problem 7 -->
+      <article class="card q" data-type="open">
+        <div class="q-text">
+          <p>The monthly number of bookings \(B(t)\) (in hundreds) of a seaside hotel is seasonal. \(t\) months after the beginning of January, the bookings are changing at the rate of \(B'(t)\)&#8203;\({}= \frac{5\pi}{6}\cos\frac{\pi(t - 3)}{6}\) hundred bookings per month. At the beginning of April (\(t = 3\)), the hotel receives 800 bookings a month. Find the bookings function. How many bookings a month does the hotel receive at the beginning of July and at the beginning of January?</p>
+        </div>
+        <div class="q-answer">
+          <p>\(B(t)\)&#8203;\({}= \dfrac{5\pi}{6}\cdot\dfrac{6}{\pi}\sin\dfrac{\pi(t - 3)}{6}\)&#8203;\({}+ C\)&#8203;\({}= 5\sin\dfrac{\pi(t - 3)}{6}\)&#8203;\({}+ C\).</p>
+          <p>\(B(3) = 5\sin 0 + C = 8\) \(\Longrightarrow C = 8\).</p>
+          <p>Answer: \(B(t)\)&#8203;\({}= 5\sin\dfrac{\pi(t - 3)}{6}\)&#8203;\({}+ 8\). At the beginning of July \(B(6) = 13\), i.e. 1&nbsp;300 bookings. At the beginning of January \(B(0) = 3\), i.e. 300 bookings.</p>
+        </div>
+      </article>
+
+      <!-- Problem 8 -->
+      <article class="card q" data-type="open">
+        <div class="q-text">
+          <p>A supermarket chain launches a loyalty programme with 500 members. \(t\) weeks after the launch, the number of members \(N(t)\) is increasing at the rate of \(N'(t)\)&#8203;\({}= 50te^{-0.01t^2}\) members per week. Find the number of members of the programme as a function of time. How many members will the programme have after 10 weeks?</p>
+        </div>
+        <div class="q-answer">
+          <p>Substitution: \(a = -0.01t^2\), \(dt\)&#8203;\({}= -\dfrac{da}{0.02t}\).</p>
+          <p>\(\int 50te^{-0.01t^2}\, dt\)&#8203;\({}= -2500\int e^{a}\, da\) \(= -2500e^{-0.01t^2} + C\).</p>
+          <p>\(N(0) = -2500 + C = 500\) \(\Longrightarrow C = 3000\).</p>
+          <p>Answer: \(N(t)\)&#8203;\({}= 3000 - 2500e^{-0.01t^2}\). \(N(10)\)&#8203;\({}= 3000\)&#8203;\({}- 2500e^{-1} \approx 2080\) members.</p>
+        </div>
+      </article>
+
+      <!-- Problem 9 -->
+      <article class="card q" data-type="open">
+        <div class="q-text">
+          <p>The price \(p\) (in euros) of a smart watch is changing at the rate of \(p'(x)\)&#8203;\({}= -\frac{40\ln(x + 1)}{x + 1}\) euros per thousand watches, where \(x\) is the monthly quantity demanded in thousands (\(0 \le x \le 12\)). At the price of 150 euros, no watches are demanded. Find the demand (price) function. What price corresponds to a monthly demand of 9 thousand watches?</p>
+        </div>
+        <div class="q-answer">
+          <p>Substitution: \(a = \ln(x + 1)\), \(dx = (x + 1)\, da\).</p>
+          <p>\(\int\left(-\dfrac{40\ln(x + 1)}{x + 1}\right) dx\)&#8203;\({}= -40\int a\, da\) \(= -20\ln^2(x + 1) + C\).</p>
+          <p>\(p(0)\)&#8203;\({}= -20\ln^2 1 + C\)&#8203;\({}= 150\) \(\Longrightarrow C = 150\), because \(\ln 1 = 0\).</p>
+          <p>Answer: \(p(x)\)&#8203;\({}= 150 - 20\ln^2(x + 1)\). \(p(9)\)&#8203;\({}= 150\)&#8203;\({}- 20\ln^2 10 \approx 43.96\) euros.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section sources" aria-labelledby="h-src">
+    <h2 id="h-src">Sources</h2>
+    <p class="section-intro">More information on this section can be found in:</p>
+    <ul class="src-list">
+      <li><span class="src-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5C4 4.3 7.5 4 10 5.5V20c-2.5-1.5-6-1.2-8 0z"/><path d="M22 5.5C20 4.3 16.5 4 14 5.5V20c2.5-1.5 6-1.2 8 0z"/><path d="M10 5.5c.7-.4 1.3-.6 2-.6s1.3.2 2 .6"/></svg></span><span class="src-body">V. Būda. <cite>Matematiniai ekonominės analizės pagrindai</cite>. Vilnius, TEV, 2008.<span class="src-ch">Chapter 9</span></span></li>
+      <li><span class="src-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5C4 4.3 7.5 4 10 5.5V20c-2.5-1.5-6-1.2-8 0z"/><path d="M22 5.5C20 4.3 16.5 4 14 5.5V20c2.5-1.5 6-1.2 8 0z"/><path d="M10 5.5c.7-.4 1.3-.6 2-.6s1.3.2 2 .6"/></svg></span><span class="src-body">S. T. Tan. <cite>Applied Mathematics for the Managerial, Life, and Social Sciences</cite>. 3rd ed. Cengage Learning, 2010.<span class="src-ch">Chapters 11.1–11.2</span></span></li>
+    </ul>
+  </section>
+
+  <nav id="pager" class="pager" aria-label="Pages"></nav>
+</main>
+
+<footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>

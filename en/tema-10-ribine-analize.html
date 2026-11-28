@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marginal Analysis · Applied Mathematics</title>
+<meta name="description" content="Marginal analysis with the indefinite integral: recovering the revenue, total cost and profit functions from the marginal functions, finding the integration constant from the fixed costs, the price, the average cost and the maximum profit. Examples and practice problems.">
+<meta name="theme-color" content="#001a52">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="lt" href="../lt/tema-10-ribine-analize.html">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/style.css?v=104">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/site.js?v=104"></script>
+</head>
+<body data-page="m101">
+<noscript><p class="noscript">Please enable JavaScript for this website to work.</p></noscript>
+<header id="site-header" class="site-header"></header>
+
+<main id="main" class="wrap">
+  <nav id="crumbs" class="crumbs"></nav>
+
+  <header class="page-head">
+    <span class="eyebrow">Topic 10 · Applications · Section 1</span>
+    <h1>Marginal Analysis</h1>
+    <p class="lead">This section solves the reverse problem of Topic 6: from the marginal revenue, the marginal cost or the marginal profit, the revenue, total cost and profit functions are recovered by integration. They are then used to find the revenue, the cost, the profit, the price and the maximum profit.</p>
+    <ul class="jump">
+      <li><a href="#atkurimas">Recovering the functions</a></li>
+      <li><a href="#konstanta">Integration constant</a></li>
+      <li><a href="#eiga">How to solve</a></li>
+      <li><a href="#pavyzdziai">Examples</a></li>
+      <li><a href="#savarankiskai">Practice</a></li>
+    </ul>
+  </header>
+
+  <!-- ============ 1. RECOVERING THE FUNCTIONS ============ -->
+  <section class="section" id="atkurimas" aria-labelledby="h-rec">
+    <h2 id="h-rec">Recovering the revenue, cost and profit functions</h2>
+    <article class="card">
+      <p>In <a href="tema-6-ribine-analize.html">Topic 6</a> the marginal functions were found by differentiating the revenue, total cost and profit functions. In practice the reverse problem often occurs. First the marginal quantity is estimated, for example, from the cost of producing one more unit. Then, by integrating the marginal function, the corresponding revenue, cost or profit function is recovered.</p>
+      <p>Let \(x\) be the quantity produced and sold. The marginal revenue, the marginal cost and the marginal profit approximately show how much the corresponding quantity changes when the output and sales increase by one unit. Since each marginal function is the derivative of the corresponding function, the function itself is found by integration:</p>
+      <div class="anat dtbl dtbl-rows">
+        <div class="anat-card">
+          <div class="anat-head"><span class="ph-ico" aria-hidden="true">1</span><strong>Revenue</strong></div>
+          <ul class="flist">
+            <li><span class="fl-lab">Marginal revenue</span>\(MR(x) = R'(x)\)</li>
+            <li><span class="fl-lab">Recovered function</span>\(R(x)\)&#8203;\({}= \displaystyle\int MR(x)\, dx\)</li>
+          </ul>
+        </div>
+        <div class="anat-card">
+          <div class="anat-head"><span class="ph-ico" aria-hidden="true">2</span><strong>Total cost</strong></div>
+          <ul class="flist">
+            <li><span class="fl-lab">Marginal cost</span>\(MC(x) = TC'(x)\)</li>
+            <li><span class="fl-lab">Recovered function</span>\(TC(x)\)&#8203;\({}= \displaystyle\int MC(x)\, dx\)</li>
+          </ul>
+        </div>
+        <div class="anat-card">
+          <div class="anat-head"><span class="ph-ico" aria-hidden="true">3</span><strong>Profit</strong></div>
+          <ul class="flist">
+            <li><span class="fl-lab">Marginal profit</span>\(MP(x)\)&#8203;\({}= P'(x)\)&#8203;\({}= MR(x) - MC(x)\)</li>
+            <li><span class="fl-lab">Recovered function</span>\(P(x)\)&#8203;\({}= \displaystyle\int MP(x)\, dx\)</li>
+          </ul>
+        </div>
+      </div>
+      <p>The integrals are found by the methods of the <a href="tema-10.html#skaiciavimas">calculating integrals</a> sections: the basic formulas, the useful formulas or substitution.</p>
+
+      <h3 class="subhead" style="margin-top:20px">Other quantities</h3>
+      <p>After the functions are recovered, they are used to find other quantities:</p>
+      <ul>
+        <li><strong>the profit</strong> – when the revenue and the total cost are known: \(P(x) = R(x) - TC(x)\);</li>
+        <li><strong>the total cost</strong> – when the variable cost per unit \(V\) is constant: \(TC(x) = Vx + FC\);</li>
+        <li><strong>the price</strong> – the revenue is the price times the quantity, \(R = p\cdot x\), so \(p = \dfrac{R(x)}{x}\);</li>
+        <li><strong>the average total cost</strong> – \(\dfrac{TC(x)}{x}\);</li>
+        <li><strong>the maximum profit</strong> – as in <a href="tema-7-optimizavimas.html">optimization problems</a>: the critical point is found from the equation \(P'(x) = MP(x) = 0\).</li>
+      </ul>
+      <p class="tip"><strong>Keep the notation distinct.</strong> The lower-case \(p\) denotes the unit price, and the capital \(P\) denotes the profit.</p>
+    </article>
+  </section>
+
+  <!-- ============ 2. THE INTEGRATION CONSTANT ============ -->
+  <section class="section" id="konstanta" aria-labelledby="h-const">
+    <h2 id="h-const">Finding the integration constant</h2>
+    <article class="card">
+      <p>An indefinite integral gives a family of functions that differ by the constant \(C\). To find the actual revenue, total cost or profit function, an additional condition is needed – in the same way as the <a href="tema-10.html#atskiroji">particular antiderivative</a> is found. The condition follows from the <strong>fixed costs</strong> \(FC\), by considering the case \(x = 0\):</p>
+      <div class="anat dtbl dtbl-rows lvl">
+        <div class="anat-card k0">
+          <div class="anat-head"><span class="ph-ico" aria-hidden="true">1</span><strong>Revenue</strong></div>
+          <ul class="flist"><li style="padding:6px 0">\(R(0) = 0\)</li></ul>
+          <p class="lvl-txt">If nothing is sold, there is no revenue.</p>
+        </div>
+        <div class="anat-card k1">
+          <div class="anat-head"><span class="ph-ico" aria-hidden="true">2</span><strong>Total cost</strong></div>
+          <ul class="flist"><li style="padding:6px 0">\(TC(0) = FC\)</li></ul>
+          <p class="lvl-txt">If nothing is produced, there are no variable costs, so the total cost equals the fixed costs.</p>
+        </div>
+        <div class="anat-card k2">
+          <div class="anat-head"><span class="ph-ico" aria-hidden="true">3</span><strong>Profit</strong></div>
+          <ul class="flist"><li style="padding:6px 0">\(P(0) = -FC\)</li></ul>
+          <p class="lvl-txt">If nothing is produced and sold, \(P(0) = R(0) - TC(0)\) \(= 0 - FC = -FC\). The loss equals the fixed costs.</p>
+        </div>
+      </div>
+      <p>The problems usually give only the fixed costs. The condition is chosen according to the function being recovered.</p>
+      <p class="tip"><strong>Important.</strong> The constant \(C\) equals \(0\), \(FC\) or \(-FC\) only if the sum of the other terms of the antiderivative is zero at \(x = 0\). For example, the terms of a polynomial without the constant term and \(\sqrt{x}\) are then equal to zero. But the terms \(e^{-0.01x}\), \(\ln(x + 10)\) and \(\sqrt{x + 25}\) take non-zero values at \(x = 0\). Therefore \(x = 0\) is substituted into the whole antiderivative, and \(C\) is found from the resulting equation.</p>
+    </article>
+  </section>
+
+  <!-- ============ 3. HOW TO SOLVE ============ -->
+  <section class="section" id="eiga" aria-labelledby="h-how">
+    <h2 id="h-how">How to solve</h2>
+    <article class="card">
+      <ol class="steps-list">
+        <li>Identify which marginal function is given: \(MR\), \(MC\) or \(MP\).</li>
+        <li>Integrate the given function and write the function obtained with the integration constant \(C\).</li>
+        <li>Substitute \(x = 0\) into the function obtained and set it equal to the value given by the corresponding condition \(R(0) = 0\), \(TC(0) = FC\) or \(P(0) = -FC\). Find \(C\) from the resulting equation.</li>
+        <li>Write the recovered function. If \(MR\) and \(MC\) are given, the profit function is found by the formula \(P(x) = R(x) - TC(x)\).</li>
+        <li>Answer the questions of the problem. For example, find the value of the function at a given quantity, the average total cost \(\frac{TC(x)}{x}\), the price \(\frac{R(x)}{x}\) or the maximum profit.</li>
+      </ol>
+
+      <details class="more more--mistake">
+        <summary><span class="ico" aria-hidden="true">!</span>Common mistakes</summary>
+        <div class="more-body">
+          <ul>
+            <li><strong>The integration constant is forgotten.</strong> Without \(C\) the additional condition cannot be applied, and the recovered function would be wrong.</li>
+            <li><strong>\(C = FC\) is written at once.</strong> This is possible only if the other terms are zero at \(x = 0\). The values of the terms \(e^{-0.01x}\), \(\ln(x + 10)\), \(\sqrt{x + 25}\) at \(x = 0\) are not zero.</li>
+            <li><strong>The conditions are confused.</strong> For the revenue – \(R(0) = 0\), for the total cost – \(TC(0) = FC\), for the profit – \(P(0) = -FC\), not \(P(0) = FC\).</li>
+            <li><strong>One constant for several functions.</strong> When both the revenue and the cost are recovered, each function has its own constant, for example \(C_1\) and \(C_2\).</li>
+            <li><strong>The price is taken to be the marginal revenue.</strong> The price is found from the revenue: \(p = \frac{R(x)}{x}\), not \(p = MR(x)\).</li>
+          </ul>
+        </div>
+      </details>
+    </article>
+  </section>
+
+  <!-- ============ 4. EXAMPLES ============ -->
+  <section class="section" id="pavyzdziai" aria-labelledby="h-ex">
+    <h2 id="h-ex">Examples</h2>
+    <p class="section-intro">Try to solve each problem yourself first, then reveal the solution one step at a time.</p>
+    <h3 class="subhead">Polynomial marginal functions</h3>
+
+    <!-- Example 1: AM 10.4, Example 1 -->
+    <article class="card example" id="pavyzdys-1">
+      <header class="example-head">
+        <span class="example-tag">Example 1</span>
+        <h3>The total cost of a furniture workshop</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        A furniture workshop estimates that the marginal cost of producing \(x\) chairs per month is \(MC(x)\)&#8203;\({}= 0.006x^2 - 1.2x + 90\) euros per chair. The fixed costs are 2&nbsp;000 euros per month. a) Find the total cost function. b) Find the total cost of producing 100 chairs per month.
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>Integration</span></h4>
+          <p>The marginal cost is given, so the total cost function is found by integrating it. Each term is integrated by the power formula:</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} TC(x) &amp;= \int\left(0.006x^2 - 1.2x + 90\right) dx \\ &amp;= 0.006\cdot\frac{x^3}{3} - 1.2\cdot\frac{x^2}{2} + 90x + C \\ &amp;= 0.002x^3 - 0.6x^2 + 90x + C \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;TC(x) \\ &amp;= \int\left(0.006x^2 - 1.2x + 90\right) dx \\ &amp;= 0.006\cdot\frac{x^3}{3} - 1.2\cdot\frac{x^2}{2} + 90x + C \\ &amp;= 0.002x^3 - 0.6x^2 + 90x + C \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>The integration constant</span></h4>
+          <p>If nothing is produced, the total cost equals the fixed costs: \(TC(0) = FC = 2000\). We substitute \(x = 0\):</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} TC(0) &amp;= 0.002\cdot 0^3 - 0.6\cdot 0^2 + 90\cdot 0 + C = 2000 \;\Longrightarrow\; C = 2000 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;TC(0) \\ &amp;= 0.002\cdot 0^3 - 0.6\cdot 0^2 + 90\cdot 0 + C \\ &amp;= 2000 \\ &amp;\Longrightarrow\; C = 2000 \end{aligned} \]</div>
+          <div class="fit-sm">\[ TC(x) = 0.002x^3 - 0.6x^2 + 90x + 2000 \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>The cost at \(x = 100\)</span></h4>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} TC(100) &amp;= 0.002\cdot 100^3 - 0.6\cdot 100^2 + 90\cdot 100 + 2000 \\ &amp;= 2000 - 6000 + 9000 + 2000 = 7000 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;TC(100) \\ &amp;= 0.002\cdot 100^3 - 0.6\cdot 100^2 \\ &amp;\phantom{=}\; {}+ 90\cdot 100 + 2000 \\ &amp;= 2000 - 6000 + 9000 + 2000 \\ &amp;= 7000 \end{aligned} \]</div>
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            <p>a) \(TC(x)\)&#8203;\({}= 0.002x^3 - 0.6x^2\)&#8203;\({}+ 90x + 2000\).</p><p style="margin:0">b) The total cost of producing 100 chairs per month is 7&nbsp;000 euros.</p>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- Example 2: AM 10.4, Example 2 -->
+    <article class="card example" id="pavyzdys-2">
+      <header class="example-head">
+        <span class="example-tag">Example 2</span>
+        <h3>The revenue and the demand for kettles</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        A shop estimates that the marginal revenue from selling \(x\) electric kettles per week is \(MR(x) = 120 - 0.4x\) euros per kettle. a) Find the total revenue function. b) Find the weekly revenue and the price of one kettle when 200 kettles are sold. c) Find the demand function.
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>Integration</span></h4>
+          <p>The marginal revenue is given, so we integrate it:</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} R(x) &amp;= \int (120 - 0.4x)\, dx \\ &amp;= 120x - 0.4\cdot\frac{x^2}{2} + C = 120x - 0.2x^2 + C \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;R(x) = \int (120 - 0.4x)\, dx \\ &amp;= 120x - 0.4\cdot\frac{x^2}{2} + C \\ &amp;= 120x - 0.2x^2 + C \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>The integration constant</span></h4>
+          <p>If nothing is sold, there is no revenue: \(R(0) = 0\).</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} R(0) &amp;= 120\cdot 0 - 0.2\cdot 0^2 + C = 0 \;\Longrightarrow\; C = 0 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;R(0) = 120\cdot 0 - 0.2\cdot 0^2 + C \\ &amp;= 0 \\ &amp;\Longrightarrow\; C = 0 \end{aligned} \]</div>
+          <div class="fit-sm">\[ R(x) = 120x - 0.2x^2 \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>The revenue and the price at \(x = 200\)</span></h4>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} R(200) &amp;= 120\cdot 200 - 0.2\cdot 200^2 = 24\,000 - 8000 = 16\,000 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;R(200) = 120\cdot 200 - 0.2\cdot 200^2 \\ &amp;= 24\,000 - 8000 = 16\,000 \end{aligned} \]</div>
+          <p>The revenue is the price times the quantity, \(R = p\cdot x\), so the price is found by dividing the revenue by the quantity sold:</p>
+          <div class="fit-sm">\[ p = \frac{R(200)}{200} = \frac{16\,000}{200} = 80 \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">4</span><span>The demand function</span></h4>
+          <p>In the same way, we find the price for any positive quantity \(x\):</p>
+          <div class="fit-sm">\[ p = \frac{R(x)}{x} = \frac{120x - 0.2x^2}{x} = 120 - 0.2x \]</div>
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            <p>a) \(R(x) = 120x - 0.2x^2\).</p><p>b) When 200 kettles are sold, the weekly revenue is 16&nbsp;000 euros, and the price of one kettle is 80 euros.</p><p style="margin:0">c) \(p = 120 - 0.2x\).</p>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- Example 3: AM 10.4, Example 3 -->
+    <article class="card example" id="pavyzdys-3">
+      <header class="example-head">
+        <span class="example-tag">Example 3</span>
+        <h3>The profit of a coffee machine manufacturer</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        The marginal profit of a manufacturer of coffee machines is \(MP(x) = 36 - 0.012x\) euros per machine, where \(x\) is the number of machines produced and sold per month. The fixed costs are 25&nbsp;000 euros per month. a) Find the profit function. b) How many machines does the manufacturer have to produce and sell to make the monthly profit as large as possible? Find this profit.
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>Integration</span></h4>
+          <p>The marginal profit is given, so we integrate it:</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} P(x) &amp;= \int (36 - 0.012x)\, dx \\ &amp;= 36x - 0.012\cdot\frac{x^2}{2} + C = 36x - 0.006x^2 + C \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;P(x) = \int (36 - 0.012x)\, dx \\ &amp;= 36x - 0.012\cdot\frac{x^2}{2} + C \\ &amp;= 36x - 0.006x^2 + C \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>The integration constant</span></h4>
+          <p>If nothing is produced and sold, the loss equals the fixed costs: \(P(0) = -FC = -25\,000\).</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} P(0) &amp;= 36\cdot 0 - 0.006\cdot 0^2 + C = -25\,000 \;\Longrightarrow\; C = -25\,000 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;P(0) = 36\cdot 0 - 0.006\cdot 0^2 + C \\ &amp;= -25\,000 \\ &amp;\Longrightarrow\; C = -25\,000 \end{aligned} \]</div>
+          <div class="fit-sm">\[ P(x) = 36x - 0.006x^2 - 25\,000 \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>The critical point</span></h4>
+          <p>The critical point is found from the equation \(P^{\prime}(x)\)&#8203;\({}= MP(x)\)&#8203;\({}= 0\):</p>
+          <div class="fit-sm">\[ 36 - 0.012x = 0 \;\Longrightarrow\; x = 3000 \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">4</span><span>The second derivative test</span></h4>
+          <p>We apply the <a href="tema-7-optimizavimas.html#pozymis">second derivative test</a>:</p>
+          <div class="fit-sm">\[ \begin{aligned} P^{\prime\prime}(x) &amp;= -0.012 \\ P^{\prime\prime}(3000) &amp;= -0.012 &lt; 0 \end{aligned} \]</div>
+          <p>The second derivative at the critical point is negative, so \(x = 3000\) is the maximum point.</p>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">5</span><span>The maximum profit</span></h4>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} P(3000) &amp;= 36\cdot 3000 - 0.006\cdot 3000^2 - 25\,000 \\ &amp;= 108\,000 - 54\,000 - 25\,000 = 29\,000 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;P(3000) \\ &amp;= 36\cdot 3000 - 0.006\cdot 3000^2 \\ &amp;\phantom{=}\; {}- 25\,000 \\ &amp;= 108\,000 - 54\,000 - 25\,000 \\ &amp;= 29\,000 \end{aligned} \]</div>
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            <p>a) \(P(x)\)&#8203;\({}= 36x - 0.006x^2 - 25\,000\).</p><p style="margin:0">b) The maximum monthly profit of 29&nbsp;000 euros is reached when 3&nbsp;000 machines are produced and sold.</p>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- Example 4: AM 10.4, Example 4 -->
+    <article class="card example" id="pavyzdys-4">
+      <header class="example-head">
+        <span class="example-tag">Example 4</span>
+        <h3>The revenue, cost and profit of dough mixers</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        A producer of bakery equipment estimates the marginal revenue and the marginal cost of producing and selling \(x\) dough mixers per month. The estimates are \(MR(x) = 150 - 0.2x\) and \(MC(x)\)&#8203;\({}= 0.003x^2 - 0.8x + 60\) (euros per mixer). The fixed costs are 8&nbsp;000 euros per month. a) Find the revenue, total cost and profit functions. b) Find the monthly profit and the price of one mixer when 200 mixers are produced and sold.
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>The revenue function</span></h4>
+          <p>We integrate the marginal revenue and apply the condition \(R(0) = 0\). Each function has its own integration constant, so they are denoted \(C_1\) and \(C_2\):</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} R(x) &amp;= \int (150 - 0.2x)\, dx = 150x - 0.1x^2 + C_1 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;R(x) = \int (150 - 0.2x)\, dx \\ &amp;= 150x - 0.1x^2 + C_1 \end{aligned} \]</div>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} R(0) &amp;= 150\cdot 0 - 0.1\cdot 0^2 + C_1 = 0 \;\Longrightarrow\; C_1 = 0 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;R(0) = 150\cdot 0 - 0.1\cdot 0^2 + C_1 \\ &amp;= 0 \\ &amp;\Longrightarrow\; C_1 = 0 \end{aligned} \]</div>
+          <div class="fit-sm">\[ R(x) = 150x - 0.1x^2 \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>The total cost function</span></h4>
+          <p>We integrate the marginal cost and apply the condition \(TC(0) = FC = 8000\):</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} TC(x) &amp;= \int\left(0.003x^2 - 0.8x + 60\right) dx \\ &amp;= 0.001x^3 - 0.4x^2 + 60x + C_2 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;TC(x) \\ &amp;= \int\left(0.003x^2 - 0.8x + 60\right) dx \\ &amp;= 0.001x^3 - 0.4x^2 + 60x + C_2 \end{aligned} \]</div>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} TC(0) &amp;= 0.001\cdot 0^3 - 0.4\cdot 0^2 + 60\cdot 0 + C_2 = 8000 \;\Longrightarrow\; C_2 = 8000 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;TC(0) \\ &amp;= 0.001\cdot 0^3 - 0.4\cdot 0^2 + 60\cdot 0 + C_2 \\ &amp;= 8000 \\ &amp;\Longrightarrow\; C_2 = 8000 \end{aligned} \]</div>
+          <div class="fit-sm">\[ TC(x) = 0.001x^3 - 0.4x^2 + 60x + 8000 \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>The profit function</span></h4>
+          <p>The profit is the difference between the revenue and the total cost:</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} P(x) &amp;= R(x) - TC(x) \\ &amp;= 150x - 0.1x^2 - \left(0.001x^3 - 0.4x^2 + 60x + 8000\right) \\ &amp;= -0.001x^3 + 0.3x^2 + 90x - 8000 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;P(x) = R(x) - TC(x) \\ &amp;= 150x - 0.1x^2 \\ &amp;\phantom{=}\; {}- \left(0.001x^3 - 0.4x^2 + 60x + 8000\right) \\ &amp;= -0.001x^3 + 0.3x^2 + 90x - 8000 \end{aligned} \]</div>
+
+          <details class="more more--alt">
+            <summary><span class="ico" aria-hidden="true">⇄</span>Another method: integrating the marginal profit</summary>
+            <div class="more-body">
+          <p>The profit function can also be found without recovering the revenue and cost functions. First we find the marginal profit – the difference between the marginal revenue and the marginal cost:</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} MP(x) &amp;= MR(x) - MC(x) = (150 - 0.2x) - \left(0.003x^2 - 0.8x + 60\right) \\ &amp;= -0.003x^2 + 0.6x + 90 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;MP(x) = MR(x) - MC(x) \\ &amp;= (150 - 0.2x) \\ &amp;\phantom{=}\; {}- \left(0.003x^2 - 0.8x + 60\right) \\ &amp;= -0.003x^2 + 0.6x + 90 \end{aligned} \]</div>
+          <p>The profit function is found by integrating the marginal profit:</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} P(x) &amp;= \int\left(-0.003x^2 + 0.6x + 90\right) dx \\ &amp;= -0.001x^3 + 0.3x^2 + 90x + C_3 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;P(x) \\ &amp;= \int\left(-0.003x^2 + 0.6x + 90\right) dx \\ &amp;= -0.001x^3 + 0.3x^2 + 90x + C_3 \end{aligned} \]</div>
+          <p>If nothing is produced and sold, the loss equals the fixed costs: \(P(0) = -FC = -8000\). We substitute \(x = 0\):</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} P(0) &amp;= -0.001\cdot 0^3 + 0.3\cdot 0^2 + 90\cdot 0 + C_3 = -8000 \;\Longrightarrow\; C_3 = -8000 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;P(0) \\ &amp;= -0.001\cdot 0^3 + 0.3\cdot 0^2 \\ &amp;\phantom{=}\; {}+ 90\cdot 0 + C_3 \\ &amp;= -8000 \\ &amp;\Longrightarrow\; C_3 = -8000 \end{aligned} \]</div>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} P(x) &amp;= -0.001x^3 + 0.3x^2 + 90x - 8000 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;P(x) = -0.001x^3 + 0.3x^2 \\ &amp;\phantom{=}\; {}+ 90x - 8000 \end{aligned} \]</div>
+          <p>We obtained the same profit function.</p>
+            </div>
+          </details>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">4</span><span>The profit and the price at \(x = 200\)</span></h4>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} P(200) &amp;= -0.001\cdot 200^3 + 0.3\cdot 200^2 + 90\cdot 200 - 8000 \\ &amp;= -8000 + 12\,000 + 18\,000 - 8000 = 14\,000 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;P(200) \\ &amp;= -0.001\cdot 200^3 + 0.3\cdot 200^2 \\ &amp;\phantom{=}\; {}+ 90\cdot 200 - 8000 \\ &amp;= -8000 + 12\,000 + 18\,000 - 8000 \\ &amp;= 14\,000 \end{aligned} \]</div>
+          <p>By the revenue formula \(R = p\cdot x\), the price is found by dividing the revenue by the quantity sold:</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} p = \frac{R(200)}{200} &amp;= \frac{150\cdot 200 - 0.1\cdot 200^2}{200} \\ &amp;= 150 - 0.1\cdot 200 = 130 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;p = \frac{R(200)}{200} = \frac{150\cdot 200 - 0.1\cdot 200^2}{200} \\ &amp;= 150 - 0.1\cdot 200 = 130 \end{aligned} \]</div>
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            <p>a) \(R(x) = 150x - 0.1x^2\), \(TC(x)\)&#8203;\({}= 0.001x^3 - 0.4x^2\)&#8203;\({}+ 60x + 8000\), \(P(x)\)&#8203;\({}= -0.001x^3 + 0.3x^2\)&#8203;\({}+ 90x - 8000\).</p><p style="margin:0">b) When 200 mixers are produced and sold per month, the profit is 14&nbsp;000 euros, and the price of one mixer is 130 euros.</p>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <h3 class="subhead">Other elementary functions and useful formulas</h3>
+
+    <!-- Example 5: AM 10.4, Example 5 -->
+    <article class="card example" id="pavyzdys-5">
+      <header class="example-head">
+        <span class="example-tag">Example 5</span>
+        <h3>The cost of a craft brewery</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        A craft brewery estimates that the marginal cost of brewing \(x\) hectolitres of beer per month is \(MC(x)\)&#8203;\({}= 40 + \frac{300}{\sqrt{x}}\) euros per hectolitre. The fixed costs are 5&nbsp;000 euros per month. a) Find the total cost function. b) Find the total cost and the average cost of one hectolitre when 400 hectolitres are brewed per month.
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>Integration</span></h4>
+          <p>The fraction is written as a power, \(\frac{300}{\sqrt{x}}\)&#8203;\({}= 300x^{-\frac{1}{2}}\), and the power formula is applied:</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} TC(x) &amp;= \int\left(40 + 300x^{-\frac{1}{2}}\right) dx \\ &amp;= 40x + 300\cdot\frac{x^{\frac{1}{2}}}{\frac{1}{2}} + C = 40x + 600\sqrt{x} + C \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;TC(x) \\ &amp;= \int\left(40 + 300x^{-\frac{1}{2}}\right) dx \\ &amp;= 40x + 300\cdot\frac{x^{\frac{1}{2}}}{\frac{1}{2}} + C \\ &amp;= 40x + 600\sqrt{x} + C \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>The integration constant</span></h4>
+          <p>The marginal cost is not defined at \(x = 0\), but the total cost function obtained is defined for a zero quantity as well. Therefore the condition \(TC(0) = FC = 5000\) is applied to it:</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} TC(0) &amp;= 40\cdot 0 + 600\sqrt{0} + C = 5000 \;\Longrightarrow\; C = 5000 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;TC(0) = 40\cdot 0 + 600\sqrt{0} + C \\ &amp;= 5000 \\ &amp;\Longrightarrow\; C = 5000 \end{aligned} \]</div>
+          <div class="fit-sm">\[ TC(x) = 40x + 600\sqrt{x} + 5000 \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>The total and the average cost</span></h4>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} TC(400) &amp;= 40\cdot 400 + 600\sqrt{400} + 5000 \\ &amp;= 16\,000 + 12\,000 + 5000 = 33\,000 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;TC(400) \\ &amp;= 40\cdot 400 + 600\sqrt{400} + 5000 \\ &amp;= 16\,000 + 12\,000 + 5000 = 33\,000 \end{aligned} \]</div>
+          <div class="fit-sm">\[ \frac{TC(400)}{400} = \frac{33\,000}{400} = 82.5 \]</div>
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            <p>a) \(TC(x)\)&#8203;\({}= 40x + 600\sqrt{x} + 5000\).</p><p style="margin:0">b) Brewing 400 hectolitres per month costs 33&nbsp;000 euros, i.e. 82.5 euros per hectolitre on average.</p>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- Example 6: AM 10.4, Example 6 -->
+    <article class="card example" id="pavyzdys-6">
+      <header class="example-head">
+        <span class="example-tag">Example 6</span>
+        <h3>The revenue and profit of a language school</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        An online language school estimates that the marginal revenue from selling \(x\) course subscriptions per month is \(MR(x)\)&#8203;\({}= 60 + 40e^{-0.01x}\) euros per subscription. Discounts are offered for larger groups. Each subscription costs the school 45 euros, and the fixed costs are 2&nbsp;000 euros per month. a) Find the revenue function. b) Find the profit function. c) Find the revenue and the profit from selling 100 subscriptions.
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>Integration</span></h4>
+          <p>The exponential function has a linear argument (\(a = -0.01\)), so it is integrated by the useful formula:</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} R(x) &amp;= \int\left(60 + 40e^{-0.01x}\right) dx \\ &amp;= 60x + 40\cdot\frac{1}{-0.01}e^{-0.01x} + C = 60x - 4000e^{-0.01x} + C \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;R(x) \\ &amp;= \int\left(60 + 40e^{-0.01x}\right) dx \\ &amp;= 60x + 40\cdot\frac{1}{-0.01}e^{-0.01x} + C \\ &amp;= 60x - 4000e^{-0.01x} + C \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>The integration constant</span></h4>
+          <p>The term with \(e^{-0.01x}\) is not zero at \(x = 0\), because \(e^0 = 1\). Therefore \(x = 0\) is substituted into the whole expression, and the condition \(R(0) = 0\) is applied:</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} R(0) &amp;= 60\cdot 0 - 4000e^0 + C = -4000 + C = 0 \;\Longrightarrow\; C = 4000 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;R(0) = 60\cdot 0 - 4000e^0 + C \\ &amp;= -4000 + C = 0 \\ &amp;\Longrightarrow\; C = 4000 \end{aligned} \]</div>
+          <div class="fit-sm">\[ R(x) = 60x - 4000e^{-0.01x} + 4000 \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>The profit function</span></h4>
+          <p>The variable cost of one subscription is constant (\(V = 45\) euros), and the fixed costs are \(FC = 2000\) euros. We set up the total cost function:</p>
+          <div class="fit-sm">\[ TC(x) = Vx + FC = 45x + 2000 \]</div>
+          <p>The profit is found by subtracting the total cost from the revenue:</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} P(x) &amp;= R(x) - TC(x) = 60x - 4000e^{-0.01x} + 4000 - 45x - 2000 \\ &amp;= 15x - 4000e^{-0.01x} + 2000 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;P(x) = R(x) - TC(x) \\ &amp;= 60x - 4000e^{-0.01x} + 4000 \\ &amp;\phantom{=}\; {}- 45x - 2000 \\ &amp;= 15x - 4000e^{-0.01x} + 2000 \end{aligned} \]</div>
+          <p>Check: \(P(0)\)&#8203;\({}= -4000 + 2000\)&#8203;\({}= -2000\)&#8203;\({}= -FC\).</p>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">4</span><span>The revenue and the profit at \(x = 100\)</span></h4>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} R(100) &amp;= 6000 - 4000e^{-1} + 4000 \\ &amp;\approx 8528.48 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;R(100) = 6000 - 4000e^{-1} + 4000 \\ &amp;\approx 8528.48 \end{aligned} \]</div>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} P(100) &amp;= 1500 - 4000e^{-1} + 2000 \\ &amp;\approx 2028.48 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;P(100) = 1500 - 4000e^{-1} + 2000 \\ &amp;\approx 2028.48 \end{aligned} \]</div>
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            <p>a) \(R(x)\)&#8203;\({}= 60x - 4000e^{-0.01x}\)&#8203;\({}+ 4000\).</p><p>b) \(P(x)\)&#8203;\({}= 15x - 4000e^{-0.01x}\)&#8203;\({}+ 2000\).</p><p style="margin:0">c) Selling 100 subscriptions per month brings a revenue of about 8&nbsp;528.48 euros and a profit of about 2&nbsp;028.48 euros.</p>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- Example 7: AM 10.4, Example 7 -->
+    <article class="card example" id="pavyzdys-7">
+      <header class="example-head">
+        <span class="example-tag">Example 7</span>
+        <h3>The cost of a catering company</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        The marginal cost of a catering company preparing \(x\) meals per day is \(MC(x)\)&#8203;\({}= 20 + \frac{300}{x + 10}\) euros per meal. The fixed costs are 1&nbsp;500 euros per day. a) Find the total cost function. b) How much does it cost to prepare 90 meals per day?
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>Integration</span></h4>
+          <p>The denominator of the second term is a linear function (\(a = 1\)), so the useful formula is applied. Since \(x + 10 &gt; 0\), the argument of the logarithm is positive, and the absolute value is not needed:</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} TC(x) &amp;= \int\left(20 + \frac{300}{x + 10}\right) dx = 20x + 300\ln(x + 10) + C \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;TC(x) = \int\left(20 + \frac{300}{x + 10}\right) dx \\ &amp;= 20x + 300\ln(x + 10) + C \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>The integration constant</span></h4>
+          <p>The logarithmic term is not zero at \(x = 0\). We apply the condition \(TC(0) = FC = 1500\):</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} TC(0) &amp;= 20\cdot 0 + 300\ln(0 + 10) + C = 300\ln 10 + C = 1500 \\ &amp;\;\Longrightarrow\; C = 1500 - 300\ln 10 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;TC(0) \\ &amp;= 20\cdot 0 + 300\ln(0 + 10) + C \\ &amp;= 300\ln 10 + C = 1500 \\ &amp;\Longrightarrow\; C = 1500 - 300\ln 10 \end{aligned} \]</div>
+          <p>By the property of logarithms \(\ln a - \ln b\)&#8203;\({}= \ln\frac{a}{b}\) and the equality \(\frac{x + 10}{10}\)&#8203;\({}= 0.1x + 1\), the function can be written in a shorter form:</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} TC(x) &amp;= 20x + 300\ln(x + 10) - 300\ln 10 + 1500 \\ &amp;= 20x + 300\ln\frac{x + 10}{10} + 1500 \\ &amp;= 20x + 300\ln(0.1x + 1) + 1500 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;TC(x) = 20x + 300\ln(x + 10) \\ &amp;\phantom{=}\; {}- 300\ln 10 + 1500 \\ &amp;= 20x + 300\ln\frac{x + 10}{10} + 1500 \\ &amp;= 20x + 300\ln(0.1x + 1) + 1500 \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>The cost at \(x = 90\)</span></h4>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} TC(90) &amp;= 20\cdot 90 + 300\ln(0.1\cdot 90 + 1) + 1500 \\ &amp;= 1800 + 300\ln 10 + 1500 = 3300 + 300\ln 10 \approx 3990.78 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;TC(90) \\ &amp;= 20\cdot 90 + 300\ln(0.1\cdot 90 + 1) + 1500 \\ &amp;= 1800 + 300\ln 10 + 1500 \\ &amp;= 3300 + 300\ln 10 \approx 3990.78 \end{aligned} \]</div>
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            <p>a) \(TC(x)\)&#8203;\({}= 20x\)&#8203;\({}+ 300\ln(0.1x + 1)\)&#8203;\({}+ 1500\).</p><p style="margin:0">b) Preparing 90 meals per day costs about 3&nbsp;990.78 euros.</p>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- Example 8: AM 10.4, Example 8 -->
+    <article class="card example" id="pavyzdys-8">
+      <header class="example-head">
+        <span class="example-tag">Example 8</span>
+        <h3>The profit of a car wash</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        A car wash estimates its marginal profit as \(MP(x)\)&#8203;\({}= \frac{300}{\sqrt{x + 25}}\)&#8203;\({}- 6\) euros per wash, where \(x\) is the number of washes per month. The fixed costs are 4&nbsp;000 euros per month. a) Find the profit function. b) Find the number of washes that maximizes the monthly profit and find this profit.
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>Integration</span></h4>
+          <p>The first term is integrated by the useful formula \(\int\frac{1}{\sqrt{ax + b}}\, dx\) \(= \frac{1}{a}\cdot 2\sqrt{ax + b}\)&#8203;\({}+ C\) with \(a = 1\):</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} P(x) &amp;= \int\left(\frac{300}{\sqrt{x + 25}} - 6\right) dx \\ &amp;= 300\cdot 2\sqrt{x + 25} - 6x + C = 600\sqrt{x + 25} - 6x + C \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;P(x) \\ &amp;= \int\left(\frac{300}{\sqrt{x + 25}} - 6\right) dx \\ &amp;= 300\cdot 2\sqrt{x + 25} - 6x + C \\ &amp;= 600\sqrt{x + 25} - 6x + C \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>The integration constant</span></h4>
+          <p>We apply the condition \(P(0) = -FC = -4000\):</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} P(0) &amp;= 600\sqrt{0 + 25} - 6\cdot 0 + C = 3000 + C = -4000 \\ &amp;\;\Longrightarrow\; C = -7000 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;P(0) \\ &amp;= 600\sqrt{0 + 25} - 6\cdot 0 + C \\ &amp;= 3000 + C = -4000 \\ &amp;\Longrightarrow\; C = -7000 \end{aligned} \]</div>
+          <div class="fit-sm">\[ P(x) = 600\sqrt{x + 25} - 6x - 7000 \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>The critical point</span></h4>
+          <p>The critical point is found from the equation \(P^{\prime}(x)\)&#8203;\({}= MP(x)\)&#8203;\({}= 0\). The marginal profit is written as one fraction. The common denominator is \(\sqrt{x + 25}\), so 6 is multiplied and divided by \(\sqrt{x + 25}\):</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} \frac{300}{\sqrt{x + 25}} - 6 &amp;= \frac{300}{\sqrt{x + 25}} - \frac{6\sqrt{x + 25}}{\sqrt{x + 25}} \\ &amp;= \frac{300 - 6\sqrt{x + 25}}{\sqrt{x + 25}} \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;\frac{300}{\sqrt{x + 25}} - 6 = \frac{300}{\sqrt{x + 25}} - \frac{6\sqrt{x + 25}}{\sqrt{x + 25}} \\ &amp;= \frac{300 - 6\sqrt{x + 25}}{\sqrt{x + 25}} \end{aligned} \]</div>
+          <p>A fraction equals zero when its numerator equals zero, while its denominator is not equal to zero:</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} &amp;\frac{300 - 6\sqrt{x + 25}}{\sqrt{x + 25}} = 0 \;\Longrightarrow\; \begin{cases} 300 - 6\sqrt{x + 25} = 0 \\ \sqrt{x + 25} \ne 0 \end{cases} \\ &amp;\Longrightarrow\; \begin{cases} \sqrt{x + 25} = 50 \\ x \ne -25 \end{cases} \;\Longrightarrow\; x + 25 = 2500 \;\Longrightarrow\; x = 2475 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;\frac{300 - 6\sqrt{x + 25}}{\sqrt{x + 25}} = 0 \\ &amp;\Longrightarrow\; \begin{cases} 300 - 6\sqrt{x + 25} = 0 \\ \sqrt{x + 25} \ne 0 \end{cases} \\ &amp;\Longrightarrow\; \begin{cases} \sqrt{x + 25} = 50 \\ x \ne -25 \end{cases} \\ &amp;\Longrightarrow\; x + 25 = 2500 \;\Longrightarrow\; x = 2475 \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">4</span><span>The second derivative test</span></h4>
+          <p>We differentiate the marginal profit \(MP(x)\)&#8203;\({}= 300(x + 25)^{-\frac{1}{2}}\)&#8203;\({}- 6\) and substitute the critical point:</p>
+          <div class="fit-sm">\[ P^{\prime\prime}(x) = -150(x + 25)^{-\frac{3}{2}} \]</div>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} P^{\prime\prime}(2475) &amp;= -150\cdot 2500^{-\frac{3}{2}} = -\frac{150}{125\,000} = -0.0012 &lt; 0 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;P^{\prime\prime}(2475) \\ &amp;= -150\cdot 2500^{-\frac{3}{2}} \\ &amp;= -\frac{150}{125\,000} = -0.0012 &lt; 0 \end{aligned} \]</div>
+          <p>The second derivative at the critical point is negative, so \(x = 2475\) is the maximum point.</p>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">5</span><span>The maximum profit</span></h4>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} P(2475) &amp;= 600\cdot 50 - 6\cdot 2475 - 7000 \\ &amp;= 30\,000 - 14\,850 - 7000 = 8150 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;P(2475) \\ &amp;= 600\cdot 50 - 6\cdot 2475 - 7000 \\ &amp;= 30\,000 - 14\,850 - 7000 = 8150 \end{aligned} \]</div>
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            <p>a) \(P(x)\)&#8203;\({}= 600\sqrt{x + 25} - 6x\)&#8203;\({}- 7000\).</p><p style="margin:0">b) The maximum monthly profit of 8&nbsp;150 euros is reached with 2&nbsp;475 washes per month.</p>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <h3 class="subhead">Marginal functions requiring substitution</h3>
+    <p class="section-intro">In these examples the integrand contains a function with a non-linear argument and the (almost) derivative of this argument, so the integral is found <a href="tema-10-kintamojo-keitimas.html">by substitution</a>.</p>
+
+    <!-- Example 9: AM 10.4, Example 9 -->
+    <article class="card example" id="pavyzdys-9">
+      <header class="example-head">
+        <span class="example-tag">Example 9</span>
+        <h3>The revenue of a souvenir producer</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        The marginal revenue of a souvenir producer is \(MR(x)\)&#8203;\({}= 30 + 0.8xe^{-0.002x^2}\) euros per souvenir, where \(x\) is the number of souvenirs sold per day. a) Find the revenue function. b) Find the revenue from selling 50 souvenirs per day.
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>Integration</span></h4>
+          <p>The revenue function is found by integrating the two terms separately. The first term is integrated by the basic formula:</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} R(x) &amp;= \int\left(30 + 0.8xe^{-0.002x^2}\right) dx = 30x + \int 0.8xe^{-0.002x^2}\, dx \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;R(x) = \int\left(30 + 0.8xe^{-0.002x^2}\right) dx \\ &amp;= 30x + \int 0.8xe^{-0.002x^2}\, dx \end{aligned} \]</div>
+          <p>The argument \(-0.002x^2\) of the exponential function is not linear. Its derivative is \(-0.004x\), and the factor \(0.8x\) is its almost derivative. Therefore the second term is integrated by substitution, \(a = -0.002x^2\):</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} \int 0.8xe^{-0.002x^2}\, dx &amp;= \left[\begin{array}{l} a = -0.002x^2 \\ da = a^{\prime}\,dx = -0.004x\,dx \;\big|:(-0.004x) \\ dx = -\dfrac{da}{0.004x} \end{array}\right] \\ &amp;= \int 0.8\cancel{x}\,e^{a}\cdot\left(-\frac{da}{0.004\cancel{x}}\right) = -200\int e^{a}\, da \\ &amp;= -200e^{a} + C = -200e^{-0.002x^2} + C \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg" style="font-size:.9em">\[ \begin{aligned} &amp;\int 0.8xe^{-0.002x^2}\, dx \\ &amp;= \left[\begin{array}{l} a = -0.002x^2 \\ da = a^{\prime}\,dx = -0.004x\,dx \;\big|:(-0.004x) \\ dx = -\dfrac{da}{0.004x} \end{array}\right] \\ &amp;= \int 0.8\cancel{x}\,e^{a}\cdot\left(-\frac{da}{0.004\cancel{x}}\right) \\ &amp;= -200\int e^{a}\, da = -200e^{a} + C \\ &amp;= -200e^{-0.002x^2} + C \end{aligned} \]</div>
+          <p>Hence \(R(x)\)&#8203;\({}= 30x\)&#8203;\({}- 200e^{-0.002x^2} + C\).</p>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>The integration constant</span></h4>
+          <p>We apply the condition \(R(0) = 0\):</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} R(0) &amp;= 30\cdot 0 - 200e^0 + C = -200 + C = 0 \;\Longrightarrow\; C = 200 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;R(0) = 30\cdot 0 - 200e^0 + C \\ &amp;= -200 + C = 0 \\ &amp;\Longrightarrow\; C = 200 \end{aligned} \]</div>
+          <div class="fit-sm">\[ R(x) = 30x - 200e^{-0.002x^2} + 200 \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>The revenue at \(x = 50\)</span></h4>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} R(50) &amp;= 30\cdot 50 - 200e^{-0.002\cdot 2500} + 200 \\ &amp;= 1700 - 200e^{-5} \approx 1698.65 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;R(50) \\ &amp;= 30\cdot 50 - 200e^{-0.002\cdot 2500} + 200 \\ &amp;= 1700 - 200e^{-5} \approx 1698.65 \end{aligned} \]</div>
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            <p>a) \(R(x)\)&#8203;\({}= 30x\)&#8203;\({}- 200e^{-0.002x^2}\)&#8203;\({}+ 200\).</p><p style="margin:0">b) Selling 50 souvenirs per day brings a revenue of about 1&nbsp;698.65 euros.</p>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- Example 10: AM 10.4, Example 10 -->
+    <article class="card example" id="pavyzdys-10">
+      <header class="example-head">
+        <span class="example-tag">Example 10</span>
+        <h3>The cost of a 3D printing studio</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        A 3D printing studio estimates that the marginal cost of producing \(x\) prototypes per month is \(MC(x)\)&#8203;\({}= 10\)&#8203;\({}+ \frac{3x}{\sqrt{x^2 + 1600}}\) euros per prototype. The fixed costs are 2&nbsp;000 euros per month. a) Find the total cost function. b) Find the total cost when 30 prototypes are produced per month.
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>Integration</span></h4>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} TC(x) &amp;= \int\left(10 + \frac{3x}{\sqrt{x^2 + 1600}}\right) dx = 10x + \int \frac{3x}{\sqrt{x^2 + 1600}}\, dx \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;TC(x) = \int\left(10 + \frac{3x}{\sqrt{x^2 + 1600}}\right) dx \\ &amp;= 10x + \int \frac{3x}{\sqrt{x^2 + 1600}}\, dx \end{aligned} \]</div>
+          <p>The argument of the root, \(x^2 + 1600\), has the derivative \(2x\), and the numerator \(3x\) is its almost derivative. The new variable is \(a = x^2 + 1600\):</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} \int \frac{3x}{\sqrt{x^2 + 1600}}\, dx &amp;= \left[\begin{array}{l} a = x^2 + 1600 \\ da = a^{\prime}\,dx = 2x\,dx \;\big|:2x \\ dx = \dfrac{da}{2x} \end{array}\right] \\ &amp;= \int \frac{3\cancel{x}}{\sqrt{a}}\cdot\frac{da}{2\cancel{x}} = \frac{3}{2}\int a^{-\frac{1}{2}}\, da \\ &amp;= \frac{3}{2}\cdot 2\sqrt{a} + C = 3\sqrt{x^2 + 1600} + C \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;\int \frac{3x}{\sqrt{x^2 + 1600}}\, dx \\ &amp;= \left[\begin{array}{l} a = x^2 + 1600 \\ da = a^{\prime}\,dx = 2x\,dx \;\big|:2x \\ dx = \dfrac{da}{2x} \end{array}\right] \\ &amp;= \int \frac{3\cancel{x}}{\sqrt{a}}\cdot\frac{da}{2\cancel{x}} = \frac{3}{2}\int a^{-\frac{1}{2}}\, da \\ &amp;= \frac{3}{2}\cdot 2\sqrt{a} + C = 3\sqrt{x^2 + 1600} + C \end{aligned} \]</div>
+          <p>Hence \(TC(x)\)&#8203;\({}= 10x\)&#8203;\({}+ 3\sqrt{x^2 + 1600} + C\).</p>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>The integration constant</span></h4>
+          <p>The root term is not zero at \(x = 0\). We apply the condition \(TC(0) = FC = 2000\):</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} TC(0) &amp;= 10\cdot 0 + 3\sqrt{0 + 1600} + C = 120 + C = 2000 \\ &amp;\;\Longrightarrow\; C = 1880 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;TC(0) \\ &amp;= 10\cdot 0 + 3\sqrt{0 + 1600} + C \\ &amp;= 120 + C = 2000 \\ &amp;\Longrightarrow\; C = 1880 \end{aligned} \]</div>
+          <div class="fit-sm">\[ TC(x) = 10x + 3\sqrt{x^2 + 1600} + 1880 \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>The cost at \(x = 30\)</span></h4>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} TC(30) &amp;= 300 + 3\sqrt{900 + 1600} + 1880 \\ &amp;= 300 + 150 + 1880 = 2330 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;TC(30) = 300 + 3\sqrt{900 + 1600} + 1880 \\ &amp;= 300 + 150 + 1880 = 2330 \end{aligned} \]</div>
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            <p>a) \(TC(x)\)&#8203;\({}= 10x\)&#8203;\({}+ 3\sqrt{x^2 + 1600}\)&#8203;\({}+ 1880\).</p><p style="margin:0">b) Producing 30 prototypes per month costs 2&nbsp;330 euros.</p>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- Example 11: AM 10.4, Example 11 -->
+    <article class="card example" id="pavyzdys-11">
+      <header class="example-head">
+        <span class="example-tag">Example 11</span>
+        <h3>The profit of a board game shop</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        An online shop of board games estimates that the marginal revenue from selling \(x\) games per week is \(MR(x)\)&#8203;\({}= 60\)&#8203;\({}+ \frac{4x}{1 + 0.01x^2}\) euros per game. Popular games attract more buyers. Each game costs the shop 50 euros, and the fixed costs are 800 euros per week. a) Find the revenue function. b) Find the profit function. c) Find the weekly profit when 100 games are sold.
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>Integration</span></h4>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} R(x) &amp;= \int\left(60 + \frac{4x}{1 + 0.01x^2}\right) dx = 60x + \int \frac{4x}{1 + 0.01x^2}\, dx \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;R(x) = \int\left(60 + \frac{4x}{1 + 0.01x^2}\right) dx \\ &amp;= 60x + \int \frac{4x}{1 + 0.01x^2}\, dx \end{aligned} \]</div>
+          <p>The derivative of the denominator is \(0.02x\), and the numerator \(4x\) is its almost derivative. The new variable is \(a = 1 + 0.01x^2\):</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} \int \frac{4x}{1 + 0.01x^2}\, dx &amp;= \left[\begin{array}{l} a = 1 + 0.01x^2 \\ da = a^{\prime}\,dx = 0.02x\,dx \;\big|:0.02x \\ dx = \dfrac{da}{0.02x} \end{array}\right] \\ &amp;= \int \frac{4\cancel{x}}{a}\cdot\frac{da}{0.02\cancel{x}} = 200\int \frac{1}{a}\, da \\ &amp;= 200\ln|a| + C = 200\ln\left(1 + 0.01x^2\right) + C \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;\int \frac{4x}{1 + 0.01x^2}\, dx \\ &amp;= \left[\begin{array}{l} a = 1 + 0.01x^2 \\ da = a^{\prime}\,dx = 0.02x\,dx \;\big|:0.02x \\ dx = \dfrac{da}{0.02x} \end{array}\right] \\ &amp;= \int \frac{4\cancel{x}}{a}\cdot\frac{da}{0.02\cancel{x}} = 200\int \frac{1}{a}\, da \\ &amp;= 200\ln|a| + C \\ &amp;= 200\ln\left(1 + 0.01x^2\right) + C \end{aligned} \]</div>
+          <p>The absolute value is not needed, because \(1 + 0.01x^2 &gt; 0\).</p>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>The integration constant</span></h4>
+          <p>We apply the condition \(R(0) = 0\):</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} R(0) &amp;= 60\cdot 0 + 200\ln 1 + C = 0 \;\Longrightarrow\; C = 0 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;R(0) = 60\cdot 0 + 200\ln 1 + C \\ &amp;= 0 \\ &amp;\Longrightarrow\; C = 0 \end{aligned} \]</div>
+          <div class="fit-sm">\[ R(x) = 60x + 200\ln\left(1 + 0.01x^2\right) \]</div>
+          <p>We obtained \(C = 0\), because \(\ln 1 = 0\): the logarithmic term is zero at \(x = 0\).</p>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>The profit function</span></h4>
+          <p>The variable cost of one game is constant (\(V = 50\) euros), and the fixed costs are \(FC = 800\) euros. We set up the total cost function:</p>
+          <div class="fit-sm">\[ TC(x) = Vx + FC = 50x + 800 \]</div>
+          <p>The profit is found by subtracting the total cost from the revenue:</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} P(x) &amp;= 60x + 200\ln\left(1 + 0.01x^2\right) - 50x - 800 \\ &amp;= 10x + 200\ln\left(1 + 0.01x^2\right) - 800 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;P(x) = 60x + 200\ln\left(1 + 0.01x^2\right) \\ &amp;\phantom{=}\; {}- 50x - 800 \\ &amp;= 10x + 200\ln\left(1 + 0.01x^2\right) - 800 \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">4</span><span>The profit at \(x = 100\)</span></h4>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} P(100) &amp;= 1000 + 200\ln(1 + 100) - 800 \\ &amp;= 200 + 200\ln 101 \approx 1123.02 \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;P(100) = 1000 + 200\ln(1 + 100) - 800 \\ &amp;= 200 + 200\ln 101 \approx 1123.02 \end{aligned} \]</div>
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            <p>a) \(R(x)\)&#8203;\({}= 60x\)&#8203;\({}+ 200\ln\left(1 + 0.01x^2\right)\).</p><p>b) \(P(x)\)&#8203;\({}= 10x\)&#8203;\({}+ 200\ln\left(1 + 0.01x^2\right)\)&#8203;\({}- 800\).</p><p style="margin:0">c) When 100 games are sold per week, the profit is about 1&nbsp;123.02 euros.</p>
+          </div>
+        </section>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ 5. PRACTICE ============ -->
+  <section class="section" id="savarankiskai" aria-labelledby="h-self">
+    <h2 id="h-self">Practice problems</h2>
+    <p class="section-intro">Write the solutions out as in the examples: integrate the marginal function, find the integration constant from the fixed costs and answer the questions. The answer gives the functions, the interim calculations and the final results – use them to check your work.</p>
+
+    <div class="quiz" data-numbering="task">
+      <!-- AM 10.4–10.5 Problem Set, chapter 1, Problem 1 -->
+      <article class="card q" data-type="open">
+        <div class="q-text">
+          <p>A bakery estimates that the marginal cost of baking \(x\) cakes a day is \(MC(x)\)&#8203;\({}= 0.03x^2 - 1.8x + 40\) euros per cake. The fixed costs are 300 euros a day. Find the total cost function and the total cost of baking 50 cakes a day.</p>
+        </div>
+        <div class="q-answer">
+          <p>\(TC(x)\)&#8203;\({}= \int\left(0.03x^2 - 1.8x + 40\right) dx\) \(= 0.01x^3 - 0.9x^2\)&#8203;\({}+ 40x + C\); \(TC(0)\)&#8203;\({}= 0 + C\)&#8203;\({}= 300\)&#8203;\({}\Longrightarrow C\)&#8203;\({}= 300\).</p>
+          <p>Answer: \(TC(x)\)&#8203;\({}= 0.01x^3 - 0.9x^2\)&#8203;\({}+ 40x + 300\). \(TC(50) = 1300\) euros.</p>
+        </div>
+      </article>
+
+      <!-- Problem 2 -->
+      <article class="card q" data-type="open">
+        <div class="q-text">
+          <p>The marginal revenue of a shop selling \(x\) pairs of headphones a week is \(MR(x) = 80 - 0.06x\) euros per pair. Find the revenue function and the demand function. What is the revenue from selling 1&nbsp;000 pairs a week, and what is the price of a pair?</p>
+        </div>
+        <div class="q-answer">
+          <p>\(R(x)\)&#8203;\({}= \int (80 - 0.06x)\, dx\)&#8203;\({}= 80x - 0.03x^2 + C\); \(R(0)\)&#8203;\({}= 0 + C\)&#8203;\({}= 0\)&#8203;\({}\Longrightarrow C\)&#8203;\({}= 0\); \(p\)&#8203;\({}= \dfrac{R(x)}{x}\)&#8203;\({}= 80 - 0.03x\).</p>
+          <p>Answer: \(R(x) = 80x - 0.03x^2\), \(p = 80 - 0.03x\). \(R(1000) = 50\,000\) euros at the price of 50 euros a pair.</p>
+        </div>
+      </article>
+
+      <!-- Problem 3 -->
+      <article class="card q" data-type="open">
+        <div class="q-text">
+          <p>A manufacturer of electric scooters estimates the marginal profit as \(MP(x) = 48 - 0.016x\) euros per scooter, where \(x\) is the number of scooters produced and sold a month. The fixed costs are 40&nbsp;000 euros a month. Find the profit function and the maximum profit. How many scooters have to be produced and sold for that?</p>
+        </div>
+        <div class="q-answer">
+          <p>\(P(x)\)&#8203;\({}= \int (48 - 0.016x)\, dx\)&#8203;\({}= 48x - 0.008x^2 + C\); \(P(0)\)&#8203;\({}= 0 + C\)&#8203;\({}= -40\,000\)&#8203;\({}\Longrightarrow C\)&#8203;\({}= -40\,000\).</p>
+          <p>\(P^{\prime}(x)\)&#8203;\({}= 48 - 0.016x\)&#8203;\({}= 0\)&#8203;\({}\Longrightarrow x\)&#8203;\({}= 3000\); \(P^{\prime\prime}(3000)\)&#8203;\({}= -0.016 &lt; 0\).</p>
+          <p>Answer: \(P(x)\)&#8203;\({}= 48x - 0.008x^2 - 40\,000\). When 3&nbsp;000 scooters are sold a month, \(P_{\max}\)&#8203;\({}= P(3000)\)&#8203;\({}= 32\,000\) euros.</p>
+        </div>
+      </article>
+
+      <!-- Problem 4 -->
+      <article class="card q" data-type="open">
+        <div class="q-text">
+          <p>A furniture factory estimates that the marginal revenue from producing and selling \(x\) wardrobes a month is \(MR(x) = 200 - 0.4x\), and the marginal cost is \(MC(x)\)&#8203;\({}= 0.006x^2 - 1.2x + 110\) euros per wardrobe. The fixed costs are 5&nbsp;000 euros a month. Find the revenue, total cost and profit functions. Find the monthly profit separately for 100 and for 200 wardrobes.</p>
+        </div>
+        <div class="q-answer">
+          <p>\(R(x) = 200x - 0.2x^2\); \(TC(x)\)&#8203;\({}= 0.002x^3 - 0.6x^2\)&#8203;\({}+ 110x + 5000\).</p>
+          <p>\(P(x) = R(x) - TC(x)\) \(= -0.002x^3 + 0.4x^2\)&#8203;\({}+ 90x - 5000\).</p>
+          <p>Answer: \(P(100) = 6000\) euros. \(P(200) = 13\,000\) euros.</p>
+        </div>
+      </article>
+
+      <!-- Problem 5 -->
+      <article class="card q" data-type="open">
+        <div class="q-text">
+          <p>The marginal cost of a small cider maker producing \(x\) litres of cider a month is \(MC(x)\)&#8203;\({}= 25 + \frac{120}{\sqrt{x}}\) euros per litre. The fixed costs are 3&nbsp;000 euros a month. Find the total cost function. When 900 litres of cider are produced a month, find the total cost and the average cost of one litre.</p>
+        </div>
+        <div class="q-answer">
+          <p>\(TC(x)\)&#8203;\({}= \int\left(25 + 120x^{-\frac{1}{2}}\right) dx\) \(= 25x + 240\sqrt{x} + C\); \(TC(0)\)&#8203;\({}= 0 + C\)&#8203;\({}= 3000\)&#8203;\({}\Longrightarrow C\)&#8203;\({}= 3000\).</p>
+          <p>Answer: \(TC(x)\)&#8203;\({}= 25x + 240\sqrt{x} + 3000\). \(TC(900) = 32\,700\) euros. \(\dfrac{TC(900)}{900} \approx 36.33\) euros per litre.</p>
+        </div>
+      </article>
+
+      <!-- Problem 6 -->
+      <article class="card q" data-type="open">
+        <div class="q-text">
+          <p>A tour operator estimates that the marginal revenue from selling \(x\) city tours a month is \(MR(x)\)&#8203;\({}= 40 + 60e^{-0.05x}\) euros per tour. The cost per tour is 35 euros, and the fixed costs are 500 euros a month. Find the revenue and profit functions. What are the monthly revenue and profit when 20 tours are sold?</p>
+        </div>
+        <div class="q-answer">
+          <p>\(R(x)\)&#8203;\({}= 40x - 1200e^{-0.05x} + C\); \(R(0)\)&#8203;\({}= -1200 + C\)&#8203;\({}= 0\)&#8203;\({}\Longrightarrow C\)&#8203;\({}= 1200\).</p>
+          <p>\(TC(x)\)&#8203;\({}= Vx + FC\)&#8203;\({}= 35x + 500\); \(P(x) = R(x) - TC(x)\) \(= 5x - 1200e^{-0.05x}\)&#8203;\({}+ 700\).</p>
+          <p>Answer: \(R(x)\)&#8203;\({}= 40x - 1200e^{-0.05x}\)&#8203;\({}+ 1200\). \(R(20)\)&#8203;\({}= 2000\)&#8203;\({}- 1200e^{-1} \approx 1558.54\) euros, \(P(20) \approx 358.54\) euros.</p>
+        </div>
+      </article>
+
+      <!-- Problem 7 -->
+      <article class="card q" data-type="open">
+        <div class="q-text">
+          <p>A dental clinic estimates that the marginal profit of \(x\) teeth-whitening procedures a month is \(MP(x)\)&#8203;\({}= \frac{2000}{x + 40} - 10\) euros per procedure. The fixed costs of this service are 1&nbsp;000 euros a month. Find the profit function and the maximum profit. How many procedures a month are needed for that?</p>
+        </div>
+        <div class="q-answer">
+          <p>\(P(x)\)&#8203;\({}= 2000\ln(x + 40) - 10x + C\); \(P(0)\)&#8203;\({}= 2000\ln 40 + C\)&#8203;\({}= -1000\)&#8203;\({}\Longrightarrow C\)&#8203;\({}= -1000 - 2000\ln 40\).</p>
+          <p>\(P(x)\)&#8203;\({}= 2000\ln(x + 40)\)&#8203;\({}- 2000\ln 40 - 10x - 1000\) \(= 2000\ln(0.025x + 1)\)&#8203;\({}- 10x - 1000\).</p>
+          <p>\(\dfrac{2000}{x + 40} - 10\)&#8203;\({}= \dfrac{1600 - 10x}{x + 40}\)&#8203;\({}= 0\) \(\Longrightarrow x\)&#8203;\({}= 160\); \(P^{\prime\prime}(160)\)&#8203;\({}= -\dfrac{2000}{200^2}\)&#8203;\({}= -0.05 &lt; 0\).</p>
+          <p>Answer: \(P(x)\)&#8203;\({}= 2000\ln(0.025x + 1)\)&#8203;\({}- 10x - 1000\). With 160 procedures a month, \(P_{\max}\)&#8203;\({}= P(160)\)&#8203;\({}= 2000\ln 5\)&#8203;\({}- 2600 \approx 618.88\) euros.</p>
+        </div>
+      </article>
+
+      <!-- Problem 8 -->
+      <article class="card q" data-type="open">
+        <div class="q-text">
+          <p>The marginal cost of a laboratory performing \(x\) analyses a day is \(MC(x)\)&#8203;\({}= 12\)&#8203;\({}+ \frac{4\ln(x + 1)}{x + 1}\) euros per analysis. The fixed costs are 900 euros a day. Find the total cost function and the cost of performing 99 analyses a day.</p>
+        </div>
+        <div class="q-answer">
+          <p>Substitution: \(a = \ln(x + 1)\), \(dx = (x + 1)\, da\); \(\int \dfrac{4\ln(x + 1)}{x + 1}\, dx\)&#8203;\({}= 4\int a\, da\) \(= 2\ln^2(x + 1) + C\).</p>
+          <p>\(TC(0)\)&#8203;\({}= 12\cdot 0 + 2\ln^2 1 + C\)&#8203;\({}= 900\)&#8203;\({}\Longrightarrow C\)&#8203;\({}= 900\), because \(\ln 1 = 0\).</p>
+          <p>Answer: \(TC(x)\)&#8203;\({}= 12x + 2\ln^2(x + 1) + 900\). \(TC(99)\)&#8203;\({}= 2088\)&#8203;\({}+ 2\ln^2 100 \approx 2130.42\) euros.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section sources" aria-labelledby="h-src">
+    <h2 id="h-src">Sources</h2>
+    <p class="section-intro">More information on this section can be found in:</p>
+    <ul class="src-list">
+      <li><span class="src-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5C4 4.3 7.5 4 10 5.5V20c-2.5-1.5-6-1.2-8 0z"/><path d="M22 5.5C20 4.3 16.5 4 14 5.5V20c2.5-1.5 6-1.2 8 0z"/><path d="M10 5.5c.7-.4 1.3-.6 2-.6s1.3.2 2 .6"/></svg></span><span class="src-body">V. Būda. <cite>Matematiniai ekonominės analizės pagrindai</cite>. Vilnius, TEV, 2008.<span class="src-ch">Chapter 9</span></span></li>
+      <li><span class="src-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5C4 4.3 7.5 4 10 5.5V20c-2.5-1.5-6-1.2-8 0z"/><path d="M22 5.5C20 4.3 16.5 4 14 5.5V20c2.5-1.5 6-1.2 8 0z"/><path d="M10 5.5c.7-.4 1.3-.6 2-.6s1.3.2 2 .6"/></svg></span><span class="src-body">S. T. Tan. <cite>Applied Mathematics for the Managerial, Life, and Social Sciences</cite>. 3rd ed. Cengage Learning, 2010.<span class="src-ch">Chapters 11.1–11.2</span></span></li>
+    </ul>
+  </section>
+
+  <nav id="pager" class="pager" aria-label="Pages"></nav>
+</main>
+
+<footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>
