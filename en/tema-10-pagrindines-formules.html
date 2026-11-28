@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basic Integration Formulas · Applied Mathematics</title>
+<meta name="description" content="Step-by-step examples of calculating indefinite integrals by the basic integration formulas: polynomials, roots and fractions, the function 1/x, trigonometric functions and rearranging the integrand – expanding brackets, dividing the numerator term by term, factoring, identities. Practice problems.">
+<meta name="theme-color" content="#001a52">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="lt" href="../lt/tema-10-pagrindines-formules.html">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/style.css?v=104">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/site.js?v=104"></script>
+</head>
+<body data-page="m10a">
+<noscript><p class="noscript">Please enable JavaScript for this website to work.</p></noscript>
+<header id="site-header" class="site-header"></header>
+
+<main id="main" class="wrap">
+  <nav id="crumbs" class="crumbs"></nav>
+
+  <header class="page-head">
+    <span class="eyebrow">Topic 10 · Calculating integrals · Section 1</span>
+    <h1>Basic Integration Formulas</h1>
+    <p class="lead">In this section you will find examples of calculating integrals by the basic integration formulas, together with practice problems. Try to solve each problem yourself first, then reveal the solution one step at a time.</p>
+    <ul class="jump">
+      <li><a href="#formules">Formulas</a></li>
+      <li><a href="#eiga">How to solve</a></li>
+      <li><a href="#pavyzdziai">Examples</a></li>
+      <li><a href="#savarankiskai">Practice</a></li>
+    </ul>
+  </header>
+
+  <!-- ============ THE FORMULAS USED ============ -->
+  <section class="section" id="formules" aria-labelledby="h-rules">
+    <h2 id="h-rules">The formulas used</h2>
+    <article class="card">
+      <p>In this section integrals are found by the properties of the indefinite integral and the basic integration formulas. They are explained in more detail in the Topic 10 cards <a href="tema-10.html#savybes">“Properties of the indefinite integral”</a> and <a href="tema-10.html#pagrindines">“Basic integration formulas”</a>.</p>
+      <div class="anat dtbl dtbl-rows" style="margin-top:12px">
+        <div class="anat-card">
+          <div class="anat-head"><span class="ph-ico" aria-hidden="true">1</span><strong>Properties of the integral</strong></div>
+          <ul class="flist" style="grid-template-columns:1fr">
+            <li style="padding:6px 0">\(\displaystyle\int k f(x)\, dx = k\int f(x)\, dx\)</li>
+            <li style="padding:6px 0"><span class="m-wide bp-lg">\(\displaystyle\int \big(f(x) \pm g(x)\big)\, dx = \int f(x)\, dx \pm \int g(x)\, dx\)</span><span class="m-narrow bp-lg">\(\displaystyle\begin{aligned} &amp;\int \big(f(x) \pm g(x)\big)\, dx \\ &amp;= \int f(x)\, dx \pm \int g(x)\, dx \end{aligned}\)</span></li>
+          </ul>
+        </div>
+        <div class="anat-card">
+          <div class="anat-head"><span class="ph-ico" aria-hidden="true">2</span><strong>Constants and powers</strong></div>
+          <ul class="flist">
+            <li style="padding:6px 0">\(\displaystyle\int k\, dx = kx + C\)</li>
+            <li style="padding:6px 0">\(\displaystyle\int x^n\, dx = \frac{x^{n+1}}{n+1} + C\)</li>
+            <li style="padding:6px 0">\(\displaystyle\int \frac{1}{x}\, dx = \ln|x| + C\)</li>
+          </ul>
+          <p class="lvl-txt">In the power formula \(n \ne -1\): the exponent is increased by one, and the result is divided by the new exponent.</p>
+        </div>
+        <div class="anat-card">
+          <div class="anat-head"><span class="ph-ico" aria-hidden="true">3</span><strong>The exponential and trigonometric functions</strong></div>
+          <ul class="flist">
+            <li style="padding:6px 0">\(\displaystyle\int e^x\, dx = e^x + C\)</li>
+            <li style="padding:6px 0">\(\displaystyle\int \sin x\, dx = -\cos x + C\)</li>
+            <li style="padding:6px 0">\(\displaystyle\int \cos x\, dx = \sin x + C\)</li>
+            <li style="padding:6px 0">\(\displaystyle\int \frac{1}{\cos^2 x}\, dx = \tan x + C\)</li>
+            <li style="padding:6px 0">\(\displaystyle\int \frac{1}{\sin^2 x}\, dx = -\cot x + C\)</li>
+          </ul>
+          <p class="lvl-txt">The integration formula for the exponential function \(a^x\) is given in the <a href="tema-10.html#pagrindines">table of formulas</a> on the topic page.</p>
+        </div>
+        <div class="anat-card">
+          <div class="anat-head"><span class="ph-ico" aria-hidden="true">4</span><strong>Roots, fractions and the rules of powers</strong></div>
+          <ul class="flist">
+            <li style="padding:6px 0">\(\displaystyle\sqrt{x} = x^{\frac{1}{2}};\quad \sqrt[n]{x^m} = x^{\frac{m}{n}}\)</li>
+            <li style="padding:8px 0">\(\displaystyle\frac{1}{x^n} = x^{-n}\)</li>
+            <li style="padding:6px 0">\(\displaystyle x^m\cdot x^n = x^{m+n}\)</li>
+            <li style="padding:8px 0">\(\displaystyle\frac{x^m}{x^n} = x^{m-n}\)</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ HOW TO SOLVE ============ -->
+  <section class="section" id="eiga" aria-labelledby="h-steps">
+    <h2 id="h-steps">How to solve</h2>
+    <article class="card">
+      <p>An integral is found in several consecutive steps. In the examples the steps have the same names as in this list.</p>
+      <ol class="steps-list">
+        <li><strong>Rearranging.</strong> Write the integrand as a sum of terms. Each term must be a constant or a constant times a function from the table, for example \(kx^n\), \(\frac{k}{x}\), \(ke^x\), \(k\sin x\). Write roots and fractions with a power of \(x\) in the denominator as powers. If the integrand is already such a sum, skip this step.</li>
+        <li><strong>Integrating term by term.</strong> Take the constant factors out of the integral and integrate each term separately by the formulas. When integrating a power \(x^n\), increase the exponent by one and divide by the new exponent.</li>
+        <li><strong>Simplifying.</strong> Replace division by a fraction with multiplication by the reciprocal fraction, tidy up the signs and, if needed, write the powers back with roots and fractions. At the end add one integration constant \(C\).</li>
+        <li><strong>Check.</strong> Differentiate the function obtained. Its derivative must be equal to the integrand or to its rearranged form.</li>
+      </ol>
+
+      <h3 class="subhead" style="margin-top:18px">How to rearrange the integrand</h3>
+      <p>The integral of a product or a quotient is not the product or the quotient of the integrals. Therefore products and quotients are first rearranged into a sum of terms:</p>
+      <ul>
+        <li><strong>expand the brackets</strong> when expressions in brackets are multiplied (<a href="#pavyzdys-5">Example 5</a>);</li>
+        <li><strong>divide each term of the numerator by the denominator</strong> when the denominator is a single term: \(\frac{a + b}{c} = \frac{a}{c} + \frac{b}{c}\) (<a href="#pavyzdys-6">Examples 6</a> and <a href="#pavyzdys-8">8</a>);</li>
+        <li><strong>factor and cancel</strong> when the numerator and the denominator have a common factor, for example by the difference of squares \(a^2 - b^2 = (a - b)(a + b)\) (<a href="#pavyzdys-7">Example 7</a>);</li>
+        <li><strong>use the trigonometric identities</strong> \(\sin^2 x + \cos^2 x = 1\) and \(\tan x = \frac{\sin x}{\cos x}\) (<a href="#pavyzdys-9">Example 9</a>).</li>
+      </ul>
+
+      <details class="more more--mistake">
+        <summary><span class="ico" aria-hidden="true">!</span>Common mistakes</summary>
+        <div class="more-body">
+          <ul>
+            <li><strong>The integration constant is forgotten.</strong> The indefinite integral stands for all antiderivatives, so \(C\) is always added to the answer.</li>
+            <li><strong>The power formula is used for \(\frac{1}{x}\).</strong> When \(n = -1\), it would mean dividing by zero. The integral of \(\frac{1}{x}\) is \(\ln|x| + C\).</li>
+            <li><strong>A negative exponent is increased incorrectly.</strong> The exponent is always increased by one: \(-3 + 1 = -2\), not \(-4\). Therefore \(\int x^{-3}\, dx = \frac{x^{-2}}{-2} + C\).</li>
+            <li><strong>The factors of a product are integrated separately.</strong> For example, \(\int (2x - 3)(x + 4)\, dx\) is not equal to \(\int (2x - 3)\, dx\cdot\int (x + 4)\, dx\). The brackets are expanded first.</li>
+            <li><strong>A minus sign is forgotten.</strong> \(\int \sin x\, dx = -\cos x + C\) and \(\int \frac{1}{\sin^2 x}\, dx = -\cot x + C\).</li>
+            <li><strong>A constant is integrated as if it were zero.</strong> The integral of a constant is \(\int k\, dx = kx + C\), for example \(\int 5\, dx = 5x + C\).</li>
+          </ul>
+        </div>
+      </details>
+    </article>
+  </section>
+
+  <!-- ============ EXAMPLES ============ -->
+  <section class="section" id="pavyzdziai" aria-labelledby="h-ex">
+    <h2 id="h-ex">Examples</h2>
+
+    <h3 class="subhead">Using the basic formulas</h3>
+
+    <!-- Example 1: AM 10.1, Example 3 -->
+    <article class="card example" id="pavyzdys-1">
+      <header class="example-head">
+        <span class="example-tag">Example 1</span>
+        <h3>A polynomial</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        Find the integral \(\displaystyle\int\left(4x^3 - 6x^2 + 2x - 5\right) dx\).
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>Integrating term by term</span></h4>
+          <p>The integrand is already a sum of terms, so it does not need to be rearranged. The constant factors are taken out, and each term is integrated separately:</p>
+          \[ \begin{aligned} &amp;\int\left(4x^3 - 6x^2 + 2x - 5\right) dx \\ &amp;= 4\int x^3\, dx - 6\int x^2\, dx \\ &amp;\phantom{=}\; {}+ 2\int x\, dx - \int 5\, dx \end{aligned} \]
+          <p>The first three integrals are found by the power formula with \(n = 3\), \(n = 2\) and \(n = 1\), and the last one by the formula for a constant:</p>
+          \[ \begin{aligned} &amp;= 4\cdot\frac{x^4}{4} - 6\cdot\frac{x^3}{3} \\ &amp;\phantom{=}\; {}+ 2\cdot\frac{x^2}{2} - 5x + C \end{aligned} \]
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>Simplifying</span></h4>
+          <p>The factor of each term cancels with the denominator. The constants of the separate integrals are combined into one constant \(C\):</p>
+          \[ = x^4 - 2x^3 + x^2 - 5x + C \]
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>Check</span></h4>
+          <p>We differentiate the function obtained:</p>
+          \[ \begin{aligned} &amp;\left(x^4 - 2x^3 + x^2 - 5x + C\right)' \\ &amp;= 4x^3 - 6x^2 + 2x - 5 \end{aligned} \]
+          <p>We obtained the integrand, so the integral is correct.</p>
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            \[ \begin{aligned} &amp;\int\left(4x^3 - 6x^2 + 2x - 5\right) dx \\ &amp;= x^4 - 2x^3 + x^2 - 5x + C \end{aligned} \]
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- Example 2: AM 10.1, Example 5 -->
+    <article class="card example" id="pavyzdys-2">
+      <header class="example-head">
+        <span class="example-tag">Example 2</span>
+        <h3>Roots and fractions</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        Find the integral \(\displaystyle\int\left(6\sqrt{x} - \frac{4}{x^2} + \frac{1}{\sqrt[3]{x}}\right) dx\).
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>Rearranging</span></h4>
+          <p>All terms are written as powers:</p>
+          <div class="m-wide">\[ 6\sqrt{x} = 6x^{\frac{1}{2}};\qquad \frac{4}{x^2} = 4x^{-2};\qquad \frac{1}{\sqrt[3]{x}} = x^{-\frac{1}{3}} \]</div>
+          <div class="m-narrow">\[ \begin{gathered} 6\sqrt{x} = 6x^{\frac{1}{2}};\qquad \frac{4}{x^2} = 4x^{-2}; \\ \frac{1}{\sqrt[3]{x}} = x^{-\frac{1}{3}} \end{gathered} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>Integrating term by term</span></h4>
+          <p>The exponent of each term is increased by one: \(\frac{1}{2} + 1 = \frac{3}{2}\), \(-2 + 1 = -1\), \(-\frac{1}{3} + 1 = \frac{2}{3}\). Then we divide by the new exponent:</p>
+          \[ \begin{aligned} &amp;\int\left(6x^{\frac{1}{2}} - 4x^{-2} + x^{-\frac{1}{3}}\right) dx \\ &amp;= 6\cdot\frac{x^{\frac{3}{2}}}{\frac{3}{2}} - 4\cdot\frac{x^{-1}}{-1} + \frac{x^{\frac{2}{3}}}{\frac{2}{3}} + C \end{aligned} \]
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>Simplifying</span></h4>
+          <p>Division by \(\frac{3}{2}\) is replaced with multiplication by \(\frac{2}{3}\): \(6\cdot\frac{2}{3} = 4\). Division by \(-1\) changes the sign of the term. Division by \(\frac{2}{3}\) is replaced with multiplication by \(\frac{3}{2}\):</p>
+          \[ = 4x^{\frac{3}{2}} + 4x^{-1} + \frac{3}{2}x^{\frac{2}{3}} + C \]
+          <p>The powers are written back with roots and fractions: \(x^{\frac{3}{2}} = x\sqrt{x}\), \(x^{-1} = \frac{1}{x}\), \(x^{\frac{2}{3}} = \sqrt[3]{x^2}\):</p>
+          \[ = 4x\sqrt{x} + \frac{4}{x} + \frac{3}{2}\sqrt[3]{x^2} + C \]
+        </section>
+        <section class="step">
+          <h4><span class="step-no">4</span><span>Check</span></h4>
+          \[ \begin{aligned} &amp;\left(4x^{\frac{3}{2}} + 4x^{-1} + \frac{3}{2}x^{\frac{2}{3}}\right)' \\ &amp;= 4\cdot\frac{3}{2}x^{\frac{1}{2}} - 4x^{-2} + \frac{3}{2}\cdot\frac{2}{3}x^{-\frac{1}{3}} \\ &amp;= 6x^{\frac{1}{2}} - 4x^{-2} + x^{-\frac{1}{3}} \end{aligned} \]
+          <p>We obtained the rearranged integrand.</p>
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            \[ \begin{aligned} &amp;\int\left(6\sqrt{x} - \frac{4}{x^2} + \frac{1}{\sqrt[3]{x}}\right) dx \\ &amp;= 4x\sqrt{x} + \frac{4}{x} + \frac{3}{2}\sqrt[3]{x^2} + C \end{aligned} \]
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- Example 3: AM 10.1, Example 7 -->
+    <article class="card example" id="pavyzdys-3">
+      <header class="example-head">
+        <span class="example-tag">Example 3</span>
+        <h3>The function \(\frac{1}{x}\) and negative powers</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        Find the integral \(\displaystyle\int\left(\frac{1}{x} + \frac{1}{x^2} + \frac{1}{x^3}\right) dx\).
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>Rearranging</span></h4>
+          <p>The first term is not changed: \(\frac{1}{x} = x^{-1}\), and when \(n = -1\), the power formula cannot be used, because it would mean dividing by zero. For this term the formula \(\int\frac{1}{x}\, dx = \ln|x| + C\) is used. The other two terms are written as powers:</p>
+          \[ \frac{1}{x^2} = x^{-2};\qquad \frac{1}{x^3} = x^{-3} \]
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>Integrating term by term</span></h4>
+          <p>Integrating the first term gives the logarithm. For the other terms the exponent is increased by one: \(-2 + 1 = -1\), \(-3 + 1 = -2\):</p>
+          \[ \begin{aligned} &amp;\int\left(\frac{1}{x} + x^{-2} + x^{-3}\right) dx \\ &amp;= \ln|x| + \frac{x^{-1}}{-1} + \frac{x^{-2}}{-2} + C \end{aligned} \]
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>Simplifying</span></h4>
+          <p>Division by a negative number changes the sign of the term. The powers are written as fractions: \(x^{-1} = \frac{1}{x}\), \(x^{-2} = \frac{1}{x^2}\):</p>
+          \[ = \ln|x| - \frac{1}{x} - \frac{1}{2x^2} + C \]
+        </section>
+        <section class="step">
+          <h4><span class="step-no">4</span><span>Check</span></h4>
+          \[ \begin{aligned} &amp;\left(\ln|x| - x^{-1} - 0.5x^{-2}\right)' \\ &amp;= \frac{1}{x} + x^{-2} + x^{-3} \end{aligned} \]
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            \[ \begin{aligned} &amp;\int\left(\frac{1}{x} + \frac{1}{x^2} + \frac{1}{x^3}\right) dx \\ &amp;= \ln|x| - \frac{1}{x} - \frac{1}{2x^2} + C \end{aligned} \]
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- Example 4: AM 10.1, Example 11 -->
+    <article class="card example" id="pavyzdys-4">
+      <header class="example-head">
+        <span class="example-tag">Example 4</span>
+        <h3>Trigonometric functions</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        Find the integral \(\displaystyle\int\left(3\cos x - \frac{2}{\sin^2 x} + \frac{4}{\cos^2 x}\right) dx\).
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>Integrating term by term</span></h4>
+          <p>No rearranging is needed. The factors are taken out, and each term is integrated by the corresponding trigonometric formula:</p>
+          \[ \begin{aligned} &amp;\int\left(3\cos x - \frac{2}{\sin^2 x} + \frac{4}{\cos^2 x}\right) dx \\ &amp;= 3\int\cos x\, dx - 2\int\frac{dx}{\sin^2 x} \\ &amp;\phantom{=}\; {}+ 4\int\frac{dx}{\cos^2 x} \\ &amp;= 3\sin x - 2\cdot\left(-\cot x\right) + 4\tan x + C \end{aligned} \]
+          <p>The formula \(\int\frac{1}{\sin^2 x}\, dx = -\cot x + C\) has a minus sign, so its result is written in brackets.</p>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>Simplifying</span></h4>
+          <p>Two minus signs give a plus:</p>
+          \[ = 3\sin x + 2\cot x + 4\tan x + C \]
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>Check</span></h4>
+          <p>Since \((\cot x)' = -\frac{1}{\sin^2 x}\) and \((\tan x)' = \frac{1}{\cos^2 x}\):</p>
+          \[ \begin{aligned} &amp;\left(3\sin x + 2\cot x + 4\tan x\right)' \\ &amp;= 3\cos x - \frac{2}{\sin^2 x} + \frac{4}{\cos^2 x} \end{aligned} \]
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            \[ \begin{aligned} &amp;\int\left(3\cos x - \frac{2}{\sin^2 x} + \frac{4}{\cos^2 x}\right) dx \\ &amp;= 3\sin x + 2\cot x + 4\tan x + C \end{aligned} \]
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <h3 class="subhead">Rearranging the integrand</h3>
+
+    <!-- Example 5: AM 10.1, Example 12 -->
+    <article class="card example" id="pavyzdys-5">
+      <header class="example-head">
+        <span class="example-tag">Example 5</span>
+        <h3>Expanding brackets</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        Find the integral \(\displaystyle\int (2x - 3)(x + 4)\, dx\).
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>Rearranging</span></h4>
+          <p>The integrand is a product, and the integral of a product is not the product of the integrals of the factors. Therefore the brackets are multiplied out first, and like terms are collected:</p>
+          \[ \begin{aligned} &amp;(2x - 3)(x + 4) \\ &amp;= 2x^2 + 8x - 3x - 12 \\ &amp;= 2x^2 + 5x - 12 \end{aligned} \]
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>Integrating term by term</span></h4>
+          <p>The polynomial obtained is integrated term by term:</p>
+          \[ \begin{aligned} &amp;\int\left(2x^2 + 5x - 12\right) dx \\ &amp;= 2\cdot\frac{x^3}{3} + 5\cdot\frac{x^2}{2} - 12x + C \\ &amp;= \frac{2}{3}x^3 + \frac{5}{2}x^2 - 12x + C \end{aligned} \]
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>Check</span></h4>
+          \[ \begin{aligned} &amp;\left(\frac{2}{3}x^3 + \frac{5}{2}x^2 - 12x\right)' \\ &amp;= 2x^2 + 5x - 12 \\ &amp;= (2x - 3)(x + 4) \end{aligned} \]
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            \[ \begin{aligned} &amp;\int (2x - 3)(x + 4)\, dx \\ &amp;= \frac{2}{3}x^3 + \frac{5}{2}x^2 - 12x + C \end{aligned} \]
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- Example 6: AM 10.1, Example 15 -->
+    <article class="card example" id="pavyzdys-6">
+      <header class="example-head">
+        <span class="example-tag">Example 6</span>
+        <h3>Dividing the numerator term by term</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        Find the integral \(\displaystyle\int\frac{x^2 - 3x + 2}{\sqrt{x}}\, dx\).
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>Rearranging</span></h4>
+          <p>The denominator is a single term \(\sqrt{x} = x^{\frac{1}{2}}\), so each term of the numerator is divided by it. When powers of the same base are divided, \(\frac{1}{2}\) is subtracted from each exponent:</p>
+          \[ \begin{aligned} \frac{x^2 - 3x + 2}{\sqrt{x}} &amp;= \frac{x^2}{x^{\frac{1}{2}}} - \frac{3x}{x^{\frac{1}{2}}} + \frac{2}{x^{\frac{1}{2}}} \\ &amp;= x^{\frac{3}{2}} - 3x^{\frac{1}{2}} + 2x^{-\frac{1}{2}} \end{aligned} \]
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>Integrating term by term</span></h4>
+          <p>The new exponents are \(\frac{5}{2}\), \(\frac{3}{2}\) and \(\frac{1}{2}\):</p>
+          \[ \begin{aligned} &amp;\int\left(x^{\frac{3}{2}} - 3x^{\frac{1}{2}} + 2x^{-\frac{1}{2}}\right) dx \\ &amp;= \frac{x^{\frac{5}{2}}}{\frac{5}{2}} - 3\cdot\frac{x^{\frac{3}{2}}}{\frac{3}{2}} + 2\cdot\frac{x^{\frac{1}{2}}}{\frac{1}{2}} + C \end{aligned} \]
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>Simplifying</span></h4>
+          <p>Division by fractions is replaced with multiplication by the reciprocal fractions: \(3\cdot\frac{2}{3} = 2\), \(2\cdot 2 = 4\). Then the powers are written with roots: \(x^{\frac{5}{2}} = x^2\sqrt{x}\), \(x^{\frac{3}{2}} = x\sqrt{x}\):</p>
+          \[ \begin{aligned} &amp;= \frac{2}{5}x^{\frac{5}{2}} - 2x^{\frac{3}{2}} + 4x^{\frac{1}{2}} + C \\ &amp;= \frac{2}{5}x^2\sqrt{x} - 2x\sqrt{x} + 4\sqrt{x} + C \end{aligned} \]
+        </section>
+        <section class="step">
+          <h4><span class="step-no">4</span><span>Check</span></h4>
+          \[ \begin{aligned} &amp;\left(\frac{2}{5}x^{\frac{5}{2}} - 2x^{\frac{3}{2}} + 4x^{\frac{1}{2}}\right)' \\ &amp;= x^{\frac{3}{2}} - 3x^{\frac{1}{2}} + 2x^{-\frac{1}{2}} \end{aligned} \]
+          <p>We obtained the rearranged integrand.</p>
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            \[ \begin{aligned} &amp;\int\frac{x^2 - 3x + 2}{\sqrt{x}}\, dx \\ &amp;= \frac{2}{5}x^2\sqrt{x} - 2x\sqrt{x} + 4\sqrt{x} + C \end{aligned} \]
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- Example 7: AM 10.1, Example 17 -->
+    <article class="card example" id="pavyzdys-7">
+      <header class="example-head">
+        <span class="example-tag">Example 7</span>
+        <h3>Factoring and cancelling</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        Find the integral \(\displaystyle\int\frac{x - 1}{\sqrt{x} - 1}\, dx\).
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>Rearranging</span></h4>
+          <p>The denominator has two terms, so the fraction cannot be divided term by term. Since \(x = \left(\sqrt{x}\right)^2\), the numerator is factored by the difference of squares \(a^2 - b^2 = (a - b)(a + b)\):</p>
+          \[ \begin{aligned} x - 1 &amp;= \left(\sqrt{x}\right)^2 - 1^2 \\ &amp;= \left(\sqrt{x} - 1\right)\left(\sqrt{x} + 1\right) \end{aligned} \]
+          <p>The common factor \(\sqrt{x} - 1\) cancels:</p>
+          \[ \begin{aligned} \frac{\left(\sqrt{x} - 1\right)\left(\sqrt{x} + 1\right)}{\sqrt{x} - 1} &amp;= \sqrt{x} + 1 \\ &amp;= x^{\frac{1}{2}} + 1 \end{aligned} \]
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>Integrating term by term</span></h4>
+          \[ \begin{aligned} \int\left(x^{\frac{1}{2}} + 1\right) dx &amp;= \frac{x^{\frac{3}{2}}}{\frac{3}{2}} + x + C \\ &amp;= \frac{2}{3}x\sqrt{x} + x + C \end{aligned} \]
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>Check</span></h4>
+          \[ \left(\frac{2}{3}x^{\frac{3}{2}} + x\right)' = x^{\frac{1}{2}} + 1 = \sqrt{x} + 1 \]
+          <p>We obtained the simplified integrand.</p>
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            \[ \begin{aligned} &amp;\int\frac{x - 1}{\sqrt{x} - 1}\, dx \\ &amp;= \frac{2}{3}x\sqrt{x} + x + C \end{aligned} \]
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- Example 8: AM 10.1, Example 18 -->
+    <article class="card example" id="pavyzdys-8">
+      <header class="example-head">
+        <span class="example-tag">Example 8</span>
+        <h3>Dividing by an exponential function</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        Find the integral \(\displaystyle\int\frac{e^x + e^x\sin x}{e^x}\, dx\).
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>Rearranging</span></h4>
+          <p>The denominator is a single term \(e^x\), so each term of the numerator is divided by it:</p>
+          \[ \begin{aligned} \frac{e^x + e^x\sin x}{e^x} &amp;= \frac{e^x}{e^x} + \frac{e^x\sin x}{e^x} \\ &amp;= 1 + \sin x \end{aligned} \]
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>Integrating term by term</span></h4>
+          \[ \int\left(1 + \sin x\right) dx = x - \cos x + C \]
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>Check</span></h4>
+          \[ \left(x - \cos x\right)' = 1 + \sin x \]
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            \[ \begin{aligned} &amp;\int\frac{e^x + e^x\sin x}{e^x}\, dx \\ &amp;= x - \cos x + C \end{aligned} \]
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- Example 9: AM 10.1, Example 20 -->
+    <article class="card example" id="pavyzdys-9">
+      <header class="example-head">
+        <span class="example-tag">Example 9</span>
+        <h3>A trigonometric identity</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        Find the integral \(\displaystyle\int\tan^2 x\, dx\).
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>Rearranging</span></h4>
+          <p>The function \(\tan^2 x\) is not in the table of formulas. The tangent is written as a quotient, \(\tan x = \frac{\sin x}{\cos x}\), and \(\sin^2 x\) is replaced by \(1 - \cos^2 x\) (from the identity \(\sin^2 x + \cos^2 x = 1\)). Then the fraction is divided term by term:</p>
+          \[ \begin{aligned} \tan^2 x &amp;= \frac{\sin^2 x}{\cos^2 x} = \frac{1 - \cos^2 x}{\cos^2 x} \\ &amp;= \frac{1}{\cos^2 x} - 1 \end{aligned} \]
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>Integrating term by term</span></h4>
+          \[ \int\left(\frac{1}{\cos^2 x} - 1\right) dx = \tan x - x + C \]
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>Check</span></h4>
+          \[ \left(\tan x - x\right)' = \frac{1}{\cos^2 x} - 1 = \tan^2 x \]
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            \[ \int\tan^2 x\, dx = \tan x - x + C \]
+          </div>
+        </section>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ PRACTICE ============ -->
+  <section class="section" id="savarankiskai" aria-labelledby="h-self">
+    <h2 id="h-self">Practice problems</h2>
+    <p class="section-intro">Write the solutions out as in the examples: rearrange the integrand, integrate term by term, simplify and add the constant \(C\). Check your answer by differentiation.</p>
+
+    <div class="quiz" data-numbering="task">
+      <!-- AM 10.1–10.3 Problem Set, 1 c -->
+      <article class="card q" data-type="open">
+        <div class="q-text">
+          <p>Find the integral \(\displaystyle\int\left(0.6x^2 + 1.4x - 0.5\right) dx\).</p>
+        </div>
+        <div class="q-answer">
+          <p>\(0.2x^3 + 0.7x^2 - 0.5x + C\)</p>
+        </div>
+      </article>
+
+      <!-- 2 d -->
+      <article class="card q" data-type="open">
+        <div class="q-text">
+          <p>Find the integral \(\displaystyle\int\left(\frac{3}{\sqrt{x}} - \frac{2}{x^2}\right) dx\).</p>
+        </div>
+        <div class="q-answer">
+          <p>Rearranging: \(3x^{-\frac{1}{2}} - 2x^{-2}\).</p>
+          <p>Answer: \(6\sqrt{x} + \dfrac{2}{x} + C\)</p>
+        </div>
+      </article>
+
+      <!-- 2 f -->
+      <article class="card q" data-type="open">
+        <div class="q-text">
+          <p>Find the integral \(\displaystyle\int\left(x^2\sqrt{x} + \frac{1}{2\sqrt[3]{x}}\right) dx\).</p>
+        </div>
+        <div class="q-answer">
+          <p>Rearranging: \(x^{\frac{5}{2}} + \dfrac{1}{2}x^{-\frac{1}{3}}\).</p>
+          <p>Answer: \(\dfrac{2}{7}x^3\sqrt{x} + \dfrac{3}{4}\sqrt[3]{x^2} + C\)</p>
+        </div>
+      </article>
+
+      <!-- 3 a -->
+      <article class="card q" data-type="open">
+        <div class="q-text">
+          <p>Find the integral \(\displaystyle\int\left(\frac{5}{x} + 2e^x\right) dx\).</p>
+        </div>
+        <div class="q-answer">
+          <p>\(5\ln|x| + 2e^x + C\)</p>
+        </div>
+      </article>
+
+      <!-- 3 d -->
+      <article class="card q" data-type="open">
+        <div class="q-text">
+          <p>Find the integral \(\displaystyle\int\left(2\cos x - 3\sin x\right) dx\).</p>
+        </div>
+        <div class="q-answer">
+          <p>\(2\sin x + 3\cos x + C\)</p>
+        </div>
+      </article>
+
+      <!-- 4 a -->
+      <article class="card q" data-type="open">
+        <div class="q-text">
+          <p>Find the integral \(\displaystyle\int x(x + 2)^2\, dx\).</p>
+        </div>
+        <div class="q-answer">
+          <p>Rearranging: \(x(x + 2)^2 = x^3 + 4x^2 + 4x\).</p>
+          <p>Answer: \(\dfrac{x^4}{4} + \dfrac{4x^3}{3} + 2x^2 + C\)</p>
+        </div>
+      </article>
+
+      <!-- 4 b -->
+      <article class="card q" data-type="open">
+        <div class="q-text">
+          <p>Find the integral \(\displaystyle\int\frac{x^3 - 4x + 5}{x^2}\, dx\).</p>
+        </div>
+        <div class="q-answer">
+          <p>Rearranging: \(x - \dfrac{4}{x} + 5x^{-2}\).</p>
+          <p>Answer: \(\dfrac{x^2}{2} - 4\ln|x| - \dfrac{5}{x} + C\)</p>
+        </div>
+      </article>
+
+      <!-- 4 d -->
+      <article class="card q" data-type="open">
+        <div class="q-text">
+          <p>Find the integral \(\displaystyle\int\frac{x^2 - 9}{x + 3}\, dx\).</p>
+        </div>
+        <div class="q-answer">
+          <p>Rearranging: \(x^2 - 9 = (x - 3)(x + 3)\), so the integrand is equal to \(x - 3\).</p>
+          <p>Answer: \(\dfrac{x^2}{2} - 3x + C\)</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section sources" aria-labelledby="h-src">
+    <h2 id="h-src">Sources</h2>
+    <p class="section-intro">More information on this section can be found in:</p>
+    <ul class="src-list">
+      <li><span class="src-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5C4 4.3 7.5 4 10 5.5V20c-2.5-1.5-6-1.2-8 0z"/><path d="M22 5.5C20 4.3 16.5 4 14 5.5V20c2.5-1.5 6-1.2 8 0z"/><path d="M10 5.5c.7-.4 1.3-.6 2-.6s1.3.2 2 .6"/></svg></span><span class="src-body">V. Būda. <cite>Matematiniai ekonominės analizės pagrindai</cite>. Vilnius, TEV, 2008.<span class="src-ch">Chapter 9</span></span></li>
+      <li><span class="src-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5C4 4.3 7.5 4 10 5.5V20c-2.5-1.5-6-1.2-8 0z"/><path d="M22 5.5C20 4.3 16.5 4 14 5.5V20c2.5-1.5 6-1.2 8 0z"/><path d="M10 5.5c.7-.4 1.3-.6 2-.6s1.3.2 2 .6"/></svg></span><span class="src-body">S. T. Tan. <cite>Applied Mathematics for the Managerial, Life, and Social Sciences</cite>. 3rd ed. Cengage Learning, 2010.<span class="src-ch">Chapter 11.1</span></span></li>
+    </ul>
+  </section>
+
+  <nav id="pager" class="pager" aria-label="Pages"></nav>
+</main>
+
+<footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>

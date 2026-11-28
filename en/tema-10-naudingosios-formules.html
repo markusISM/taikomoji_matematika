@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Useful Integration Formulas · Applied Mathematics</title>
+<meta name="description" content="Step-by-step examples of calculating integrals by the useful integration formulas when the argument of the integrand is a linear function ax + b: powers, roots, fractions, exponential and trigonometric functions, sums of several terms and rearranging. Practice problems.">
+<meta name="theme-color" content="#001a52">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="lt" href="../lt/tema-10-naudingosios-formules.html">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/style.css?v=104">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/site.js?v=104"></script>
+</head>
+<body data-page="m10b">
+<noscript><p class="noscript">Please enable JavaScript for this website to work.</p></noscript>
+<header id="site-header" class="site-header"></header>
+
+<main id="main" class="wrap">
+  <nav id="crumbs" class="crumbs"></nav>
+
+  <header class="page-head">
+    <span class="eyebrow">Topic 10 · Calculating integrals · Section 2</span>
+    <h1>Useful Integration Formulas</h1>
+    <p class="lead">In this section you will find examples of calculating integrals in which the argument of the integrand is a linear function \(ax + b\), together with practice problems. Try to solve each problem yourself first, then reveal the solution one step at a time.</p>
+    <ul class="jump">
+      <li><a href="#formules">Formulas</a></li>
+      <li><a href="#eiga">How to solve</a></li>
+      <li><a href="#pavyzdziai">Examples</a></li>
+      <li><a href="#savarankiskai">Practice</a></li>
+    </ul>
+  </header>
+
+  <!-- ============ THE FORMULAS USED ============ -->
+  <section class="section" id="formules" aria-labelledby="h-rules">
+    <h2 id="h-rules">The formulas used</h2>
+    <article class="card">
+      <p>Instead of \(x\), the argument of the integrand can be a linear function \(ax + b\), for example \((3x - 2)^5\), \(e^{2 - x}\) or \(\cos\frac{x}{2}\). All such integrals are found by one rule (in more detail – in the Topic 10 card <a href="tema-10.html#naudingosios">“Useful integration formulas”</a>).</p>
+      <div class="model-note"><p style="margin:0">If \(F(u)\) is an antiderivative of \(f(u)\) and \(a \ne 0\), then</p><div class="fit-sm">\[ \int f(ax + b)\, dx = \frac{1}{a}F(ax + b) + C \]</div></div>
+      <p style="margin-top:12px">The basic formula is applied as if \(ax + b\) were the variable of integration, and the result is divided by the coefficient \(a\) of \(x\). The constant term \(b\) does not change the divisor. Applying the rule to the basic formulas gives the useful integration formulas:</p>
+  <div class="anat dtbl dtbl-rows" style="margin-top:12px">
+          <div class="anat-card">
+            <div class="anat-head"><span class="ph-ico" aria-hidden="true">1</span><strong>A power, a root and a fraction</strong></div>
+            <ul class="flist">
+              <li style="padding:8px 0"><span class="m-wide bp-lg">\(\displaystyle\int (ax + b)^n\, dx = \frac{1}{a}\cdot\frac{(ax + b)^{n+1}}{n+1} + C\)</span><span class="m-narrow bp-lg">\(\displaystyle\begin{aligned} &amp;\int (ax + b)^n\, dx \\ &amp;= \frac{1}{a}\cdot\frac{(ax + b)^{n+1}}{n+1} + C\end{aligned}\)</span></li>
+              <li style="padding:8px 0"><span class="m-wide bp-lg">\(\displaystyle\int \frac{1}{\sqrt{ax + b}}\, dx = \frac{1}{a}\cdot 2\sqrt{ax + b} + C\)</span><span class="m-narrow bp-lg">\(\displaystyle\begin{aligned} &amp;\int \frac{1}{\sqrt{ax + b}}\, dx \\ &amp;= \frac{1}{a}\cdot 2\sqrt{ax + b} + C\end{aligned}\)</span></li>
+              <li style="padding:8px 0"><span class="m-wide bp-lg">\(\displaystyle\int \frac{1}{ax + b}\, dx = \frac{1}{a}\ln|ax + b| + C\)</span><span class="m-narrow bp-lg">\(\displaystyle\begin{aligned} &amp;\int \frac{1}{ax + b}\, dx \\ &amp;= \frac{1}{a}\ln|ax + b| + C\end{aligned}\)</span></li>
+            </ul>
+            <p class="lvl-txt">In the power formula \(n \ne -1\).</p>
+          </div>
+          <div class="anat-card">
+            <div class="anat-head"><span class="ph-ico" aria-hidden="true">2</span><strong>The exponential function</strong></div>
+            <ul class="flist">
+              <li style="padding:8px 0"><span class="m-wide bp-lg">\(\displaystyle\int e^{ax + b}\, dx = \frac{1}{a}e^{ax + b} + C\)</span><span class="m-narrow bp-lg">\(\displaystyle\begin{aligned} &amp;\int e^{ax + b}\, dx \\ &amp;= \frac{1}{a}e^{ax + b} + C\end{aligned}\)</span></li>
+            </ul>
+            <p class="lvl-txt">The integration formula for the exponential function \(k^{mx + n}\) is given in the <a href="tema-10.html#naudingosios">list of formulas</a> on the topic page.</p>
+          </div>
+          <div class="anat-card">
+            <div class="anat-head"><span class="ph-ico" aria-hidden="true">3</span><strong>Trigonometric functions</strong></div>
+            <ul class="flist">
+              <li style="padding:8px 0"><span class="m-wide bp-lg">\(\displaystyle\int \sin(ax + b)\, dx = -\frac{1}{a}\cos(ax + b) + C\)</span><span class="m-narrow bp-lg">\(\displaystyle\begin{aligned} &amp;\int \sin(ax + b)\, dx \\ &amp;= -\frac{1}{a}\cos(ax + b) + C\end{aligned}\)</span></li>
+              <li style="padding:8px 0"><span class="m-wide bp-lg">\(\displaystyle\int \cos(ax + b)\, dx = \frac{1}{a}\sin(ax + b) + C\)</span><span class="m-narrow bp-lg">\(\displaystyle\begin{aligned} &amp;\int \cos(ax + b)\, dx \\ &amp;= \frac{1}{a}\sin(ax + b) + C\end{aligned}\)</span></li>
+              <li style="padding:8px 0"><span class="m-wide bp-lg">\(\displaystyle\int \frac{1}{\cos^2(ax + b)}\, dx = \frac{1}{a}\tan(ax + b) + C\)</span><span class="m-narrow bp-lg">\(\displaystyle\begin{aligned} &amp;\int \frac{1}{\cos^2(ax + b)}\, dx \\ &amp;= \frac{1}{a}\tan(ax + b) + C\end{aligned}\)</span></li>
+              <li style="padding:8px 0"><span class="m-wide bp-lg">\(\displaystyle\int \frac{1}{\sin^2(ax + b)}\, dx = -\frac{1}{a}\cot(ax + b) + C\)</span><span class="m-narrow bp-lg">\(\displaystyle\begin{aligned} &amp;\int \frac{1}{\sin^2(ax + b)}\, dx \\ &amp;= -\frac{1}{a}\cot(ax + b) + C\end{aligned}\)</span></li>
+            </ul>
+          </div>
+        </div>
+      <p class="tip"><strong>When the formulas do not work.</strong> The useful formulas are used only when the inner function is linear. In \(\left(x^2 + 1\right)^3\) and \(e^{x^2}\) the inner function is not linear, so such integrals are found by substitution (<a href="tema-10.html#keitimas">card 9 of the Topic 10 page</a>) or by expanding.</p>
+    </article>
+  </section>
+
+  <!-- ============ HOW TO SOLVE ============ -->
+  <section class="section" id="eiga" aria-labelledby="h-steps">
+    <h2 id="h-steps">How to solve</h2>
+    <article class="card">
+      <p>In the examples the steps have the same names as in this list.</p>
+      <ol class="steps-list">
+        <li><strong>Rearranging.</strong> If needed, write the integrand as a sum of terms, and roots and fractions as powers, for example \(\sqrt{2x + 1} = (2x + 1)^{\frac{1}{2}}\), \(\frac{1}{(5 - 2x)^3} = (5 - 2x)^{-3}\). If this is not needed, skip this step.</li>
+        <li><strong>The inner function.</strong> Find the inner linear function \(ax + b\) and the coefficient \(a\) of \(x\). Take the sign of the coefficient into account.</li>
+        <li><strong>Integrating.</strong> Integrate the outer function by the basic formula, keeping the argument \(ax + b\) unchanged. Divide the result by \(a\) (multiply by \(\frac{1}{a}\)), simplify and add the integration constant \(C\).</li>
+        <li><strong>Check.</strong> Differentiate the function obtained by the <a href="tema-6.html#sudetines">chain rule</a>. The derivative of the inner function, \(a\), cancels with the divisor, and the integrand comes back.</li>
+      </ol>
+
+      <h3 class="subhead" style="margin-top:18px">How to find the coefficient \(a\)</h3>
+      <p>The coefficient \(a\) is the number by which \(x\) is multiplied. It can be negative or a fraction:</p>
+      <div class="tbl-wrap">
+        <table class="vtable cases-tbl">
+          <thead>
+            <tr><th scope="col">Inner function</th><th scope="col">\(a\)</th><th scope="col">Division by \(a\)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>\(3x - 2\)</td><td>\(3\)</td><td>multiplication by \(\frac{1}{3}\)</td></tr>
+            <tr><td>\(5 - 2x\)</td><td>\(-2\)</td><td>multiplication by \(-\frac{1}{2}\)</td></tr>
+            <tr><td>\(2 - x\)</td><td>\(-1\)</td><td>change of sign</td></tr>
+            <tr><td>\(\frac{x}{2} = \frac{1}{2}x\)</td><td>\(\frac{1}{2}\)</td><td>multiplication by \(2\)</td></tr>
+            <tr><td>\(-0.5x\)</td><td>\(-0.5\)</td><td>multiplication by \(-2\)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <details class="more more--mistake">
+        <summary><span class="ico" aria-hidden="true">!</span>Common mistakes</summary>
+        <div class="more-body">
+          <ul>
+            <li><strong>Multiplying by \(a\) instead of dividing.</strong> In differentiation the derivative of the inner function, \(a\), appears as a factor, so in integration we have to divide by \(a\): \(\int e^{5x}\, dx = \frac{1}{5}e^{5x} + C\), not \(5e^{5x} + C\).</li>
+            <li><strong>The sign of the coefficient is lost.</strong> The coefficient of the inner function \(2 - x\) is \(a = -1\), so \(\int e^{2 - x}\, dx\) \(= -e^{2 - x} + C\).</li>
+            <li><strong>Dividing by the constant term.</strong> We divide only by the coefficient of \(x\). The constant term \(b\) is not part of the divisor.</li>
+            <li><strong>The argument is changed.</strong> In integration the argument \(ax + b\) is kept unchanged: \(\int\cos(4x - 1)\, dx\) \(= \frac{1}{4}\sin(4x - 1) + C\).</li>
+            <li><strong>The formula is used for a non-linear inner function.</strong> For example, \(\int e^{x^2}\, dx\) \(\ne \frac{1}{2x}e^{x^2} + C\).</li>
+          </ul>
+        </div>
+      </details>
+    </article>
+  </section>
+
+  <!-- ============ EXAMPLES ============ -->
+  <section class="section" id="pavyzdziai" aria-labelledby="h-ex">
+    <h2 id="h-ex">Examples</h2>
+
+    <h3 class="subhead">Powers and roots of a linear function</h3>
+
+    <!-- Example 1: AM 10.2, Example 1 -->
+    <article class="card example" id="pavyzdys-1">
+      <header class="example-head">
+        <span class="example-tag">Example 1</span>
+        <h3>A power of a linear function</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        Find the integral \(\displaystyle\int (3x - 2)^5\, dx\).
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>The inner function</span></h4>
+          <p>The outer function is the fifth power, and the inner function is the linear function \(3x - 2\). The coefficient of \(x\) is \(a = 3\).</p>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>Integrating</span></h4>
+          <p>The power formula is used as if the expression \(3x - 2\) were one variable: the exponent is increased by one, and we divide by 6. Then the result is divided by \(a = 3\):</p>
+          \[ \begin{aligned} &amp;\int (3x - 2)^5\, dx \\ &amp;= \frac{1}{3}\cdot\frac{(3x - 2)^6}{6} + C \\ &amp;= \frac{(3x - 2)^6}{18} + C \end{aligned} \]
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>Check</span></h4>
+          <p>Differentiating by the chain rule gives the derivative of the inner function, 3, which cancels with the factor of the divisor:</p>
+          \[ \begin{aligned} &amp;\left(\frac{(3x - 2)^6}{18}\right)' \\ &amp;= \frac{6(3x - 2)^5\cdot 3}{18} = (3x - 2)^5 \end{aligned} \]
+          <p>Expanding \((3x - 2)^5\) and integrating the terms of the polynomial would give the same family of antiderivatives, but with much more work.</p>
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            \[ \begin{aligned} &amp;\int (3x - 2)^5\, dx \\ &amp;= \frac{(3x - 2)^6}{18} + C \end{aligned} \]
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- Example 2: AM 10.2, Example 2 b -->
+    <article class="card example" id="pavyzdys-2">
+      <header class="example-head">
+        <span class="example-tag">Example 2</span>
+        <h3>A square root</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        Find the integral \(\displaystyle\int \sqrt{2x + 1}\, dx\).
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>Rearranging</span></h4>
+          <p>The root is written as a power:</p>
+          \[ \sqrt{2x + 1} = (2x + 1)^{\frac{1}{2}} \]
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>The inner function</span></h4>
+          <p>The inner function is \(2x + 1\), so \(a = 2\).</p>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>Integrating</span></h4>
+          <p>The new exponent is \(\frac{1}{2} + 1 = \frac{3}{2}\). Dividing by \(\frac{3}{2}\) means multiplying by \(\frac{2}{3}\), and \(\frac{1}{2}\cdot\frac{2}{3} = \frac{1}{3}\):</p>
+          \[ \begin{aligned} &amp;\int (2x + 1)^{\frac{1}{2}}\, dx \\ &amp;= \frac{1}{2}\cdot\frac{(2x + 1)^{\frac{3}{2}}}{\frac{3}{2}} + C \\ &amp;= \frac{1}{3}(2x + 1)^{\frac{3}{2}} + C \\ &amp;= \frac{1}{3}(2x + 1)\sqrt{2x + 1} + C \end{aligned} \]
+          <p>In the last line we used the equality \((2x + 1)^{\frac{3}{2}} = (2x + 1)\cdot(2x + 1)^{\frac{1}{2}}\).</p>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">4</span><span>Check</span></h4>
+          \[ \begin{aligned} &amp;\left(\frac{1}{3}(2x + 1)^{\frac{3}{2}}\right)' \\ &amp;= \frac{1}{3}\cdot\frac{3}{2}(2x + 1)^{\frac{1}{2}}\cdot 2 = \sqrt{2x + 1} \end{aligned} \]
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            \[ \begin{aligned} &amp;\int \sqrt{2x + 1}\, dx \\ &amp;= \frac{1}{3}(2x + 1)\sqrt{2x + 1} + C \end{aligned} \]
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- Example 3: AM 10.2, Example 2 c -->
+    <article class="card example" id="pavyzdys-3">
+      <header class="example-head">
+        <span class="example-tag">Example 3</span>
+        <h3>A negative coefficient of \(x\)</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        Find the integral \(\displaystyle\int \frac{1}{(5 - 2x)^3}\, dx\).
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>Rearranging</span></h4>
+          <p>The fraction is written as a power with a negative exponent:</p>
+          \[ \frac{1}{(5 - 2x)^3} = (5 - 2x)^{-3} \]
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>The inner function</span></h4>
+          <p>The inner function is \(5 - 2x = -2x + 5\), so the coefficient of \(x\) is negative: \(a = -2\). When dividing by \(a\), the minus sign must not be lost.</p>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>Integrating</span></h4>
+          <p>The new exponent is \(-3 + 1 = -2\). We divide by \(-2\) (the new exponent) and by \(a = -2\). Two negative divisors give a positive result: \((-2)\cdot(-2) = 4\):</p>
+          \[ \begin{aligned} &amp;\int (5 - 2x)^{-3}\, dx \\ &amp;= \frac{1}{-2}\cdot\frac{(5 - 2x)^{-2}}{-2} + C \\ &amp;= \frac{1}{4(5 - 2x)^2} + C \end{aligned} \]
+        </section>
+        <section class="step">
+          <h4><span class="step-no">4</span><span>Check</span></h4>
+          \[ \begin{aligned} &amp;\left(\frac{1}{4}(5 - 2x)^{-2}\right)' \\ &amp;= \frac{1}{4}\cdot(-2)(5 - 2x)^{-3}\cdot(-2) \\ &amp;= (5 - 2x)^{-3} \end{aligned} \]
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            \[ \begin{aligned} &amp;\int \frac{1}{(5 - 2x)^3}\, dx \\ &amp;= \frac{1}{4(5 - 2x)^2} + C \end{aligned} \]
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <h3 class="subhead">A fraction, an exponential and a trigonometric function</h3>
+
+    <!-- Example 4: AM 10.2, Example 4 b -->
+    <article class="card example" id="pavyzdys-4">
+      <header class="example-head">
+        <span class="example-tag">Example 4</span>
+        <h3>A linear function in the denominator</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        Find the integral \(\displaystyle\int \frac{6}{3 - 4x}\, dx\).
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>The inner function</span></h4>
+          <p>The integrand is \(6\cdot\frac{1}{3 - 4x}\). The constant factor 6 is taken out. The inner function is \(3 - 4x\), so \(a = -4\).</p>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>Integrating</span></h4>
+          <p>The antiderivative of \(\frac{1}{u}\) is \(\ln|u|\). The argument \(3 - 4x\) is kept unchanged, and we divide by \(-4\):</p>
+          \[ \begin{aligned} &amp;\int \frac{6}{3 - 4x}\, dx \\ &amp;= 6\cdot\frac{1}{-4}\ln|3 - 4x| + C \\ &amp;= -\frac{3}{2}\ln|3 - 4x| + C \end{aligned} \]
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>Check</span></h4>
+          \[ \begin{aligned} &amp;\left(-\frac{3}{2}\ln|3 - 4x|\right)' \\ &amp;= -\frac{3}{2}\cdot\frac{1}{3 - 4x}\cdot(-4) = \frac{6}{3 - 4x} \end{aligned} \]
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            \[ \begin{aligned} &amp;\int \frac{6}{3 - 4x}\, dx \\ &amp;= -\frac{3}{2}\ln|3 - 4x| + C \end{aligned} \]
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- Example 5: AM 10.2, Example 5 b -->
+    <article class="card example" id="pavyzdys-5">
+      <header class="example-head">
+        <span class="example-tag">Example 5</span>
+        <h3>An exponential function</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        Find the integral \(\displaystyle\int e^{2 - x}\, dx\).
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>The inner function</span></h4>
+          <p>The inner function is the exponent \(2 - x\). There is only a minus sign in front of \(x\), so \(a = -1\).</p>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>Integrating</span></h4>
+          <p>The antiderivative of \(e^u\) is \(e^u\). Division by \(-1\) changes the sign:</p>
+          \[ \begin{aligned} \int e^{2 - x}\, dx &amp;= \frac{1}{-1}e^{2 - x} + C \\ &amp;= -e^{2 - x} + C \end{aligned} \]
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>Check</span></h4>
+          \[ \left(-e^{2 - x}\right)' = -e^{2 - x}\cdot(-1) = e^{2 - x} \]
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            \[ \int e^{2 - x}\, dx = -e^{2 - x} + C \]
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- Example 6: AM 10.2, Example 6 b -->
+    <article class="card example" id="pavyzdys-6">
+      <header class="example-head">
+        <span class="example-tag">Example 6</span>
+        <h3>A trigonometric function</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        Find the integral \(\displaystyle\int \cos\frac{x}{2}\, dx\).
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>The inner function</span></h4>
+          <p>Since \(\frac{x}{2} = \frac{1}{2}x\), the coefficient of the inner function is \(a = \frac{1}{2}\).</p>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>Integrating</span></h4>
+          <p>The antiderivative of the cosine is the sine. Division by \(\frac{1}{2}\) is replaced with multiplication by 2:</p>
+          \[ \begin{aligned} \int \cos\frac{x}{2}\, dx &amp;= \frac{1}{\frac{1}{2}}\sin\frac{x}{2} + C \\ &amp;= 2\sin\frac{x}{2} + C \end{aligned} \]
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>Check</span></h4>
+          \[ \left(2\sin\frac{x}{2}\right)' = 2\cos\frac{x}{2}\cdot\frac{1}{2} = \cos\frac{x}{2} \]
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            \[ \int \cos\frac{x}{2}\, dx = 2\sin\frac{x}{2} + C \]
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <h3 class="subhead">A sum of several terms and rearranging</h3>
+
+    <!-- Example 7: AM 10.2, Example 7 -->
+    <article class="card example" id="pavyzdys-7">
+      <header class="example-head">
+        <span class="example-tag">Example 7</span>
+        <h3>A sum of several terms</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        Find the integral \(\displaystyle\int\left(8e^{-0.5x} + \frac{4}{2x + 1} - 6\cos 3x\right) dx\).
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>The inner function</span></h4>
+          <p>The terms of the sum are integrated separately. Each term has its own inner function and coefficient:</p>
+          <ul>
+            <li>\(8e^{-0.5x}\): the inner function is \(-0.5x\), \(a = -0.5\);</li>
+            <li>\(\frac{4}{2x + 1}\): the inner function is \(2x + 1\), \(a = 2\);</li>
+            <li>\(6\cos 3x\): the inner function is \(3x\), \(a = 3\).</li>
+          </ul>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>Integrating</span></h4>
+          <p>The constant factors are taken out, and each term is integrated by the corresponding formula:</p>
+          \[ \begin{aligned} &amp;= 8\cdot\frac{1}{-0.5}e^{-0.5x} + 4\cdot\frac{1}{2}\ln|2x + 1| \\ &amp;\phantom{=}\; {}- 6\cdot\frac{1}{3}\sin 3x + C \end{aligned} \]
+          <p>Simplifying: \(8 : (-0.5) = -16\), \(4\cdot\frac{1}{2} = 2\), \(6\cdot\frac{1}{3} = 2\):</p>
+          \[ \begin{aligned} &amp;= -16e^{-0.5x} + 2\ln|2x + 1| \\ &amp;\phantom{=}\; {}- 2\sin 3x + C \end{aligned} \]
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>Check</span></h4>
+          <p>We differentiate each term:</p>
+          <ul>
+            <li>\(\left(-16e^{-0.5x}\right)' = -16\cdot(-0.5)e^{-0.5x}\) \(= 8e^{-0.5x}\);</li>
+            <li>\(\big(2\ln|2x + 1|\big)' = 2\cdot\dfrac{2}{2x + 1}\) \(= \dfrac{4}{2x + 1}\);</li>
+            <li>\(\left(-2\sin 3x\right)' = -2\cdot 3\cos 3x\) \(= -6\cos 3x\).</li>
+          </ul>
+          <p>The sum of the derivatives is equal to the integrand.</p>
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            <div class="m-wide bp-lg">\[ \begin{aligned} &amp;\int\left(8e^{-0.5x} + \frac{4}{2x + 1} - 6\cos 3x\right) dx \\ &amp;= -16e^{-0.5x} + 2\ln|2x + 1| - 2\sin 3x + C \end{aligned} \]</div>
+            <div class="m-narrow bp-lg">\[ \begin{aligned} &amp;\int\Big(8e^{-0.5x} + \frac{4}{2x + 1} \\ &amp;\qquad {}- 6\cos 3x\Big)\, dx \\ &amp;= -16e^{-0.5x} + 2\ln|2x + 1| \\ &amp;\phantom{=}\; {}- 2\sin 3x + C \end{aligned} \]</div>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- Example 8: AM 10.2, Example 8 a -->
+    <article class="card example" id="pavyzdys-8">
+      <header class="example-head">
+        <span class="example-tag">Example 8</span>
+        <h3>Rearranging before integration</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        Find the integral \(\displaystyle\int \frac{e^{2x} + 1}{e^x}\, dx\).
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>Rearranging</span></h4>
+          <p>The denominator is a single term, so each term of the numerator is divided by \(e^x\). When powers of the same base are divided, the exponents are subtracted:</p>
+          \[ \frac{e^{2x} + 1}{e^x} = \frac{e^{2x}}{e^x} + \frac{1}{e^x} = e^x + e^{-x} \]
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>The inner function</span></h4>
+          <p>The first term \(e^x\) is integrated by the basic formula. The inner function of the second term is \(-x\), so \(a = -1\).</p>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>Integrating</span></h4>
+          \[ \begin{aligned} &amp;\int\left(e^x + e^{-x}\right) dx \\ &amp;= e^x + \frac{1}{-1}e^{-x} + C \\ &amp;= e^x - e^{-x} + C \end{aligned} \]
+        </section>
+        <section class="step">
+          <h4><span class="step-no">4</span><span>Check</span></h4>
+          \[ \begin{aligned} \left(e^x - e^{-x}\right)' &amp;= e^x - e^{-x}\cdot(-1) \\ &amp;= e^x + e^{-x} \end{aligned} \]
+          <p>We obtained the rearranged integrand.</p>
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            \[ \int \frac{e^{2x} + 1}{e^x}\, dx = e^x - e^{-x} + C \]
+          </div>
+        </section>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ PRACTICE ============ -->
+  <section class="section" id="savarankiskai" aria-labelledby="h-self">
+    <h2 id="h-self">Practice problems</h2>
+    <p class="section-intro">Write the solutions out as in the examples: if needed, rearrange the integrand, find the inner function and the coefficient \(a\), integrate and add the constant \(C\). Check your answer by differentiation.</p>
+
+    <div class="quiz" data-numbering="task">
+      <!-- AM 10.1–10.3 Problem Set, 5 a -->
+      <article class="card q" data-type="open">
+        <div class="q-text">
+          <p>Find the integral \(\displaystyle\int (5x + 1)^4\, dx\).</p>
+        </div>
+        <div class="q-answer">
+          <p>\(a = 5\). Answer: \(\dfrac{(5x + 1)^5}{25} + C\)</p>
+        </div>
+      </article>
+
+      <!-- 5 b -->
+      <article class="card q" data-type="open">
+        <div class="q-text">
+          <p>Find the integral \(\displaystyle\int \sqrt{3x - 2}\, dx\).</p>
+        </div>
+        <div class="q-answer">
+          <p>\(\sqrt{3x - 2} = (3x - 2)^{\frac{1}{2}}\), \(a = 3\).</p>
+          <p>Answer: \(\dfrac{2}{9}(3x - 2)\sqrt{3x - 2} + C\)</p>
+        </div>
+      </article>
+
+      <!-- 5 c -->
+      <article class="card q" data-type="open">
+        <div class="q-text">
+          <p>Find the integral \(\displaystyle\int \frac{8}{(4x + 3)^3}\, dx\).</p>
+        </div>
+        <div class="q-answer">
+          <p>\(\dfrac{8}{(4x + 3)^3} = 8(4x + 3)^{-3}\), \(a = 4\).</p>
+          <p>Answer: \(-\dfrac{1}{(4x + 3)^2} + C\)</p>
+        </div>
+      </article>
+
+      <!-- 5 d -->
+      <article class="card q" data-type="open">
+        <div class="q-text">
+          <p>Find the integral \(\displaystyle\int \frac{6}{1 - 2x}\, dx\).</p>
+        </div>
+        <div class="q-answer">
+          <p>\(a = -2\). Answer: \(-3\ln|1 - 2x| + C\)</p>
+        </div>
+      </article>
+
+      <!-- 5 e -->
+      <article class="card q" data-type="open">
+        <div class="q-text">
+          <p>Find the integral \(\displaystyle\int e^{3 - 4x}\, dx\).</p>
+        </div>
+        <div class="q-answer">
+          <p>\(a = -4\). Answer: \(-\dfrac{1}{4}e^{3 - 4x} + C\)</p>
+        </div>
+      </article>
+
+      <!-- 5 g -->
+      <article class="card q" data-type="open">
+        <div class="q-text">
+          <p>Find the integral \(\displaystyle\int \cos(4x - 1)\, dx\).</p>
+        </div>
+        <div class="q-answer">
+          <p>\(a = 4\). Answer: \(\dfrac{1}{4}\sin(4x - 1) + C\)</p>
+        </div>
+      </article>
+
+      <!-- 5 j -->
+      <article class="card q" data-type="open">
+        <div class="q-text">
+          <p>Find the integral \(\displaystyle\int\left(e^{\frac{x}{2}} - \sin 3x + \frac{4}{\sqrt{2x + 1}}\right) dx\).</p>
+        </div>
+        <div class="q-answer">
+          <p>The coefficients: \(a = \frac{1}{2}\), \(a = 3\), \(a = 2\).</p>
+          <p>Answer: \(2e^{\frac{x}{2}} + \dfrac{1}{3}\cos 3x + 4\sqrt{2x + 1} + C\)</p>
+        </div>
+      </article>
+
+      <!-- 6 c -->
+      <article class="card q" data-type="open">
+        <div class="q-text">
+          <p>Simplify the integrand and find the integral \(\displaystyle\int e^{3x}\cdot e^{1 - x}\, dx\).</p>
+        </div>
+        <div class="q-answer">
+          <p>\(e^{3x}\cdot e^{1 - x} = e^{2x + 1}\), \(a = 2\).</p>
+          <p>Answer: \(\dfrac{1}{2}e^{2x + 1} + C\)</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section sources" aria-labelledby="h-src">
+    <h2 id="h-src">Sources</h2>
+    <p class="section-intro">More information on this section can be found in:</p>
+    <ul class="src-list">
+      <li><span class="src-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5C4 4.3 7.5 4 10 5.5V20c-2.5-1.5-6-1.2-8 0z"/><path d="M22 5.5C20 4.3 16.5 4 14 5.5V20c2.5-1.5 6-1.2 8 0z"/><path d="M10 5.5c.7-.4 1.3-.6 2-.6s1.3.2 2 .6"/></svg></span><span class="src-body">V. Būda. <cite>Matematiniai ekonominės analizės pagrindai</cite>. Vilnius, TEV, 2008.<span class="src-ch">Chapter 9</span></span></li>
+      <li><span class="src-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5C4 4.3 7.5 4 10 5.5V20c-2.5-1.5-6-1.2-8 0z"/><path d="M22 5.5C20 4.3 16.5 4 14 5.5V20c2.5-1.5 6-1.2 8 0z"/><path d="M10 5.5c.7-.4 1.3-.6 2-.6s1.3.2 2 .6"/></svg></span><span class="src-body">S. T. Tan. <cite>Applied Mathematics for the Managerial, Life, and Social Sciences</cite>. 3rd ed. Cengage Learning, 2010.<span class="src-ch">Chapter 11.2</span></span></li>
+    </ul>
+  </section>
+
+  <nav id="pager" class="pager" aria-label="Pages"></nav>
+</main>
+
+<footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>
