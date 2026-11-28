@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integration by Substitution · Applied Mathematics</title>
+<meta name="description" content="Integration by substitution step by step: when substitution is applied (the argument differs from the variable of integration; a function and its (almost) derivative), how to choose the new variable, the differential and the return to the original variable. Examples and practice problems.">
+<meta name="theme-color" content="#001a52">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="lt" href="../lt/tema-10-kintamojo-keitimas.html">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/style.css?v=104">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/site.js?v=104"></script>
+</head>
+<body data-page="m10c">
+<noscript><p class="noscript">Please enable JavaScript for this website to work.</p></noscript>
+<header id="site-header" class="site-header"></header>
+
+<main id="main" class="wrap">
+  <nav id="crumbs" class="crumbs"></nav>
+
+  <header class="page-head">
+    <span class="eyebrow">Topic 10 · Calculating integrals · Section 3</span>
+    <h1>Integration by Substitution</h1>
+    <p class="lead">This section explains when an integral has to be found by substitution, how to choose the new variable and how to carry out the calculations. Then you will find examples and practice problems. Try to solve each problem yourself first, then reveal the solution one step at a time.</p>
+    <ul class="jump">
+      <li><a href="#kada">When it applies</a></li>
+      <li><a href="#pasirinkimas">New variable</a></li>
+      <li><a href="#eiga">How to solve</a></li>
+      <li><a href="#pavyzdziai">Examples</a></li>
+      <li><a href="#savarankiskai">Practice</a></li>
+    </ul>
+  </header>
+
+  <!-- ============ WHEN IT APPLIES ============ -->
+  <section class="section" id="kada" aria-labelledby="h-when">
+    <h2 id="h-when">When is integration by substitution applied?</h2>
+    <article class="card">
+      <p>In the previous sections integrals were found directly by the formulas. Some integrals, for example \(\int 2xe^{x^2 + 5}\, dx\), \(\int \frac{\ln x}{x}\, dx\) or \(\int 3x^2\sqrt{x^3 + 2}\, dx\), cannot be found directly by the formulas. Then a part of the integrand is replaced by a new variable \(a\), and the integral is rewritten so that the known formulas can be applied. The substitution uses the differential \(da = a'\, dx\) (see the Topic 10 card <a href="tema-10.html#diferencialas">“The differential”</a>).</p>
+
+      <h3 class="subhead">First check whether substitution is needed</h3>
+      <p>Substitution is <strong>not needed</strong> if at least one of the following holds:</p>
+      <ul>
+        <li>the basic integration formulas can be used, for example \(\int\left(x^3 - \frac{2}{x}\right) dx\) (<a href="tema-10-pagrindines-formules.html">Section 1</a>);</li>
+        <li>the argument of the integrand is linear and the useful integration formulas apply, for example \(\int e^{5x + 2}\, dx\) (<a href="tema-10-naudingosios-formules.html">Section 2</a>);</li>
+        <li>the formulas apply after a rearrangement of the integrand: expanding, dividing the terms of the numerator by the denominator or using an identity, for example \(\int \frac{(x + 1)^2}{x^2}\, dx\).</li>
+      </ul>
+      <p>If these ways are not enough, we check whether substitution can be used. It is applicable in two cases.</p>
+
+      <h3 class="subhead">Case 1. The argument differs from the variable of integration</h3>
+      <div class="model-note"><p style="margin:0">The argument of a function in the integrand differs from the variable of integration. The new variable is the <strong>different argument</strong>.</p></div>
+      <p style="margin-top:12px">In this case the integrand contains a <strong>composite function</strong> \(f\big(u(x)\big)\): the argument of the outer function \(f\) is the inner function \(u(x)\). The variable of integration is \(x\), as \(dx\) shows. If the inner function is not simply \(x\), the argument differs from the variable of integration:</p>
+      <div class="tbl-wrap">
+        <table class="vtable compact">
+          <thead>
+            <tr><th scope="col">Integral</th><th scope="col" style="text-align:left">Outer function</th><th scope="col" style="text-align:left">Argument</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>\(\displaystyle\int 2xe^{x^2 + 5}\, dx\)</td><td style="text-align:left">exponential function</td><td style="text-align:left">\(x^2 + 5\)</td></tr>
+            <tr><td>\(\displaystyle\int 3x^2\sqrt{x^3 + 2}\, dx\)</td><td style="text-align:left">square root</td><td style="text-align:left">\(x^3 + 2\)</td></tr>
+            <tr><td>\(\displaystyle\int \frac{4x}{\left(2x^2 + 3\right)^4}\, dx\)</td><td style="text-align:left">power</td><td style="text-align:left">\(2x^2 + 3\)</td></tr>
+            <tr><td>\(\displaystyle\int \frac{3x^2}{x^3 - 1}\, dx\)</td><td style="text-align:left">\(\frac{1}{u}\)</td><td style="text-align:left">\(x^3 - 1\)</td></tr>
+            <tr><td>\(\displaystyle\int \frac{3e^{\sqrt{x}}}{\sqrt{x}}\, dx\)</td><td style="text-align:left">exponential function</td><td style="text-align:left">\(\sqrt{x}\)</td></tr>
+            <tr><td>\(\displaystyle\int \cos(2x + 1)\, dx\)</td><td style="text-align:left">cosine</td><td style="text-align:left">\(2x + 1\)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>A linear argument.</strong> In \(\cos(2x + 1)\) the argument \(2x + 1\) differs from \(x\), so substitution can be used. But for a linear argument the <a href="tema-10-naudingosios-formules.html">useful integration formulas</a> are more convenient. The two methods are compared in Section 4.</p>
+      <p><strong>A non-linear argument.</strong> When the inner function is not linear, for example \(x^2 + 5\), \(x^3 + 2\) or \(\sqrt{x}\), we check whether the integrand contains its (almost) derivative. This is the second case.</p>
+
+      <h3 class="subhead">Case 2. A function and its (almost) derivative</h3>
+      <div class="model-note"><p style="margin:0">The integrand includes a function and its (almost) derivative. The new variable is the <strong>function whose (almost) derivative is in the integrand</strong>.</p></div>
+      <p style="margin-top:12px">Suppose the inner function is \(x^2 + 5\). Its derivative is \(\left(x^2 + 5\right)' = 2x\). To use substitution, we look for the factor \(2x\) or a constant multiple of it in the integrand. An <strong>almost derivative</strong> is the derivative multiplied by a <strong>constant factor</strong>. If the derivative is \(2x\), then \(6x = 3\cdot 2x\) and \(x = \frac{1}{2}\cdot 2x\) are suitable, but \(2x^2\) is not:</p>
+      <div class="tbl-wrap">
+        <table class="vtable compact">
+          <thead>
+            <tr><th scope="col">Integral</th><th scope="col" style="text-align:left">Factor</th><th scope="col" style="text-align:left">Is it the (almost) derivative \(2x\)?</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>\(\displaystyle\int 2xe^{x^2 + 5}\, dx\)</td><td style="text-align:left">\(2x\)</td><td style="text-align:left">yes, the derivative itself</td></tr>
+            <tr><td>\(\displaystyle\int 6xe^{x^2 + 5}\, dx\)</td><td style="text-align:left">\(6x\)</td><td style="text-align:left">yes, \(6x = 3\cdot 2x\)</td></tr>
+            <tr><td>\(\displaystyle\int xe^{x^2 + 5}\, dx\)</td><td style="text-align:left">\(x\)</td><td style="text-align:left">yes, \(x = \frac{1}{2}\cdot 2x\)</td></tr>
+            <tr><td>\(\displaystyle\int 2x^2e^{x^2 + 5}\, dx\)</td><td style="text-align:left">\(2x^2\)</td><td style="text-align:left">no, \(2x^2 = x\cdot 2x\), and \(x\) is not a constant factor</td></tr>
+            <tr><td>\(\displaystyle\int e^{x^2 + 5}\, dx\)</td><td style="text-align:left">none</td><td style="text-align:left">no</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>In the first three integrals substitution can be used, in the last two it cannot.</p>
+      <p><strong>Why must the factor be constant?</strong> After the substitution the derivative cancels, and a constant factor is taken out of the integral. If a factor with \(x\) remained, the integral would contain both variables \(x\) and \(a\), and it could not be integrated with respect to \(a\).</p>
+      <p><strong>Without a composite function.</strong> Substitution can also be used when the integrand contains a simple function and its derivative. In the integral \(\int \frac{\ln x}{x}\, dx = \int \ln x\cdot\frac{1}{x}\, dx\) the function \(\ln x\) is a separate factor, and next to it is its derivative \(\frac{1}{x}\).</p>
+    </article>
+  </section>
+
+  <!-- ============ CHOOSING THE NEW VARIABLE ============ -->
+  <section class="section" id="pasirinkimas" aria-labelledby="h-choice">
+    <h2 id="h-choice">Choosing the new variable</h2>
+    <article class="card">
+      <p>The new variable \(a\) denotes either the <strong>different argument</strong> or the <strong>function whose (almost) derivative is in the integrand</strong>. Most often it is the base of a power, the expression under a root, the exponent of an exponential function, the denominator of a fraction or the argument of a trigonometric function. It is useful to treat a fraction as a product, for example \(\frac{3x^2}{x^3 - 1} = \frac{1}{x^3 - 1}\cdot 3x^2\).</p>
+      <div class="tbl-wrap">
+        <table class="vtable compact">
+          <thead>
+            <tr><th scope="col">Integral</th><th scope="col">New variable</th><th scope="col" style="text-align:left">Reason</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>\(\displaystyle\int \frac{4x}{\left(2x^2 + 3\right)^4}\, dx\)</td><td>\(a = 2x^2 + 3\)</td><td style="text-align:left">the base of the power; its derivative \(4x\) is in the numerator</td></tr>
+            <tr><td>\(\displaystyle\int 3x^2\sqrt{x^3 + 2}\, dx\)</td><td>\(a = x^3 + 2\)</td><td style="text-align:left">the expression under the root; its derivative \(3x^2\) is a factor</td></tr>
+            <tr><td>\(\displaystyle\int \frac{3x^2}{x^3 - 1}\, dx\)</td><td>\(a = x^3 - 1\)</td><td style="text-align:left">the denominator; its derivative \(3x^2\) is in the numerator</td></tr>
+            <tr><td>\(\displaystyle\int x\sin\left(x^2 + 1\right) dx\)</td><td>\(a = x^2 + 1\)</td><td style="text-align:left">the argument of sine; its almost derivative \(x\) is a factor</td></tr>
+            <tr><td>\(\displaystyle\int \frac{3e^{\sqrt{x}}}{\sqrt{x}}\, dx\)</td><td>\(a = \sqrt{x}\)</td><td style="text-align:left">the exponent; the factor \(\frac{3}{\sqrt{x}}\) is its almost derivative</td></tr>
+            <tr><td>\(\displaystyle\int \frac{e^x}{3 + e^x}\, dx\)</td><td>\(a = 3 + e^x\)</td><td style="text-align:left">the denominator; its derivative \(e^x\) is in the numerator</td></tr>
+            <tr><td>\(\displaystyle\int \frac{\sqrt{1 + \ln x}}{x}\, dx\)</td><td>\(a = 1 + \ln x\)</td><td style="text-align:left">the expression under the root; its derivative \(\frac{1}{x}\) is a factor</td></tr>
+            <tr><td>\(\displaystyle\int \frac{\ln x}{x}\, dx\)</td><td>\(a = \ln x\)</td><td style="text-align:left">the function \(\ln x\) and its derivative \(\frac{1}{x}\)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tip"><strong>The whole argument, not a part of it.</strong> In the integral \(\int \frac{\sqrt{1 + \ln x}}{x}\, dx\) the new variable is the whole expression under the root, \(1 + \ln x\). If we chose the root \(\sqrt{1 + \ln x}\) itself or only \(\ln x\), the integral would have to be rearranged in another, more complicated way.</p>
+    </article>
+  </section>
+
+  <!-- ============ HOW TO SOLVE ============ -->
+  <section class="section" id="eiga" aria-labelledby="h-steps">
+    <h2 id="h-steps">How to solve</h2>
+    <article class="card">
+      <p>The substitution is carried out in five consecutive steps. In the examples the steps have the same names as in this list.</p>
+      <ol class="steps-list">
+        <li><strong>New variable.</strong> Decide which case applies and choose the new variable \(a\).</li>
+        <li><strong>Preparation.</strong> Next to the integral, in square brackets, write three lines:
+          <ul>
+            <li>the new variable \(a = \ldots\);</li>
+            <li>its differential \(da = a'\, dx\);</li>
+            <li>\(dx\) expressed from the differential: divide both sides by \(a'\) (when \(a' \ne 0\)).</li>
+          </ul>
+        </li>
+        <li><strong>Substitution and simplification.</strong> In the integrand, replace the chosen expression with \(a\), and \(dx\) with the expression from the third line of the brackets. Simplify the expressions with \(x\): only the variable \(a\) must remain. Take the constant factor out of the integral. If \(x\) does not cancel, the new variable was chosen wrongly.</li>
+        <li><strong>Integration and return to \(x\).</strong> Find the integral with respect to \(a\) by the known formulas. In the antiderivative obtained, replace \(a\) with its expression in \(x\).</li>
+        <li><strong>Check.</strong> Differentiate the function obtained by the <a href="tema-6.html#sudetines">chain rule</a>. The integrand must come back.</li>
+      </ol>
+      <p>In the examples each step is shown separately, and in the last step, “The whole solution”, the same solution is written as one chain of equalities. Write your solutions in the same way when solving problems.</p>
+      <p>In general, the substitution \(u = u(x)\) gives the equality</p>
+      <div class="formula m-wide">\[ \int f\big(u(x)\big)\cdot u'(x)\, dx = \int f(u)\, du = F(u) + C \]</div>
+      <div class="formula m-narrow">\[ \begin{aligned} &amp;\int f\big(u(x)\big)\cdot u'(x)\, dx \\ &amp;= \int f(u)\, du = F(u) + C \end{aligned} \]</div>
+      <p>It shows why the derivative \(u'(x)\) is needed: together with \(dx\) it forms the differential \(du\).</p>
+
+      <details class="more more--mistake">
+        <summary><span class="ico" aria-hidden="true">!</span>Common mistakes</summary>
+        <div class="more-body">
+          <ul>
+            <li><strong>Only the integrand is replaced, and \(dx\) is left.</strong> After the substitution the integral must be written only with \(a\) and \(da\).</li>
+            <li><strong>\(dx\) is expressed incorrectly.</strong> From \(da = 2x\, dx\) we get \(dx = \frac{da}{2x}\), not \(dx = 2x\, da\).</li>
+            <li><strong>The return to \(x\) is forgotten.</strong> The answer is written in the original variable \(x\), not in \(a\).</li>
+            <li><strong>A constant factor or a minus sign is lost.</strong> For example, when \(a = -x^2\), then \(dx = -\frac{da}{2x}\), and \(-\frac{1}{2}\) remains in front of the integral.</li>
+            <li><strong>Substitution is used when the factor is not an almost derivative.</strong> If \(x\) remains after simplifying, the substitution does not work.</li>
+          </ul>
+        </div>
+      </details>
+    </article>
+  </section>
+
+  <!-- ============ EXAMPLES ============ -->
+  <section class="section" id="pavyzdziai" aria-labelledby="h-ex">
+    <h2 id="h-ex">Examples</h2>
+    <h3 class="subhead">Powers and roots</h3>
+
+    <!-- Example 1: AM 10.3, Example 1 -->
+    <article class="card example" id="pavyzdys-1">
+      <header class="example-head">
+        <span class="example-tag">Example 1</span>
+        <h3>A function and its derivative</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        Find the integral \(\displaystyle\int \frac{\ln x}{x}\, dx\).
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>New variable</span></h4>
+          <p>The integrand is written as a product, \(\frac{\ln x}{x} = \ln x\cdot\frac{1}{x}\). It includes the function \(\ln x\) and its derivative \((\ln x)^{\prime} = \frac{1}{x}\) (case 2). The new variable is \(a = \ln x\).</p>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>Preparation</span></h4>
+          <div class="fit-sm">\[ \left[\begin{array}{l} a = \ln x \\ da = a^{\prime}\,dx = \frac{1}{x}\,dx \;\big|:\frac{1}{x} \\ dx = x\,da \end{array}\right] \]</div>
+          <p>The first line introduces the new variable, the second calculates its differential, and the third expresses \(dx\): dividing by \(\frac{1}{x}\) means multiplying by \(x\).</p>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>Substitution and simplification</span></h4>
+          <p>\(\ln x\) is replaced with \(a\), and \(dx\) with \(x\,da\). The variable \(x\) cancels:</p>
+          <div class="fit-sm">\[ \int \frac{\ln x}{x}\, dx = \int \frac{a}{\cancel{x}}\cdot\cancel{x}\, da = \int a\, da \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">4</span><span>Integration and return to \(x\)</span></h4>
+          <p>The integral \(\int a\, da\) is found by the power formula, then \(a\) is replaced with \(\ln x\):</p>
+          <div class="fit-sm">\[ \int a\, da = \frac{a^2}{2} + C = \frac{\ln^2 x}{2} + C \]</div>
+          <p>Here \(\ln^2 x = (\ln x)^2\).</p>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">5</span><span>Check</span></h4>
+          <div class="fit-sm">\[ \left(\frac{\ln^2 x}{2}\right)^{\prime} = \frac{1}{2}\cdot 2\ln x\cdot\frac{1}{x} = \frac{\ln x}{x} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">6</span><span>The whole solution</span></h4>
+          <p>The solution is written as one chain of equalities. Write it in the same way when solving problems:</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} \int \frac{\ln x}{x}\, dx &amp;= \left[\begin{array}{l} a = \ln x \\ da = a^{\prime}\,dx = \frac{1}{x}\,dx \;\big|:\frac{1}{x} \\ dx = x\,da \end{array}\right] \\ &amp;= \int \frac{a}{\cancel{x}}\cdot\cancel{x}\, da = \int a\, da \\ &amp;= \frac{a^2}{2} + C = \frac{\ln^2 x}{2} + C \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;\int \frac{\ln x}{x}\, dx \\ &amp;= \left[\begin{array}{l} a = \ln x \\ da = a^{\prime}\,dx = \frac{1}{x}\,dx \;\big|:\frac{1}{x} \\ dx = x\,da \end{array}\right] \\ &amp;= \int \frac{a}{\cancel{x}}\cdot\cancel{x}\, da = \int a\, da \\ &amp;= \frac{a^2}{2} + C = \frac{\ln^2 x}{2} + C \end{aligned} \]</div>
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            \[ \int \frac{\ln x}{x}\, dx = \frac{\ln^2 x}{2} + C \]
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- Example 2: AM 10.3, Example 4 -->
+    <article class="card example" id="pavyzdys-2">
+      <header class="example-head">
+        <span class="example-tag">Example 2</span>
+        <h3>A root and the derivative of its argument</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        Find the integral \(\displaystyle\int 3x^2\sqrt{x^3 + 2}\, dx\).
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>New variable</span></h4>
+          <p>The argument of the root, \(x^3 + 2\), differs from \(x\) (case 1). Its derivative \(\left(x^3 + 2\right)^{\prime} = 3x^2\) is a factor of the integrand (case 2). The new variable is \(a = x^3 + 2\).</p>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>Preparation</span></h4>
+          <div class="fit-sm">\[ \left[\begin{array}{l} a = x^3 + 2 \\ da = a^{\prime}\,dx = 3x^2\,dx \;\big|:3x^2 \\ dx = \dfrac{da}{3x^2} \end{array}\right] \]</div>
+          <p>\(dx\) is expressed from the differential by dividing both sides by \(3x^2\).</p>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>Substitution and simplification</span></h4>
+          <p>\(x^3 + 2\) is replaced with \(a\), and \(dx\) with \(\frac{da}{3x^2}\). The factor \(3x^2\) cancels, and the root is written as a power:</p>
+          <div class="fit-sm">\[ \begin{aligned} \int 3x^2\sqrt{x^3 + 2}\, dx &amp;= \int \cancel{3x^2}\sqrt{a}\cdot\frac{da}{\cancel{3x^2}} \\ &amp;= \int a^{\frac{1}{2}}\, da \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">4</span><span>Integration and return to \(x\)</span></h4>
+          <p>The exponent is increased by one: \(\frac{1}{2} + 1 = \frac{3}{2}\). Dividing by \(\frac{3}{2}\) means multiplying by \(\frac{2}{3}\). Then \(a\) is replaced with \(x^3 + 2\):</p>
+          <div class="fit-sm">\[ \begin{aligned} \int a^{\frac{1}{2}}\, da &amp;= \frac{a^{\frac{3}{2}}}{\frac{3}{2}} + C = \frac{2}{3}a^{\frac{3}{2}} + C \\ &amp;= \frac{2}{3}\left(x^3 + 2\right)^{\frac{3}{2}} + C \\ &amp;= \frac{2}{3}\left(x^3 + 2\right)\sqrt{x^3 + 2} + C \end{aligned} \]</div>
+          <p>In the last line we used the equality \(\left(x^3 + 2\right)^{\frac{3}{2}}\) \(= \left(x^3 + 2\right)\cdot\left(x^3 + 2\right)^{\frac{1}{2}}\).</p>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">5</span><span>Check</span></h4>
+          <div class="fit-sm">\[ \begin{aligned} &amp;\left(\frac{2}{3}\left(x^3 + 2\right)^{\frac{3}{2}}\right)^{\prime} \\ &amp;= \frac{2}{3}\cdot\frac{3}{2}\left(x^3 + 2\right)^{\frac{1}{2}}\cdot 3x^2 \\ &amp;= 3x^2\sqrt{x^3 + 2} \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">6</span><span>The whole solution</span></h4>
+          <p>The whole solution is written as one chain of equalities:</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} \int 3x^2\sqrt{x^3 + 2}\, dx &amp;= \left[\begin{array}{l} a = x^3 + 2 \\ da = a^{\prime}\,dx = 3x^2\,dx \;\big|:3x^2 \\ dx = \dfrac{da}{3x^2} \end{array}\right] \\ &amp;= \int \cancel{3x^2}\sqrt{a}\cdot\frac{da}{\cancel{3x^2}} = \int a^{\frac{1}{2}}\, da \\ &amp;= \frac{a^{\frac{3}{2}}}{\frac{3}{2}} + C = \frac{2}{3}\left(x^3 + 2\right)\sqrt{x^3 + 2} + C \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;\int 3x^2\sqrt{x^3 + 2}\, dx \\ &amp;= \left[\begin{array}{l} a = x^3 + 2 \\ da = a^{\prime}\,dx = 3x^2\,dx \;\big|:3x^2 \\ dx = \dfrac{da}{3x^2} \end{array}\right] \\ &amp;= \int \cancel{3x^2}\sqrt{a}\cdot\frac{da}{\cancel{3x^2}} \\ &amp;= \int a^{\frac{1}{2}}\, da = \frac{a^{\frac{3}{2}}}{\frac{3}{2}} + C \\ &amp;= \frac{2}{3}\left(x^3 + 2\right)\sqrt{x^3 + 2} + C \end{aligned} \]</div>
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            \[ \begin{aligned} &amp;\int 3x^2\sqrt{x^3 + 2}\, dx \\ &amp;= \frac{2}{3}\left(x^3 + 2\right)\sqrt{x^3 + 2} + C \end{aligned} \]
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- Example 3: AM 10.3, Example 5 -->
+    <article class="card example" id="pavyzdys-3">
+      <header class="example-head">
+        <span class="example-tag">Example 3</span>
+        <h3>An almost derivative</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        Find the integral \(\displaystyle\int \frac{x^3}{\left(5x^4 + 3\right)^5}\, dx\).
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>New variable</span></h4>
+          <p>The base of the power is \(5x^4 + 3\), and its derivative is \(20x^3\). The numerator contains the almost derivative \(x^3\), since \(x^3 = \frac{1}{20}\cdot 20x^3\). The new variable is \(a = 5x^4 + 3\).</p>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>Preparation</span></h4>
+          <div class="fit-sm">\[ \left[\begin{array}{l} a = 5x^4 + 3 \\ da = a^{\prime}\,dx = 20x^3\,dx \;\big|:20x^3 \\ dx = \dfrac{da}{20x^3} \end{array}\right] \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>Substitution and simplification</span></h4>
+          <p>The factor \(x^3\) cancels, and the constant factor \(\frac{1}{20}\) remains – it is taken out of the integral. This is why an almost derivative is suitable: it differs from the derivative only by a constant factor.</p>
+          <div class="fit-sm">\[ \begin{aligned} \int \frac{x^3}{\left(5x^4 + 3\right)^5}\, dx &amp;= \int \frac{\cancel{x^3}}{a^5}\cdot\frac{da}{20\cancel{x^3}} \\ &amp;= \frac{1}{20}\int a^{-5}\, da \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">4</span><span>Integration and return to \(x\)</span></h4>
+          <div class="fit-sm">\[ \begin{aligned} \frac{1}{20}\int a^{-5}\, da &amp;= \frac{1}{20}\cdot\frac{a^{-4}}{-4} + C \\ &amp;= -\frac{1}{80a^4} + C \\ &amp;= -\frac{1}{80\left(5x^4 + 3\right)^4} + C \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">5</span><span>Check</span></h4>
+          <div class="fit-sm">\[ \begin{aligned} &amp;\left(-\frac{1}{80}\left(5x^4 + 3\right)^{-4}\right)^{\prime} \\ &amp;= -\frac{1}{80}\cdot(-4)\left(5x^4 + 3\right)^{-5}\cdot 20x^3 \\ &amp;= \frac{x^3}{\left(5x^4 + 3\right)^5} \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">6</span><span>The whole solution</span></h4>
+          <p>The whole solution is written as one chain of equalities:</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} \int \frac{x^3}{\left(5x^4 + 3\right)^5}\, dx &amp;= \left[\begin{array}{l} a = 5x^4 + 3 \\ da = a^{\prime}\,dx = 20x^3\,dx \;\big|:20x^3 \\ dx = \dfrac{da}{20x^3} \end{array}\right] \\ &amp;= \int \frac{\cancel{x^3}}{a^5}\cdot\frac{da}{20\cancel{x^3}} = \frac{1}{20}\int a^{-5}\, da \\ &amp;= \frac{1}{20}\cdot\frac{a^{-4}}{-4} + C = -\frac{1}{80\left(5x^4 + 3\right)^4} + C \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;\int \frac{x^3}{\left(5x^4 + 3\right)^5}\, dx \\ &amp;= \left[\begin{array}{l} a = 5x^4 + 3 \\ da = a^{\prime}\,dx = 20x^3\,dx \;\big|:20x^3 \\ dx = \dfrac{da}{20x^3} \end{array}\right] \\ &amp;= \int \frac{\cancel{x^3}}{a^5}\cdot\frac{da}{20\cancel{x^3}} \\ &amp;= \frac{1}{20}\int a^{-5}\, da = \frac{1}{20}\cdot\frac{a^{-4}}{-4} + C \\ &amp;= -\frac{1}{80\left(5x^4 + 3\right)^4} + C \end{aligned} \]</div>
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            \[ \begin{aligned} &amp;\int \frac{x^3}{\left(5x^4 + 3\right)^5}\, dx \\ &amp;= -\frac{1}{80\left(5x^4 + 3\right)^4} + C \end{aligned} \]
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <h3 class="subhead">Fractions leading to the logarithm</h3>
+
+    <!-- Example 4: AM 10.3, Example 6 -->
+    <article class="card example" id="pavyzdys-4">
+      <header class="example-head">
+        <span class="example-tag">Example 4</span>
+        <h3>The denominator and its derivative</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        Find the integral \(\displaystyle\int \frac{3x^2}{x^3 - 1}\, dx\).
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>New variable</span></h4>
+          <p>The fraction is written as a product, \(\frac{3x^2}{x^3 - 1} = \frac{1}{x^3 - 1}\cdot 3x^2\). The denominator \(x^3 - 1\) is the argument of \(\frac{1}{u}\), and its derivative \(3x^2\) is in the numerator. The new variable is \(a = x^3 - 1\).</p>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>Preparation</span></h4>
+          <div class="fit-sm">\[ \left[\begin{array}{l} a = x^3 - 1 \\ da = a^{\prime}\,dx = 3x^2\,dx \;\big|:3x^2 \\ dx = \dfrac{da}{3x^2} \end{array}\right] \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>Substitution and simplification</span></h4>
+          <p>The factor \(3x^2\) cancels:</p>
+          <div class="fit-sm">\[ \begin{aligned} \int \frac{3x^2}{x^3 - 1}\, dx &amp;= \int \frac{\cancel{3x^2}}{a}\cdot\frac{da}{\cancel{3x^2}} \\ &amp;= \int \frac{1}{a}\, da \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">4</span><span>Integration and return to \(x\)</span></h4>
+          <p>The antiderivative of \(\frac{1}{a}\) is \(\ln|a|\):</p>
+          <div class="fit-sm">\[ \begin{aligned} \int \frac{1}{a}\, da &amp;= \ln|a| + C \\ &amp;= \ln\left|x^3 - 1\right| + C \end{aligned} \]</div>
+          <p>When the numerator is the derivative of the denominator, the integral is always a logarithm: \(\int \frac{u^{\prime}(x)}{u(x)}\, dx\) \(= \ln\left|u(x)\right| + C\).</p>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">5</span><span>Check</span></h4>
+          <div class="fit-sm">\[ \begin{aligned} &amp;\left(\ln\left|x^3 - 1\right|\right)^{\prime} \\ &amp;= \frac{1}{x^3 - 1}\cdot 3x^2 = \frac{3x^2}{x^3 - 1} \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">6</span><span>The whole solution</span></h4>
+          <p>The whole solution is written as one chain of equalities:</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} \int \frac{3x^2}{x^3 - 1}\, dx &amp;= \left[\begin{array}{l} a = x^3 - 1 \\ da = a^{\prime}\,dx = 3x^2\,dx \;\big|:3x^2 \\ dx = \dfrac{da}{3x^2} \end{array}\right] \\ &amp;= \int \frac{\cancel{3x^2}}{a}\cdot\frac{da}{\cancel{3x^2}} = \int \frac{1}{a}\, da \\ &amp;= \ln|a| + C = \ln\left|x^3 - 1\right| + C \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;\int \frac{3x^2}{x^3 - 1}\, dx \\ &amp;= \left[\begin{array}{l} a = x^3 - 1 \\ da = a^{\prime}\,dx = 3x^2\,dx \;\big|:3x^2 \\ dx = \dfrac{da}{3x^2} \end{array}\right] \\ &amp;= \int \frac{\cancel{3x^2}}{a}\cdot\frac{da}{\cancel{3x^2}} = \int \frac{1}{a}\, da \\ &amp;= \ln|a| + C = \ln\left|x^3 - 1\right| + C \end{aligned} \]</div>
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            <div class="fit-sm">\[ \int \frac{3x^2}{x^3 - 1}\, dx = \ln\left|x^3 - 1\right| + C \]</div>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- Example 5: AM 10.3, Example 11 a (changed: 3 + e^x; 1 + e^x coincided with Tan 11.2, exercise 27) -->
+    <article class="card example" id="pavyzdys-5">
+      <header class="example-head">
+        <span class="example-tag">Example 5</span>
+        <h3>An exponential function in the denominator</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        Find the integral \(\displaystyle\int \frac{e^x}{3 + e^x}\, dx\).
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>New variable</span></h4>
+          <p>The derivative of the denominator \(3 + e^x\) is \(e^x\), and it is equal to the numerator. The new variable is \(a = 3 + e^x\).</p>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>Preparation</span></h4>
+          <div class="fit-sm">\[ \left[\begin{array}{l} a = 3 + e^x \\ da = a^{\prime}\,dx = e^x\,dx \;\big|:e^x \\ dx = \dfrac{da}{e^x} \end{array}\right] \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>Substitution and simplification</span></h4>
+          <p>The factor \(e^x\) cancels:</p>
+          <div class="fit-sm">\[ \begin{aligned} \int \frac{e^x}{3 + e^x}\, dx &amp;= \int \frac{\cancel{e^x}}{a}\cdot\frac{da}{\cancel{e^x}} \\ &amp;= \int \frac{1}{a}\, da \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">4</span><span>Integration and return to \(x\)</span></h4>
+          <div class="fit-sm">\[ \begin{aligned} \int \frac{1}{a}\, da &amp;= \ln|a| + C \\ &amp;= \ln\left(3 + e^x\right) + C \end{aligned} \]</div>
+          <p>The expression \(3 + e^x\) is always positive, so the absolute value sign can be omitted.</p>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">5</span><span>Check</span></h4>
+          <div class="fit-sm">\[ \begin{aligned} &amp;\left(\ln\left(3 + e^x\right)\right)^{\prime} \\ &amp;= \frac{1}{3 + e^x}\cdot e^x = \frac{e^x}{3 + e^x} \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">6</span><span>The whole solution</span></h4>
+          <p>The whole solution is written as one chain of equalities:</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} \int \frac{e^x}{3 + e^x}\, dx &amp;= \left[\begin{array}{l} a = 3 + e^x \\ da = a^{\prime}\,dx = e^x\,dx \;\big|:e^x \\ dx = \dfrac{da}{e^x} \end{array}\right] \\ &amp;= \int \frac{\cancel{e^x}}{a}\cdot\frac{da}{\cancel{e^x}} = \int \frac{1}{a}\, da \\ &amp;= \ln|a| + C = \ln\left(3 + e^x\right) + C \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;\int \frac{e^x}{3 + e^x}\, dx \\ &amp;= \left[\begin{array}{l} a = 3 + e^x \\ da = a^{\prime}\,dx = e^x\,dx \;\big|:e^x \\ dx = \dfrac{da}{e^x} \end{array}\right] \\ &amp;= \int \frac{\cancel{e^x}}{a}\cdot\frac{da}{\cancel{e^x}} = \int \frac{1}{a}\, da \\ &amp;= \ln|a| + C = \ln\left(3 + e^x\right) + C \end{aligned} \]</div>
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            <div class="fit-sm">\[ \int \frac{e^x}{3 + e^x}\, dx = \ln\left(3 + e^x\right) + C \]</div>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <h3 class="subhead">Exponential and trigonometric functions</h3>
+
+    <!-- Example 6: AM 10.3, Example 9 b -->
+    <article class="card example" id="pavyzdys-6">
+      <header class="example-head">
+        <span class="example-tag">Example 6</span>
+        <h3>A negative derivative</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        Find the integral \(\displaystyle\int xe^{-x^2}\, dx\).
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>New variable</span></h4>
+          <p>The argument of the exponential function, \(-x^2\), differs from \(x\). Its derivative is \(-2x\), and the factor \(x\) is its almost derivative, since \(x = -\frac{1}{2}\cdot(-2x)\). The new variable is \(a = -x^2\).</p>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>Preparation</span></h4>
+          <div class="fit-sm">\[ \left[\begin{array}{l} a = -x^2 \\ da = a^{\prime}\,dx = -2x\,dx \;\big|:(-2x) \\ dx = -\dfrac{da}{2x} \end{array}\right] \]</div>
+          <p>When dividing by \(-2x\), the minus sign must not be lost.</p>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>Substitution and simplification</span></h4>
+          <p>The factor \(x\) cancels, and the constant factor \(-\frac{1}{2}\), together with the minus sign, is taken out of the integral:</p>
+          <div class="fit-sm">\[ \begin{aligned} \int xe^{-x^2}\, dx &amp;= \int \cancel{x}\,e^{a}\cdot\left(-\frac{da}{2\cancel{x}}\right) \\ &amp;= -\frac{1}{2}\int e^{a}\, da \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">4</span><span>Integration and return to \(x\)</span></h4>
+          <div class="fit-sm">\[ \begin{aligned} -\frac{1}{2}\int e^{a}\, da &amp;= -\frac{1}{2}e^{a} + C \\ &amp;= -\frac{1}{2}e^{-x^2} + C \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">5</span><span>Check</span></h4>
+          <div class="fit-sm">\[ \begin{aligned} &amp;\left(-\frac{1}{2}e^{-x^2}\right)^{\prime} \\ &amp;= -\frac{1}{2}e^{-x^2}\cdot(-2x) = xe^{-x^2} \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">6</span><span>The whole solution</span></h4>
+          <p>The whole solution is written as one chain of equalities:</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} \int xe^{-x^2}\, dx &amp;= \left[\begin{array}{l} a = -x^2 \\ da = a^{\prime}\,dx = -2x\,dx \;\big|:(-2x) \\ dx = -\dfrac{da}{2x} \end{array}\right] \\ &amp;= \int \cancel{x}\,e^{a}\cdot\left(-\frac{da}{2\cancel{x}}\right) = -\frac{1}{2}\int e^{a}\, da \\ &amp;= -\frac{1}{2}e^{a} + C = -\frac{1}{2}e^{-x^2} + C \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;\int xe^{-x^2}\, dx \\ &amp;= \left[\begin{array}{l} a = -x^2 \\ da = a^{\prime}\,dx = -2x\,dx \;\big|:(-2x) \\ dx = -\dfrac{da}{2x} \end{array}\right] \\ &amp;= \int \cancel{x}\,e^{a}\cdot\left(-\frac{da}{2\cancel{x}}\right) \\ &amp;= -\frac{1}{2}\int e^{a}\, da = -\frac{1}{2}e^{a} + C \\ &amp;= -\frac{1}{2}e^{-x^2} + C \end{aligned} \]</div>
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            \[ \int xe^{-x^2}\, dx = -\frac{1}{2}e^{-x^2} + C \]
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- Example 7: AM 10.3, Example 10 (changed: factor 3; coincided with Tan 11.2, exercise 29) -->
+    <article class="card example" id="pavyzdys-7">
+      <header class="example-head">
+        <span class="example-tag">Example 7</span>
+        <h3>A root in the exponent</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        Find the integral \(\displaystyle\int \frac{3e^{\sqrt{x}}}{\sqrt{x}}\, dx\).
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>New variable</span></h4>
+          <p>The argument of the exponential function, \(\sqrt{x}\), differs from \(x\). Its derivative is \(\left(\sqrt{x}\right)^{\prime} = \frac{1}{2\sqrt{x}}\), and the factor \(\frac{3}{\sqrt{x}}\) is its almost derivative, since \(\frac{3}{\sqrt{x}} = 6\cdot\frac{1}{2\sqrt{x}}\). The new variable is \(a = \sqrt{x}\).</p>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>Preparation</span></h4>
+          <div class="fit-sm">\[ \left[\begin{array}{l} a = \sqrt{x} \\ da = a^{\prime}\,dx = \frac{1}{2\sqrt{x}}\,dx \;\big|:\frac{1}{2\sqrt{x}} \\ dx = 2\sqrt{x}\,da \end{array}\right] \]</div>
+          <p>Dividing by \(\frac{1}{2\sqrt{x}}\) means multiplying by \(2\sqrt{x}\).</p>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>Substitution and simplification</span></h4>
+          <p>The factor \(\sqrt{x}\) cancels, and the constant factor \(3\cdot 2 = 6\) is taken out of the integral:</p>
+          <div class="fit-sm">\[ \begin{aligned} \int \frac{3e^{\sqrt{x}}}{\sqrt{x}}\, dx &amp;= \int \frac{3e^{a}}{\cancel{\sqrt{x}}}\cdot 2\cancel{\sqrt{x}}\, da \\ &amp;= 6\int e^{a}\, da \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">4</span><span>Integration and return to \(x\)</span></h4>
+          <div class="fit-sm">\[ 6\int e^{a}\, da = 6e^{a} + C = 6e^{\sqrt{x}} + C \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">5</span><span>Check</span></h4>
+          <div class="fit-sm">\[ \begin{aligned} &amp;\left(6e^{\sqrt{x}}\right)^{\prime} \\ &amp;= 6e^{\sqrt{x}}\cdot\frac{1}{2\sqrt{x}} = \frac{3e^{\sqrt{x}}}{\sqrt{x}} \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">6</span><span>The whole solution</span></h4>
+          <p>The whole solution is written as one chain of equalities:</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} \int \frac{3e^{\sqrt{x}}}{\sqrt{x}}\, dx &amp;= \left[\begin{array}{l} a = \sqrt{x} \\ da = a^{\prime}\,dx = \frac{1}{2\sqrt{x}}\,dx \;\big|:\frac{1}{2\sqrt{x}} \\ dx = 2\sqrt{x}\,da \end{array}\right] \\ &amp;= \int \frac{3e^{a}}{\cancel{\sqrt{x}}}\cdot 2\cancel{\sqrt{x}}\, da = 6\int e^{a}\, da \\ &amp;= 6e^{a} + C = 6e^{\sqrt{x}} + C \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;\int \frac{3e^{\sqrt{x}}}{\sqrt{x}}\, dx \\ &amp;= \left[\begin{array}{l} a = \sqrt{x} \\ da = a^{\prime}\,dx = \frac{1}{2\sqrt{x}}\,dx \;\big|:\frac{1}{2\sqrt{x}} \\ dx = 2\sqrt{x}\,da \end{array}\right] \\ &amp;= \int \frac{3e^{a}}{\cancel{\sqrt{x}}}\cdot 2\cancel{\sqrt{x}}\, da \\ &amp;= 6\int e^{a}\, da = 6e^{a} + C \\ &amp;= 6e^{\sqrt{x}} + C \end{aligned} \]</div>
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            \[ \int \frac{3e^{\sqrt{x}}}{\sqrt{x}}\, dx = 6e^{\sqrt{x}} + C \]
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- Example 8: AM 10.3, Example 15 b -->
+    <article class="card example" id="pavyzdys-8">
+      <header class="example-head">
+        <span class="example-tag">Example 8</span>
+        <h3>A power of a trigonometric function</h3>
+      </header>
+      <div class="problem">
+        <span class="label">Problem</span>
+        Find the integral \(\displaystyle\int \sin x\cos^3 x\, dx\).
+      </div>
+      <div class="steps">
+        <section class="step">
+          <h4><span class="step-no">1</span><span>New variable</span></h4>
+          <p>The expression \(\cos^3 x = (\cos x)^3\) is a power whose argument \(\cos x\) differs from \(x\) (case 1). The derivative of the argument is \((\cos x)^{\prime} = -\sin x\), and the factor \(\sin x\) is its almost derivative. The new variable is \(a = \cos x\).</p>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">2</span><span>Preparation</span></h4>
+          <div class="fit-sm">\[ \left[\begin{array}{l} a = \cos x \\ da = a^{\prime}\,dx = -\sin x\,dx \;\big|:(-\sin x) \\ dx = -\dfrac{da}{\sin x} \end{array}\right] \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">3</span><span>Substitution and simplification</span></h4>
+          <p>The factor \(\sin x\) cancels, and the minus sign is taken out of the integral:</p>
+          <div class="fit-sm">\[ \begin{aligned} &amp;\int \sin x\cos^3 x\, dx \\ &amp;= \int \cancel{\sin x}\cdot a^3\cdot\left(-\frac{da}{\cancel{\sin x}}\right) \\ &amp;= -\int a^3\, da \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">4</span><span>Integration and return to \(x\)</span></h4>
+          <div class="fit-sm">\[ \begin{aligned} -\int a^3\, da &amp;= -\frac{a^4}{4} + C \\ &amp;= -\frac{\cos^4 x}{4} + C \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">5</span><span>Check</span></h4>
+          <div class="fit-sm">\[ \begin{aligned} &amp;\left(-\frac{\cos^4 x}{4}\right)^{\prime} \\ &amp;= -\frac{1}{4}\cdot 4\cos^3 x\cdot(-\sin x) \\ &amp;= \sin x\cos^3 x \end{aligned} \]</div>
+        </section>
+        <section class="step">
+          <h4><span class="step-no">6</span><span>The whole solution</span></h4>
+          <p>The whole solution is written as one chain of equalities:</p>
+          <div class="fit-sm m-wide bp-lg">\[ \begin{aligned} \int \sin x\cos^3 x\, dx &amp;= \left[\begin{array}{l} a = \cos x \\ da = a^{\prime}\,dx = -\sin x\,dx \;\big|:(-\sin x) \\ dx = -\dfrac{da}{\sin x} \end{array}\right] \\ &amp;= \int \cancel{\sin x}\cdot a^3\cdot\left(-\frac{da}{\cancel{\sin x}}\right) = -\int a^3\, da \\ &amp;= -\frac{a^4}{4} + C = -\frac{\cos^4 x}{4} + C \end{aligned} \]</div>
+          <div class="fit-sm m-narrow bp-lg">\[ \begin{aligned} &amp;\int \sin x\cos^3 x\, dx \\ &amp;= \left[\begin{array}{l} a = \cos x \\ da = a^{\prime}\,dx = -\sin x\,dx \;\big|:(-\sin x) \\ dx = -\dfrac{da}{\sin x} \end{array}\right] \\ &amp;= \int \cancel{\sin x}\cdot a^3\cdot\left(-\frac{da}{\cancel{\sin x}}\right) \\ &amp;= -\int a^3\, da = -\frac{a^4}{4} + C \\ &amp;= -\frac{\cos^4 x}{4} + C \end{aligned} \]</div>
+        </section>
+        <section class="step step--answer">
+          <div class="answer-box">
+            <span class="label">Answer</span>
+            <div class="fit-sm">\[ \int \sin x\cos^3 x\, dx = -\frac{\cos^4 x}{4} + C \]</div>
+          </div>
+        </section>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ PRACTICE ============ -->
+  <section class="section" id="savarankiskai" aria-labelledby="h-self">
+    <h2 id="h-self">Practice problems</h2>
+    <p class="section-intro">Write the solutions out as in the examples: choose the new variable, find its differential and express \(dx\) in square brackets, substitute, integrate and return to \(x\). Check your answer by differentiation.</p>
+
+    <div class="quiz" data-numbering="task">
+      <!-- AM 10.1–10.3 Problem Set, 7 a -->
+      <article class="card q" data-type="open">
+        <div class="q-text">
+          <p>Find the integral \(\displaystyle\int 6x\left(x^2 - 4\right)^5\, dx\).</p>
+        </div>
+        <div class="q-answer">
+          <p>New variable \(a = x^2 - 4\), \(dx = \dfrac{da}{2x}\), integral \(3\int a^5\, da\).</p>
+          <p>Answer: \(\dfrac{\left(x^2 - 4\right)^6}{2} + C\)</p>
+        </div>
+      </article>
+
+      <!-- 7 b -->
+      <article class="card q" data-type="open">
+        <div class="q-text">
+          <p>Find the integral \(\displaystyle\int \frac{x^2}{\left(x^3 + 2\right)^4}\, dx\).</p>
+        </div>
+        <div class="q-answer">
+          <p>New variable \(a = x^3 + 2\), \(dx = \dfrac{da}{3x^2}\), integral \(\dfrac{1}{3}\int a^{-4}\, da\).</p>
+          <p>Answer: \(-\dfrac{1}{9\left(x^3 + 2\right)^3} + C\)</p>
+        </div>
+      </article>
+
+      <!-- 7 c -->
+      <article class="card q" data-type="open">
+        <div class="q-text">
+          <p>Find the integral \(\displaystyle\int x\sqrt{5 + x^2}\, dx\).</p>
+        </div>
+        <div class="q-answer">
+          <p>New variable \(a = 5 + x^2\), \(dx = \dfrac{da}{2x}\), integral \(\dfrac{1}{2}\int a^{\frac{1}{2}}\, da\).</p>
+          <p>Answer: \(\dfrac{1}{3}\left(5 + x^2\right)\sqrt{5 + x^2} + C\)</p>
+        </div>
+      </article>
+
+      <!-- 7 d -->
+      <article class="card q" data-type="open">
+        <div class="q-text">
+          <p>Find the integral \(\displaystyle\int \frac{2x + 3}{x^2 + 3x + 7}\, dx\).</p>
+        </div>
+        <div class="q-answer">
+          <p>New variable \(a = x^2 + 3x + 7\), \(dx = \dfrac{da}{2x + 3}\), integral \(\int \dfrac{1}{a}\, da\).</p>
+          <p>Answer: \(\ln\left|x^2 + 3x + 7\right| + C\)</p>
+        </div>
+      </article>
+
+      <!-- 7 e -->
+      <article class="card q" data-type="open">
+        <div class="q-text">
+          <p>Find the integral \(\displaystyle\int x^3e^{x^4}\, dx\).</p>
+        </div>
+        <div class="q-answer">
+          <p>New variable \(a = x^4\), \(dx = \dfrac{da}{4x^3}\), integral \(\dfrac{1}{4}\int e^{a}\, da\).</p>
+          <p>Answer: \(\dfrac{1}{4}e^{x^4} + C\)</p>
+        </div>
+      </article>
+
+      <!-- 7 i -->
+      <article class="card q" data-type="open">
+        <div class="q-text">
+          <p>Find the integral \(\displaystyle\int \frac{\ln^2 x}{x}\, dx\).</p>
+        </div>
+        <div class="q-answer">
+          <p>New variable \(a = \ln x\), \(dx = x\, da\), integral \(\int a^2\, da\).</p>
+          <p>Answer: \(\dfrac{\ln^3 x}{3} + C\)</p>
+        </div>
+      </article>
+
+      <!-- 7 l -->
+      <article class="card q" data-type="open">
+        <div class="q-text">
+          <p>Find the integral \(\displaystyle\int \cos x\cdot e^{\sin x}\, dx\).</p>
+        </div>
+        <div class="q-answer">
+          <p>New variable \(a = \sin x\), \(dx = \dfrac{da}{\cos x}\), integral \(\int e^{a}\, da\).</p>
+          <p>Answer: \(e^{\sin x} + C\)</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section sources" aria-labelledby="h-src">
+    <h2 id="h-src">Sources</h2>
+    <p class="section-intro">More information on this section can be found in:</p>
+    <ul class="src-list">
+      <li><span class="src-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5C4 4.3 7.5 4 10 5.5V20c-2.5-1.5-6-1.2-8 0z"/><path d="M22 5.5C20 4.3 16.5 4 14 5.5V20c2.5-1.5 6-1.2 8 0z"/><path d="M10 5.5c.7-.4 1.3-.6 2-.6s1.3.2 2 .6"/></svg></span><span class="src-body">V. Būda. <cite>Matematiniai ekonominės analizės pagrindai</cite>. Vilnius, TEV, 2008.<span class="src-ch">Chapter 9</span></span></li>
+      <li><span class="src-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5C4 4.3 7.5 4 10 5.5V20c-2.5-1.5-6-1.2-8 0z"/><path d="M22 5.5C20 4.3 16.5 4 14 5.5V20c2.5-1.5 6-1.2 8 0z"/><path d="M10 5.5c.7-.4 1.3-.6 2-.6s1.3.2 2 .6"/></svg></span><span class="src-body">S. T. Tan. <cite>Applied Mathematics for the Managerial, Life, and Social Sciences</cite>. 3rd ed. Cengage Learning, 2010.<span class="src-ch">Chapter 11.2</span></span></li>
+    </ul>
+  </section>
+
+  <nav id="pager" class="pager" aria-label="Pages"></nav>
+</main>
+
+<footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>
