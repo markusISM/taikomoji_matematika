@@ -1202,3 +1202,4 @@ svg .rs-strip { fill: var(--exam); fill-opacity: .35; }
 @media (max-width: 720px) { .nfs.nfs.nfs.nfs .katex-display > .katex { font-size: calc(1em * var(--n3, 1)); } }
 @media (max-width: 440px) { .nfs.nfs.nfs.nfs .katex-display > .katex { font-size: calc(.86em * var(--n2, 1)); } }
 @media (max-width: 359px) { .nfs.nfs.nfs.nfs .katex-display > .katex { font-size: calc(.86em * var(--n1, 1)); } }
+.vtable.txt-tbl th, .vtable.txt-tbl td { text-align: left; }

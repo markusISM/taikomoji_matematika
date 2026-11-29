@@ -142,6 +142,12 @@
       rsNoteR: 'Funkcija didėja, todėl, imant dešiniuosius intervalų galus, stačiakampiai išsikiša virš kreivės ir jų plotų suma didesnė už tikslų plotą.',
       rsNoteM: 'Imant intervalų vidurio taškus, išsikišusios ir trūkstamos stačiakampių dalys beveik kompensuoja viena kitą, todėl suma artima tiksliam plotui jau esant nedideliam n.',
       rsNoteN: ' Didinant n, Rymano suma artėja prie tikslaus ploto 17,5.',
+      gnHint: 'Slankikliu keiskite Lorenco kreivės L(x) = xᵏ laipsnio rodiklį k. Kuo toliau kreivė nuo absoliučios lygybės tiesės, tuo didesnis plotas A ir Gini indeksas.',
+      gnAria: 'Lorenco kreivė, absoliučios lygybės tiesė y = x ir plotai A bei B',
+      gnLine: 'absoliučios lygybės tiesė y = x', gnCurve: 'Lorenco kreivė y = L(x)',
+      gnHalf: 'Mažiausias pajamas gaunanti pusė gyventojų gauna {p} proc. visų pajamų.',
+      gnLevel: 'Pagal skalę pajamų nelygybė yra {l}.',
+      gnL1: 'maža', gnL2: 'vidutinė', gnL3: 'didelė', gnL4: 'itin didelė',
       sfCdLess: 'Abu išteklių kiekius padidinus ta pačia proporcija, gamybos apimtis padidėja mažesne proporcija. Todėl lygio linijos, atitinkančios vienodu dydžiu didėjančią gamybos apimtį, tolsta viena nuo kitos.',
       sfCdEq: 'Abu išteklių kiekius padidinus ta pačia proporcija, gamybos apimtis padidėja ta pačia proporcija. Todėl lygio linijos, atitinkančios vienodu dydžiu didėjančią gamybos apimtį, išsidėsčiusios vienodais atstumais.',
       sfCdMore: 'Abu išteklių kiekius padidinus ta pačia proporcija, gamybos apimtis padidėja didesne proporcija. Todėl lygio linijos, atitinkančios vienodu dydžiu didėjančią gamybos apimtį, artėja viena prie kitos.',
@@ -293,6 +299,12 @@
       rsNoteR: 'The function is increasing, so with the right endpoints the rectangles stick out above the curve, and the sum of their areas is larger than the exact area.',
       rsNoteM: 'With the midpoints, the parts of the rectangles that stick out and the missing parts almost cancel each other, so the sum is close to the exact area already for a small n.',
       rsNoteN: ' As n increases, the Riemann sum approaches the exact area 17.5.',
+      gnHint: 'Use the slider to change the exponent k of the Lorenz curve L(x) = xᵏ. The farther the curve is from the line of complete equality, the larger the area A and the Gini index.',
+      gnAria: 'The Lorenz curve, the line of complete equality y = x and the areas A and B',
+      gnLine: 'line of complete equality y = x', gnCurve: 'Lorenz curve y = L(x)',
+      gnHalf: 'The lower-income half of the population receives {p}% of the total income.',
+      gnLevel: 'On the scale, income inequality is {l}.',
+      gnL1: 'low', gnL2: 'moderate', gnL3: 'high', gnL4: 'very high',
       sfCdLess: 'When both inputs are increased in the same proportion, output increases in a smaller proportion. Hence the level curves for equally spaced output levels move further apart.',
       sfCdEq: 'When both inputs are increased in the same proportion, output increases in the same proportion. Hence the level curves for equally spaced output levels are evenly spaced.',
       sfCdMore: 'When both inputs are increased in the same proportion, output increases in a greater proportion. Hence the level curves for equally spaced output levels get closer together.',
@@ -546,7 +558,7 @@
       { id: 'm113', status: 'active', href: { lt: 'tema-11-alternatyvu-palyginimas.html' },
         title: { lt: 'Alternatyvų palyginimas', en: 'Comparison of Alternatives' },
         desc: { lt: 'Dviejų technologijų, strategijų ar prekybos vietų palyginimas pagal plotą tarp jų tempų kreivių.', en: 'Comparing two technologies, strategies or sales locations by the area between their rate curves.' } },
-      { id: 'm114', status: 'soon',
+      { id: 'm114', status: 'active', href: { lt: 'tema-11-gini-indeksas.html' },
         title: { lt: 'Gini indeksas', en: 'Gini Index' },
         desc: { lt: 'Lorenco kreivė ir pajamų, turto ar pardavimų pasiskirstymo nelygybės matas – Gini indeksas.', en: 'The Lorenz curve and the measure of inequality in the distribution of income, wealth or sales – the Gini index.' } },
       { id: 'm115', status: 'soon',
@@ -692,6 +704,8 @@
                title: { lt: 'Vidutinė funkcijos reikšmė', en: 'Average Value of a Function' } },
     m113:    { parent: 't11', topic: 't11', model: 'm113', href: { lt: 'tema-11-alternatyvu-palyginimas.html', en: null },
                title: { lt: 'Alternatyvų palyginimas', en: 'Comparison of Alternatives' } },
+    m114:    { parent: 't11', topic: 't11', model: 'm114', href: { lt: 'tema-11-gini-indeksas.html', en: null },
+               title: { lt: 'Gini indeksas', en: 'Gini Index' } },
     means:   { parent: 't1', topic: 't1', model: 'means', href: { lt: 'tema-1-gamybos-priemoniu-pasirinkimas.html', en: 'tema-1-gamybos-priemoniu-pasirinkimas.html' },
                title: { lt: 'Gamybos priemonių pasirinkimas', en: 'Choice of the Means of Production' } },
     midterm: { parent: 'home', href: { lt: 'tarpinis-egzaminas.html', en: 'tarpinis-egzaminas.html' },
@@ -2623,6 +2637,85 @@
   }
 
   /* ------------------------------------------------------------------
+     8a2. LORENCO KREIVĖ IR GINI INDEKSAS  (<div data-widget="gini">)
+     L(x) = x^k, k ∈ [1; 6]; G = 2∫(x − x^k)dx = (k − 1)/(k + 1).
+     Nelygybės lygis – pagal iki šimtųjų suapvalintą G.
+     ------------------------------------------------------------------ */
+  var gnCount = 0;
+  function initGini(box) {
+    var uid = 'gn' + (++gnCount);
+    var W = 320, PL = 40, PR = 300, PT = 16, PB = 276, H = PB + 30;
+    var X = function (x) { return PL + x * (PR - PL); };
+    var Y = function (y) { return PB - y * (PB - PT); };
+    var r1 = function (v) { return Math.round(v * 10) / 10; };
+    var g = '', i;
+    for (i = 1; i <= 5; i++) {
+      var v = i / 5, lab = (T.decimal === ',' ? String(v).replace('.', ',') : String(v));
+      g += '<line class="grid" x1="' + r1(X(v)) + '" y1="' + PT + '" x2="' + r1(X(v)) + '" y2="' + PB + '"/>';
+      g += '<line class="grid" x1="' + PL + '" y1="' + r1(Y(v)) + '" x2="' + PR + '" y2="' + r1(Y(v)) + '"/>';
+      g += '<text class="muted" x="' + r1(X(v)) + '" y="' + (PB + 16) + '" text-anchor="middle">' + lab + '</text>';
+      g += '<text class="muted" x="' + (PL - 6) + '" y="' + r1(Y(v) + 4) + '" text-anchor="end">' + lab + '</text>';
+    }
+    g += '<line class="ax" x1="' + PL + '" y1="' + PB + '" x2="' + (PR + 8) + '" y2="' + PB + '"/><path class="ah" d="M' + (PR + 16) + ' ' + PB + 'L' + (PR + 6) + ' ' + (PB - 4.5) + 'L' + (PR + 6) + ' ' + (PB + 4.5) + 'Z"/>';
+    g += '<line class="ax" x1="' + PL + '" y1="' + PB + '" x2="' + PL + '" y2="' + (PT - 6) + '"/><path class="ah" d="M' + PL + ' ' + (PT - 14) + 'L' + (PL - 4.5) + ' ' + (PT - 4) + 'L' + (PL + 4.5) + ' ' + (PT - 4) + 'Z"/>';
+    g += '<text class="m" x="' + (PR + 6) + '" y="' + (PB - 9) + '">x</text><text class="m" x="' + (PL + 9) + '" y="' + (PT - 2) + '">y</text>';
+    g += '<text class="muted" x="' + (PL - 6) + '" y="' + (PB + 16) + '" text-anchor="end">0</text>';
+    box.classList.add('tryit');
+    box.innerHTML =
+      '<p class="tryit-title">' + ICON.slider + esc(T.tryIt) + '</p>' +
+      '<p class="tryit-note" style="margin:0 0 6px">' + esc(T.gnHint) + '</p>' +
+      '<svg class="plot" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(T.gnAria) + '">' + g +
+        '<path class="rs-area2 js-b"/><path class="rs-area js-a"/>' +
+        '<line class="ln2" x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(1) + '" y2="' + Y(1) + '"/>' +
+        '<path class="ln js-c"/>' +
+        '<line class="guide js-g1"/><line class="guide js-g2"/><circle class="pt-hi js-p" r="4.5"/>' +
+        '<text class="m js-ta" style="font-size:17px;font-weight:700"></text><text class="m js-tb" style="font-size:17px;font-weight:700"></text>' +
+      '</svg>' +
+      '<ul class="chart-legend"><li><span class="sw" aria-hidden="true"></span>' + esc(T.gnCurve) + '</li>' +
+        '<li><span class="sw sw-s" aria-hidden="true"></span>' + esc(T.gnLine) + '</li></ul>' +
+      '<div class="ctrl"><label for="' + uid + '-k" class="js-klab"></label><input id="' + uid + '-k" type="range" min="1" max="6" step="0.1" value="2"><output for="' + uid + '-k"></output></div>' +
+      '<div class="tryit-eq js-e1" aria-live="polite"></div>' +
+      '<div class="tryit-eq js-e2"></div>' +
+      '<p class="tryit-note js-note"></p>';
+    var el = function (c) { return $('.' + c, box); };
+    var inK = $('#' + uid + '-k', box), outK = $('output[for="' + uid + '-k"]', box);
+    renderInline(el('js-klab'), 'k');
+    var num = function (v, d) { var t = String(Number(v.toFixed(d))); return T.decimal === ',' ? t.replace('.', '{,}') : t; };
+    var txt = function (v, d) { var t = String(Number(v.toFixed(d))); return T.decimal === ',' ? t.replace('.', ',') : t; };
+    function draw() {
+      var k = parseFloat(inK.value), n = 80, j, up = [], lo = [], cv = [];
+      outK.textContent = txt(k, 1);
+      for (j = 0; j <= n; j++) { var x = j / n, y = Math.pow(x, k); cv.push(r1(X(x)) + ' ' + r1(Y(y))); }
+      el('js-c').setAttribute('d', 'M' + cv.join('L'));
+      el('js-a').setAttribute('d', 'M' + X(0) + ' ' + Y(0) + 'L' + X(1) + ' ' + Y(1) + 'L' + cv.slice().reverse().join('L') + 'Z');
+      el('js-b').setAttribute('d', 'M' + cv.join('L') + 'L' + X(1) + ' ' + Y(0) + 'Z');
+      var h = Math.pow(0.5, k);
+      el('js-p').setAttribute('cx', X(0.5)); el('js-p').setAttribute('cy', r1(Y(h)));
+      var g1 = el('js-g1'), g2 = el('js-g2');
+      g1.setAttribute('x1', X(0.5)); g1.setAttribute('x2', X(0.5)); g1.setAttribute('y1', Y(0)); g1.setAttribute('y2', r1(Y(h)));
+      g2.setAttribute('x1', X(0)); g2.setAttribute('x2', X(0.5)); g2.setAttribute('y1', r1(Y(h))); g2.setAttribute('y2', r1(Y(h)));
+      var ta = el('js-ta'), tb = el('js-tb');
+      var xa = 0.62, ya = (xa + Math.pow(xa, k)) / 2;
+      ta.setAttribute('x', r1(X(xa) - 6)); ta.setAttribute('y', r1(Y(ya) + 6)); ta.textContent = 'A';
+      tb.setAttribute('x', r1(X(0.85))); tb.setAttribute('y', r1(Y(Math.pow(0.85, k) / 2) + 6)); tb.textContent = 'B';
+      tb.style.display = Math.pow(0.85, k) > 0.12 ? '' : 'none';
+      ta.style.display = (xa - Math.pow(xa, k)) > 0.06 ? '' : 'none';
+      var G = (k - 1) / (k + 1), Gr = Math.round(G * 100) / 100;
+      var lvl = Gr < 0.30 ? T.gnL1 : Gr <= 0.40 ? T.gnL2 : Gr <= 0.50 ? T.gnL3 : T.gnL4;
+      var ks = num(k, 1);
+      el('js-e1').innerHTML = '<span class="js-m1"></span>';
+      el('js-e2').innerHTML = '<span class="js-m2"></span> <span class="js-m2b"></span>';
+      var pw = Math.abs(k - 1) < 1e-9 ? '' : '^{' + ks + '}';
+      renderInline(el('js-m1'), 'L(x) = x' + pw);
+      renderInline(el('js-m2'), 'G = 2\\displaystyle\\int_0^1 \\left(x - x' + pw + '\\right) dx');
+      renderInline(el('js-m2b'), '= \\dfrac{' + ks + ' - 1}{' + ks + ' + 1}' + (Math.abs(G - Math.round(G * 100) / 100) < 1e-9 ? ' = ' : ' \\approx ') + num(G, 2));
+      el('js-note').textContent = T.gnHalf.replace('{p}', txt(h * 100, 1)) + ' ' + T.gnLevel.replace('{l}', lvl);
+    }
+    inK.addEventListener('input', draw);
+    draw();
+  }
+
+  /* ------------------------------------------------------------------
      8b4. RIBINĖ PAKEITIMO NORMA  (<div data-widget="mrs-chart">)
      Naudingumo funkcija U = xy, abejingumo kreivės U = 16, 36, 64.
      Slankikliu keičiama krepšelio A(x0; 36/x0) padėtis kreivėje U = 36
@@ -3055,6 +3148,7 @@
     $all('[data-widget="lagrange-chart"]').forEach(initLagrange);
     $all('[data-widget="int-curves"]').forEach(initIntCurves);
     $all('[data-widget="riemann"]').forEach(initRiemann);
+    $all('[data-widget="gini"]').forEach(initGini);
     initTerms();
   }
 
