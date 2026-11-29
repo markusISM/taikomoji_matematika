@@ -1233,3 +1233,19 @@ svg .rs-strip { fill: var(--exam); fill-opacity: .35; }
 @media (max-width: 560px) { .vs > div { padding: 8px 9px 9px; } .vs .katex-display > .katex { font-size: .88em; } }
 @media (max-width: 359px) { .vs .katex-display > .katex { font-size: .82em; } }
 .badge-list li > span:last-child { min-width: 0; }
+/* Ženklų schemos privalomų elementų žymos (sign-chart ann) */
+.sc-bn { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: var(--exam); color: #fff; font-size: .7rem; font-weight: 700; line-height: 1; box-shadow: 0 0 0 1.5px var(--surface); }
+.sc-lab .sc-bn { margin-right: 6px; }
+.sc-track .sc-bn { position: absolute; transform: translate(-50%, -50%); z-index: 2; }
+.signchart.sc-ann { padding-right: 36px; }
+.sc-bn-ax { left: calc(100% + 8px); top: 77px; }
+.sc-bn-var { left: calc(100% + 23px); top: 25px; }
+@media (max-width: 440px) {
+  .sc-bn { width: 16px; height: 16px; font-size: .64rem; }
+  .signchart.sc-ann { padding-right: 32px; }
+  .sc-bn-var { left: calc(100% + 21px); }
+  .sc-ann .sc-lab { position: relative; }
+  .sc-ann .sc-lab .sc-bn { position: absolute; left: -4px; top: -6px; margin: 0; }
+  .vs .fig { margin-left: -5px; margin-right: -5px; }
+}
+@media (max-width: 359px) { .sc-ann .sc-cc { font-size: .66rem; } .sc-ann.signchart { column-gap: 6px; } }

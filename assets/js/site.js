@@ -2835,7 +2835,9 @@
            pts[i].t – taško tipas po tašku funkcijos eilutėje (pvz., "max", "min");
            cc: true – antrosios išvestinės schema: apatinėje eilutėje vietoj rodyklių – „įgaubta“ / „išgaubta“;
            outL / outR: true (numatyta) – kairėje / dešinėje nuo kraštinio taško
-           reikšmės nepriklauso apibrėžimo sričiai (pilka sritis); false – sritis tęsiasi iki ∓∞.
+           reikšmės nepriklauso apibrėžimo sričiai (pilka sritis); false – sritis tęsiasi iki ∓∞;
+           ann: true – privalomų schemos elementų žymos: 1 tiesė su rodykle, 2 kintamasis,
+           3 išvestinės eilutė (viršuje), 4 funkcijos eilutė (apačioje).
      Taškai išdėstomi schemiškai (vienodais tarpais), kaip ženklų schemose.
      ------------------------------------------------------------------ */
   function initSignChart(box) {
@@ -2873,9 +2875,11 @@
         words.push(up ? T.incr : T.decr);
       }
     }
-    box.innerHTML = '<div class="signchart" role="img" aria-label="' + esc(spec.aria || (T.signAria + ': ' + words.join(', '))) + '">' +
-      '<div class="sc-lab sc-top">\\(' + spec.fp + '\\)</div>' +
-      '<div class="sc-lab sc-bot">\\(' + spec.f + '\\)</div>' +
+    var bn = function (n) { return spec.ann ? '<span class="sc-bn">' + n + '</span>' : ''; };
+    if (spec.ann) html += '<span class="sc-bn sc-bn-ax">1</span><span class="sc-bn sc-bn-var">2</span>';
+    box.innerHTML = '<div class="signchart' + (spec.ann ? ' sc-ann' : '') + '" role="img" aria-label="' + esc(spec.aria || (T.signAria + ': ' + words.join(', '))) + '">' +
+      '<div class="sc-lab sc-top">' + bn(3) + '\\(' + spec.fp + '\\)</div>' +
+      '<div class="sc-lab sc-bot">' + bn(4) + '\\(' + spec.f + '\\)</div>' +
       '<div class="sc-track">' + html + '</div></div>';
   }
 
