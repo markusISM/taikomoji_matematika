@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Baigiamasis egzaminas · Taikomoji matematika</title>
-<meta name="description" content="Informacija apie baigiamąjį egzaminą.">
+<meta name="description" content="Baigiamasis egzaminas: reikalavimai uždavinių sprendimų pateikimui, dažniausios klaidos ir sprendimo metodo pasirinkimas pagal taikomojo uždavinio sąlygą.">
 <meta name="theme-color" content="#001a52">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
@@ -25,11 +25,662 @@
     <h1>Baigiamasis egzaminas</h1>
   </header>
 
-  <section class="section">
-    <div class="notice">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-      <div><strong>Informacija ruošiama.</strong></div>
-    </div>
+  <section class="section" aria-labelledby="h-req">
+    <h2 id="h-req">Reikalavimai uždavinių sprendimų pateikimui</h2>
+    <p class="section-intro">Reikalavimai sudaryti pagal dažniausias egzamino sprendimų klaidas. Prie kiekvieno reikalavimo pateiktas pavyzdys iš šio tinklapio: ženklu ✓ pažymėtas teisingas sprendimo užrašymas, ženklu ✗ – dažna klaida. Nuoroda po pavyzdžiu veda į visą sprendimą. Kaip iš sąlygos nuspręsti, ar skaičiuoti išvestinę, ar integralą, paaiškinta skyriuje <a href="#metodas">„Išvestinė ar integralas?“</a>.</p>
+
+    <!-- ============ 6 TEMA ============ -->
+    <details class="more req" id="req-6">
+      <summary><span class="topic-no" aria-hidden="true">6</span><span class="req-title">Pirmos eilės išvestinės<span class="count">9 punktai</span></span></summary>
+      <div class="more-body">
+        <ol>
+          <li id="req-6-1"><p class="req-text">Skaičiuokite tos funkcijos išvestinę, kurios ribinio dydžio ar kitimo greičio klausiama. Pavyzdžiui, ribinės pajamos yra pajamų funkcijos išvestinė, o ne kainos (paklausos) funkcijos išvestinė.</p>
+            <div class="req-ex"><p class="req-ex-h">Pavyzdys</p>
+<p>Duota vieno egzemplioriaus kaina \(p = -0{,}02x + 60\), klausiama ribinių pajamų.</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Teisingai</p>
+<p>Pirmiausia sudaroma pajamų funkcija, tada ji diferencijuojama:</p>
+<div class="m-wide">\[ \begin{aligned} R(x) &amp;= x\cdot p(x) = -0{,}02x^2 + 60x \\ MR(x) &amp;= R'(x) = -0{,}04x + 60 \end{aligned} \]</div>
+<div class="m-narrow">\[ \begin{aligned} R(x) &amp;= x\cdot p(x) \\ &amp;= -0{,}02x^2 + 60x \\ MR(x) &amp;= R'(x) = -0{,}04x + 60 \end{aligned} \]</div>
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Klaidinga</p>
+\[ MR(x) = p'(x) = -0{,}02 \]
+<p>Diferencijuojama kaina, o ne pajamos: gautas kainos kitimo greitis, o ne ribinės pajamos.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-6-ribine-analize.html#pavyzdys-3">Visas pavyzdys →</a></p>
+            </div>
+          </li>
+          <li id="req-6-2"><p class="req-text">Išvestinės funkciją ir išvestinės reikšmę taške užrašykite atskirai. Pirmiausia užrašoma išvestinės funkcija, pavyzdžiui, \(f'(x) = 2x\), o atskiroje lygybėje – jos reikšmė taške: \(f'(3) = 2\cdot 3 = 6\). Negalima rašyti \(f'(x) = 2x = 2\cdot 3\).</p>
+            <div class="req-ex"><p class="req-ex-h">Pavyzdys</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Teisingai</p>
+\[ MR(x) = -0{,}04x + 60 \]
+<div class="m-wide">\[ MR(1000) = -0{,}04\cdot 1000 + 60 = 20 \]</div>
+<div class="m-narrow">\[ \begin{aligned} MR(1000) &amp;= -0{,}04\cdot 1000 + 60 \\ &amp;= 20 \end{aligned} \]</div>
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Klaidinga</p>
+\[ \begin{aligned} MR(x) &amp;= -0{,}04x + 60 \\ &amp;= -0{,}04\cdot 1000 + 60 = 20 \end{aligned} \]
+<p>Taip užrašyta lygybė teigia, kad \(MR(x) = 20\) su visomis \(x\) reikšmėmis, nors taip yra tik tada, kai \(x = 1000\).</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-6-ribine-analize.html#pavyzdys-3">Visas pavyzdys →</a></p>
+            </div>
+          </li>
+          <li id="req-6-3"><p class="req-text">Jei sąlygoje prašoma, pateikite rezultato interpretaciją. Ribinio dydžio interpretacijoje nurodykite, nuo kokios reikšmės kintamasis padidėja vienetu, kuris dydis pasikeičia, kiek apytiksliai ir kokiais matavimo vienetais.</p>
+            <div class="req-ex"><p class="req-ex-h">Pavyzdys</p>
+<p>Stalo žaidimo uždavinyje gauta \(MR(1000) = 20\) eurų už egzempliorių.</p>
+<ul class="dodont">
+          <li class="do"><span class="mk" aria-hidden="true">✓</span><span>„Mėnesio pardavimo kiekiui padidėjus nuo 1000 iki 1001 egzemplioriaus, pajamos padidėja apytiksliai 20 eurų.“</span></li>
+          <li class="dont"><span class="mk" aria-hidden="true">✗</span><span>„Ribinės pajamos lygios 20.“ Tai tik rezultatas, o ne jo interpretacija.</span></li>
+          <li class="dont"><span class="mk" aria-hidden="true">✗</span><span>„Pardavus 1000 egzempliorių, pajamos yra 20 eurų.“ 20 eurų – tai pajamų pokytis pardavus dar vieną egzempliorių, o ne visos pajamos.</span></li>
+        </ul>
+              <p class="ex-link"><a href="tema-6-ribine-analize.html#pavyzdys-3">Visas pavyzdys →</a></p>
+            </div>
+          </li>
+          <li id="req-6-4"><p class="req-text">Jei prašoma nustatyti, kur funkcija didėja ar mažėja, arba parodyti, kad ji didėja (mažėja) visame intervale, neužtenka apskaičiuoti išvestinės reikšmes intervalo galuose ar viename taške. Būtina patikrinti, ar nagrinėjamame intervale nėra taškų, kuriuose keičiasi monotoniškumas: raskite kritinius taškus ir išvestinės ženklą nustatykite kiekviename intervale tarp jų.</p>
+            <div class="req-ex"><p class="req-ex-h">Pavyzdys</p>
+<p>Klausiama, kuriomis laikotarpio \(0 \le t \le 16\) dalimis mėnesio pardavimo kiekis \(S(t)\)&#8203;\({}= 2t^3 - 48t^2\)&#8203;\({}+ 288t + 2000\) didėja, o kuriomis mažėja.</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Teisingai</p>
+<p>Randami kritiniai taškai:</p>
+\[ S'(t) = 6t^2 - 96t + 288 \]
+\[ \begin{gathered} 6t^2 - 96t + 288 = 0 \\ \Longrightarrow\; t_1 = 4;\quad t_2 = 12 \end{gathered} \]
+<p>Išvestinės ženklas tikrinamas kiekviename intervale tarp jų:</p>
+\[ \begin{aligned} S'(1) &amp;= 198 &gt; 0 \\ S'(8) &amp;= -96 &lt; 0 \\ S'(14) &amp;= 120 &gt; 0 \end{aligned} \]
+<figure class="fig"><div data-widget="sign-chart" data-spec='{"fp":"S&#39;(t)","f":"S(t)","v":"t","pts":[{"x":"0"},{"x":"4","z":true},{"x":"12","z":true},{"x":"16"}],"s":["+","-","+"]}'></div></figure>
+<p>Pardavimo kiekis didėja intervaluose \((0;\, 4)\) ir \((12;\, 16)\), mažėja intervale \((4;\, 12)\).</p>
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Klaidinga</p>
+\[ \begin{gathered} S'(0) = 288 &gt; 0 \\ S'(16) = 288 &gt; 0 \end{gathered} \]
+<p>„Todėl pardavimo kiekis didėja visą laikotarpį.“ Patikrinti tik intervalo galai. Intervale \((4;\, 12)\) išvestinė neigiama, pavyzdžiui, \(S'(8) = -96 &lt; 0\), todėl pardavimo kiekis ten mažėja.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-6-didejimas-ir-mazejimas.html#pavyzdys-2">Visas pavyzdys →</a></p>
+            </div>
+          </li>
+          <li id="req-6-5"><p class="req-text">Sprendžiant optimizavimo uždavinį, diferencijuojama ta funkcija, kurios didžiausios ar mažiausios reikšmės ieškoma. Jei klausiama didžiausio pelno, pirmiausia sudaroma pelno funkcija ir ieškoma jos, o ne pajamų, sąnaudų ar kainos išvestinės.</p>
+            <div class="req-ex"><p class="req-ex-h">Pavyzdys</p>
+<p>Spaustuvės uždavinyje duota kaina \(p = -0{,}002x + 30\) ir sąnaudos \(TC(x)\)&#8203;\({}= 0{,}001x^2 + 6x + 4000\), klausiama didžiausio pelno.</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Teisingai</p>
+\[ \begin{aligned} P(x) &amp;= R(x) - TC(x) \\ &amp;= -0{,}003x^2 + 24x - 4000 \end{aligned} \]
+\[ P'(x) = -0{,}006x + 24 \]
+\[ -0{,}006x + 24 = 0 \;\Longrightarrow\; x = 4000 \]
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Klaidinga</p>
+\[ R'(x) = -0{,}004x + 30 \]
+\[ -0{,}004x + 30 = 0 \;\Longrightarrow\; x = 7500 \]
+<p>Diferencijuotos pajamos, todėl rastas kiekis, su kuriuo didžiausios pajamos, o ne pelnas.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-6-vietiniai-ekstremumai.html#pavyzdys-3">Visas pavyzdys →</a></p>
+            </div>
+          </li>
+          <li id="req-6-6"><p class="req-text">Radę kritinį tašką, taikykite pakankamąjį ekstremumo požymį. Vien lygybė \(f'(x) = 0\) neįrodo, kad taške yra maksimumas ar minimumas: sudarykite išvestinės ženklų schemą ir nustatykite, ar ženklas kritiniame taške keičiasi (arba taikykite antrąjį pakankamąjį požymį, <a href="tema-7-optimizavimas.html">7 tema</a>).</p>
+            <div class="req-ex"><p class="req-ex-h">Pavyzdys</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Teisingai</p>
+\[ \begin{gathered} P'(2000) = 12 &gt; 0 \\ P'(6000) = -12 &lt; 0 \end{gathered} \]
+<figure class="fig"><div data-widget="sign-chart" data-spec='{"fp":"P&#39;(x)","f":"P(x)","v":"x","pts":[{"x":"0"},{"x":"4000","z":true,"t":"max"}],"s":["+","-"],"outR":false}'></div></figure>
+<p>Taške \(x = 4000\) išvestinės ženklas keičiasi iš teigiamo į neigiamą, todėl jame yra maksimumas.</p>
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Klaidinga</p>
+<p>„\(P'(4000) = 0\), todėl pelnas didžiausias, kai \(x = 4000\).“ Nepatikrinta, ar šiame taške yra maksimumas: išvestinė lygi nuliui ir minimumo taške, ir taške, kuriame ekstremumo nėra.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-6-vietiniai-ekstremumai.html#pavyzdys-3">Visas pavyzdys →</a></p>
+            </div>
+          </li>
+          <li id="req-6-7"><p class="req-text">Atsakykite į visus uždavinio klausimus. Jei klausiama kiekio, kainos ir pelno, atsakyme turi būti visi trys dydžiai su matavimo vienetais.</p>
+            <div class="req-ex"><p class="req-ex-h">Pavyzdys</p>
+<ul class="dodont">
+          <li class="do"><span class="mk" aria-hidden="true">✓</span><span>„Didžiausias mėnesio pelnas – 44&nbsp;000 eurų, parduodant 4000 egzempliorių per mėnesį po 22 eurus.“</span></li>
+          <li class="dont"><span class="mk" aria-hidden="true">✗</span><span>„\(x = 4000\).“ Atsakyta tik į klausimą apie kiekį, nėra kainos ir didžiausio pelno.</span></li>
+        </ul>
+              <p class="ex-link"><a href="tema-6-vietiniai-ekstremumai.html#pavyzdys-3">Visas pavyzdys →</a></p>
+            </div>
+          </li>
+          <li id="req-6-8"><p class="req-text">Ženklų schemoje turi būti visi elementai. Ženklų schema – tai tiesė, kurios rodyklė rodo kintamojo didėjimo kryptį, o šalia rodyklės užrašomas funkcijos kintamasis. Kitoje tiesės pusėje virš tiesės užrašoma išvestinė, pavyzdžiui, \(f'(x)\): taip parodoma, kad šioje eilutėje nustatomas išvestinės ženklas. Po tiese užrašoma funkcija \(f(x)\): šioje eilutėje nurodoma, ar funkcija didėja, ar mažėja.</p>
+            <div class="req-ex"><p class="req-ex-h">Pavyzdys</p>
+<p>Pelnas \(P(x)\)&#8203;\({}= -0{,}02x^2 + 24x - 3000\), kai \(0 \le x \le 800\); kritinis taškas \(x = 600\).</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Teisingai</p>
+<figure class="fig"><div data-widget="sign-chart" data-spec='{"fp":"P&#39;(x)","f":"P(x)","v":"x","pts":[{"x":"0"},{"x":"600","z":true},{"x":"800"}],"s":["+","-"]}'></div></figure>
+<ol class="badge-list">
+          <li><span class="bn">1</span><span>Tiesė su rodykle, nukreipta kintamojo didėjimo kryptimi.</span></li>
+          <li><span class="bn">2</span><span>Šalia rodyklės – kintamasis \(x\).</span></li>
+          <li><span class="bn">3</span><span>Kitoje pusėje virš tiesės – \(P'(x)\): šioje eilutėje užrašomi išvestinės ženklai \(+\) ir \(-\).</span></li>
+          <li><span class="bn">4</span><span>Po tiese – \(P(x)\): šioje eilutėje rodyklėmis pažymima, kur funkcija didėja, o kur mažėja.</span></li>
+          <li><span class="bn">5</span><span>Ant tiesės – intervalo galai ir kritiniai taškai; taške, kuriame išvestinė lygi nuliui, virš tiesės rašomas 0.</span></li>
+        </ol>
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Klaidinga</p>
+<figure class="fig"><div data-widget="sign-chart" data-spec='{"fp":"","f":"","v":"","pts":[{"x":"0"},{"x":"600","z":true},{"x":"800"}],"s":["+","-"],"aria":"Neišsami ženklų schema: nėra išvestinės, funkcijos ir kintamojo užrašų"}'></div></figure>
+<p>Nėra užrašų \(P'(x)\), \(P(x)\) ir kintamojo \(x\): neaišku, kurios funkcijos ženklai nustatyti ir kurios funkcijos kitimas tikrinamas.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-6-didejimas-ir-mazejimas.html#pavyzdys-1">Visas pavyzdys →</a></p>
+            </div>
+          </li>
+          <li id="req-6-9"><p class="req-text">Taikykite tinkamas išvestinių skaičiavimo formules ir taisykles. Sandaugos išvestinė nėra daugiklių išvestinių sandauga, o sudėtinės funkcijos išvestinė dauginama iš vidinės funkcijos išvestinės.</p>
+            <div class="req-ex"><p class="req-ex-h">Pavyzdys</p>
+<p>Pajamos \(R(x) = 120xe^{-0{,}002x}\) yra daugiklių \(120x\) ir \(e^{-0{,}002x}\) sandauga.</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Teisingai</p>
+<p>Taikoma sandaugos taisyklė, o rodikliniam daugikliui – sudėtinės funkcijos išvestinės taisyklė:</p>
+<div class="m-wide">\[ \begin{aligned} MR(x) &amp;= 120\cdot e^{-0{,}002x} + 120x\cdot e^{-0{,}002x}\cdot(-0{,}002) \\ &amp;= 120e^{-0{,}002x}(1 - 0{,}002x) \end{aligned} \]</div>
+<div class="m-narrow nfs" style="--n1:0.71;--n2:0.86;--n3:0.88">\[ \begin{aligned} MR(x) &amp;= 120e^{-0{,}002x} + 120xe^{-0{,}002x}\cdot(-0{,}002) \\ &amp;= 120e^{-0{,}002x}(1 - 0{,}002x) \end{aligned} \]</div>
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Klaidinga</p>
+\[ MR(x) = 120\cdot e^{-0{,}002x}\cdot(-0{,}002) \]
+<p>Sudaugintos daugiklių išvestinės – sandaugos taisyklė nepritaikyta.</p>
+\[ MR(x) = 120e^{-0{,}002x} + 120xe^{-0{,}002x} \]
+<p>Pamirštas vidinės funkcijos išvestinės daugiklis \(-0{,}002\).</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-6-ribine-analize.html#pavyzdys-4">Visas pavyzdys →</a></p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </details>
+
+    <!-- ============ 7 TEMA ============ -->
+    <details class="more req" id="req-7">
+      <summary><span class="topic-no" aria-hidden="true">7</span><span class="req-title">Aukštesnės eilės išvestinės<span class="count">5 punktai</span></span></summary>
+      <div class="more-body">
+        <ol>
+          <li id="req-7-1"><p class="req-text">Jei prašoma nustatyti funkcijos iškilumą intervale, antrosios išvestinės ženklą reikia nustatyti visame intervale, o ne viename taške. Raskite taškus, kuriuose antroji išvestinė lygi nuliui arba neegzistuoja, ir ženklą tikrinkite kiekviename intervale tarp jų.</p>
+            <div class="req-ex"><p class="req-ex-h">Pavyzdys</p>
+<p>Gamyklos sąnaudos \(C(x)\)&#8203;\({}= 0{,}2x^3 - 6x^2\)&#8203;\({}+ 80x + 500\), kai \(0 \le x \le 20\).</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Teisingai</p>
+\[ C''(x) = 1{,}2x - 12 \]
+\[ 1{,}2x - 12 = 0 \;\Longrightarrow\; x = 10 \]
+\[ \begin{gathered} C''(5) = -6 &lt; 0 \\ C''(15) = 6 &gt; 0 \end{gathered} \]
+<p>Grafikas išgaubtas intervale \((0;\, 10)\) ir įgaubtas intervale \((10;\, 20)\).</p>
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Klaidinga</p>
+\[ C''(15) = 6 &gt; 0 \]
+<p>„Todėl grafikas įgaubtas intervale \([0;\, 20]\).“ Ženklas patikrintas viename taške. Intervale \((0;\, 10)\) antroji išvestinė neigiama, pavyzdžiui, \(C''(5) = -6 &lt; 0\), todėl ten grafikas išgaubtas.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-7-vingio-taskai.html#pavyzdys-1">Visas pavyzdys →</a></p>
+            </div>
+          </li>
+          <li id="req-7-2"><p class="req-text">Taškas, kuriame antroji išvestinė lygi nuliui arba neegzistuoja, yra tik kandidatas į vingio taškus. Būtina patikrinti, ar tame taške keičiasi antrosios išvestinės ženklas.</p>
+            <div class="req-ex"><p class="req-ex-h">Pavyzdys</p>
+<p>Pajamos \(R(t)\)&#8203;\({}= t^4 - 8t^3 + 24t^2 + 100\), kai \(0 \le t \le 6\).</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Teisingai</p>
+\[ R''(t) = 12t^2 - 48t + 48 \]
+<p>Lygtis \(R''(t) = 0\) turi dvigubą šaknį \(t = 2\). Ženklas tikrinamas abipus šio taško:</p>
+\[ \begin{gathered} R''(1) = 12 &gt; 0 \\ R''(3) = 12 &gt; 0 \end{gathered} \]
+<figure class="fig"><div data-widget="sign-chart" data-spec='{"fp":"R&#39;&#39;(t)","f":"R(t)","v":"t","pts":[{"x":"0"},{"x":"2","z":true},{"x":"6"}],"s":["+","+"],"cc":true}'></div></figure>
+<p>Ženklas nesikeičia, todėl vingio taškų nėra.</p>
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Klaidinga</p>
+<p>„\(R''(2) = 0\), todėl \(t = 2\) yra vingio taškas.“ Nepatikrinta, ar antrosios išvestinės ženklas šiame taške keičiasi. Šiuo atveju jis nesikeičia.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-7-vingio-taskai.html#pavyzdys-5">Visas pavyzdys →</a></p>
+            </div>
+          </li>
+          <li id="req-7-3"><p class="req-text">Taikant antrąjį pakankamąjį požymį, kritinis taškas randamas iš pirmosios išvestinės: \(f'(x) = 0\). Antroji išvestinė naudojama tik rastam kritiniam taškui patikrinti – į ją įstatoma kritinio taško reikšmė ir nustatomas ženklas.</p>
+            <div class="req-ex"><p class="req-ex-h">Pavyzdys</p>
+<p>Savaitės pelnas \(P(x)\)&#8203;\({}= -0{,}05x^2 + 70x - 5000\).</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Teisingai</p>
+\[ P'(x) = -0{,}1x + 70 \]
+\[ -0{,}1x + 70 = 0 \;\Longrightarrow\; x = 700 \]
+\[ P''(x) = -0{,}1 \]
+\[ P''(700) = -0{,}1 &lt; 0 \]
+<p>Todėl \(x = 700\) yra maksimumo taškas.</p>
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Klaidinga</p>
+<p>Kritinio taško ieškoma iš lygties \(P''(x) = 0\). Lygtis \(f''(x) = 0\) duoda galimus vingio taškus, o ne ekstremumus. Šiame pavyzdyje \(P''(x) = -0{,}1\), todėl tokia lygtis sprendinių net neturi.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-7-optimizavimas.html#pavyzdys-2">Visas pavyzdys →</a></p>
+            </div>
+          </li>
+          <li id="req-7-4"><p class="req-text">Interpretuodami funkcijos kitimą, susiekite monotoniškumą su iškilumu: nurodykite, ar funkcija didėja, ar mažėja, ir ar šis kitimas spartėja, ar lėtėja (greitas ar lėtas augimas, greitas ar lėtas mažėjimas).</p>
+            <div class="req-ex"><p class="req-ex-h">Pavyzdys</p>
+<p>Kurjerių įmonės sąnaudoms \(C(x)\)&#8203;\({}= 20x^2 + 300x + 2000\) gauta \(C'(x) = 40x + 300 &gt; 0\) ir \(C''(x) = 40 &gt; 0\), kai \(0 \le x \le 15\).</p>
+<ul class="dodont">
+          <li class="do"><span class="mk" aria-hidden="true">✓</span><span>„Sąnaudos didėja, o funkcija įgaubta, todėl būdingas greitas augimas: kiekvieno papildomo šimto siuntų pristatymas kainuoja daugiau nei ankstesnio.“</span></li>
+          <li class="dont"><span class="mk" aria-hidden="true">✗</span><span>„Funkcijos grafikas įgaubtas.“ Nepasakyta, kad sąnaudos didėja, ir nepaaiškinta, ką įgaubtumas reiškia sąnaudų kitimui.</span></li>
+          <li class="dont"><span class="mk" aria-hidden="true">✗</span><span>„Sąnaudos didėja.“ Neįvertintas iškilumas: neaišku, ar augimas greitas, ar lėtas.</span></li>
+        </ul>
+              <p class="ex-link"><a href="tema-7-funkcijos-iskilumas.html#pavyzdys-1">Visas pavyzdys →</a></p>
+            </div>
+          </li>
+          <li id="req-7-5"><p class="req-text">Antrosios išvestinės ženklų schema sudaroma taip pat kaip pirmosios išvestinės: tiesė su rodykle, nukreipta kintamojo didėjimo kryptimi, ir kintamasis šalia rodyklės. Virš tiesės užrašoma antroji išvestinė, pavyzdžiui, \(f''(x)\), ir jos ženklai, o po tiese – funkcija \(f(x)\) ir jos iškilumas (įgaubta ar išgaubta).</p>
+            <div class="req-ex"><p class="req-ex-h">Pavyzdys</p>
+<p>Gamyklos sąnaudų \(C(x)\) antroji išvestinė \(C''(x) = 1{,}2x - 12\) lygi nuliui, kai \(x = 10\).</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Teisingai</p>
+<figure class="fig"><div data-widget="sign-chart" data-spec='{"fp":"C&#39;&#39;(x)","f":"C(x)","v":"x","pts":[{"x":"0"},{"x":"10","z":true},{"x":"20"}],"s":["-","+"],"cc":true}'></div></figure>
+<ol class="badge-list">
+          <li><span class="bn">1</span><span>Tiesė su rodykle kintamojo didėjimo kryptimi, šalia rodyklės – kintamasis \(x\).</span></li>
+          <li><span class="bn">2</span><span>Kitoje pusėje virš tiesės – \(C''(x)\): šioje eilutėje užrašomi antrosios išvestinės ženklai.</span></li>
+          <li><span class="bn">3</span><span>Po tiese – \(C(x)\): šioje eilutėje nurodoma, kur funkcija įgaubta, o kur išgaubta.</span></li>
+        </ol>
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Klaidinga</p>
+<figure class="fig"><div data-widget="sign-chart" data-spec='{"fp":"C&#39;&#39;(x)","f":"C(x)","v":"x","pts":[{"x":"0"},{"x":"10","z":true},{"x":"20"}],"s":["-","+"],"aria":"Klaidinga antrosios išvestinės ženklų schema: po tiese pažymėtas mažėjimas ir didėjimas vietoje iškilumo"}'></div></figure>
+<p>Po tiese pažymėta, kad funkcija mažėja ir didėja. Antrosios išvestinės ženklas rodo ne didėjimą ar mažėjimą, o iškilumą: \(C''(x) &lt; 0\) – išgaubta, \(C''(x) &gt; 0\) – įgaubta.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-7-vingio-taskai.html#pavyzdys-1">Visas pavyzdys →</a></p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </details>
+
+    <!-- ============ 8 TEMA ============ -->
+    <details class="more req" id="req-8">
+      <summary><span class="topic-no" aria-hidden="true">8</span><span class="req-title">Kelių kintamųjų funkcijos ir dalinės išvestinės<span class="count">6 punktai</span></span></summary>
+      <div class="more-body">
+        <ol>
+          <li id="req-8-1"><p class="req-text">Skaičiuokite tą dydį, kurio klausiama: ribinį dydį (pavyzdžiui, ribinį naudingumą \(MU_x\)) arba ribinę pakeitimo normą \(MRS\). Tai skirtingi dydžiai: ribinė pakeitimo norma apskaičiuojama iš ribinių naudingumų, \(MRS = -\frac{MU_x}{MU_y}\).</p>
+            <div class="req-ex"><p class="req-ex-h">Pavyzdys</p>
+<p>Naudingumas \(U(x;\,y) = x^{0{,}6}y^{0{,}4}\), klausiama ribinės pakeitimo normos krepšeliui \((8;\,12)\).</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Teisingai</p>
+\[ \begin{aligned} MU_x &amp;= 0{,}6x^{-0{,}4}y^{0{,}4} \\ MU_y &amp;= 0{,}4x^{0{,}6}y^{-0{,}6} \end{aligned} \]
+\[ MRS = -\frac{MU_x}{MU_y} = -1{,}5\cdot\frac{y}{x} \]
+\[ MRS(8;\,12) = -1{,}5\cdot\frac{12}{8} = -2{,}25 \]
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Klaidinga</p>
+<p>Apskaičiuojami tik ribiniai naudingumai \(MU_x(8;\,12)\) ir \(MU_y(8;\,12)\), ir jie pateikiami kaip atsakymas. Tai ribiniai dydžiai, o ne ribinė pakeitimo norma. Lygiai taip pat klaidinga skaičiuoti \(MRS\), kai klausiama ribinių naudingumų.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-8-naudingumo-funkcija.html#pavyzdys-3">Visas pavyzdys →</a></p>
+            </div>
+          </li>
+          <li id="req-8-2"><p class="req-text">Diferencijuokite tą funkciją, kurios ribinio dydžio klausiama: ribinės pajamos – pajamų \(R(x;\,y)\), ribinės sąnaudos – sąnaudų \(TC(x;\,y)\), ribinis pelnas – pelno \(P(x;\,y)\) dalinės išvestinės.</p>
+            <div class="req-ex"><p class="req-ex-h">Pavyzdys</p>
+<p>Duotos pajamų \(R(x;\,y)\) ir sąnaudų \(TC(x;\,y)\) funkcijos; čia \(x\) – miesto, \(y\) – kalnų dviračių skaičius. Klausiama ribinių pajamų miesto dviračių atžvilgiu.</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Teisingai</p>
+<div class="m-wide">\[ MR_x = R'_x = 320 - 0{,}8x - 0{,}2y \]</div>
+<div class="m-narrow">\[ \begin{aligned} MR_x &amp;= R'_x \\ &amp;= 320 - 0{,}8x - 0{,}2y \end{aligned} \]</div>
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Klaidinga</p>
+\[ P'_x = 200 - x - 0{,}2y \]
+<p>Diferencijuotas pelnas: gautas ribinis pelnas, o ne ribinės pajamos.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-8-ribine-analize.html#pavyzdys-2">Visas pavyzdys →</a></p>
+            </div>
+          </li>
+          <li id="req-8-3"><p class="req-text">Jei sąlygoje prašoma, pateikite interpretaciją. Dalinės išvestinės interpretacijoje nurodykite, kuris kintamasis ir nuo kokios reikšmės padidėja vienetu, kad kitas kintamasis nesikeičia, kiek apytiksliai pasikeičia funkcija ir kokiais matavimo vienetais.</p>
+            <div class="req-ex"><p class="req-ex-h">Pavyzdys</p>
+<p>Gauta \(MR_x(100;\,150) = 210\) eurų.</p>
+<ul class="dodont">
+          <li class="do"><span class="mk" aria-hidden="true">✓</span><span>„Miesto dviračių kiekiui padidėjus vienetu nuo 100, o kalnų dviračių kiekiui išlikus lygiam 150, pajamos padidėja apytiksliai 210 eurų.“</span></li>
+          <li class="dont"><span class="mk" aria-hidden="true">✗</span><span>„Pajamos padidėja 210 eurų.“ Nenurodyta, kurio dviračio kiekis ir nuo kokios reikšmės padidėja, kad kito dviračio kiekis nesikeičia, ir kad pokytis apytikslis.</span></li>
+        </ul>
+              <p class="ex-link"><a href="tema-8-ribine-analize.html#pavyzdys-2">Visas pavyzdys →</a></p>
+            </div>
+          </li>
+          <li id="req-8-4"><p class="req-text">Ar prekės yra pakaitalai, ar papildai, nustatoma pagal kryžmines paklausos išvestines – vienos prekės paklausos išvestines pagal kitos prekės kainą. Kai abi kryžminės išvestinės teigiamos, prekės yra pakaitalai, kai abi neigiamos – papildai.</p>
+            <div class="req-ex"><p class="req-ex-h">Pavyzdys</p>
+<p>Autobuso ir traukinio bilietų dienos paklausa: \(x = f(p;\,r)\)&#8203;\({}= 1200 - 30p + 20r\), \(y = g(p;\,r)\)&#8203;\({}= 900 + 15p - 40r\); čia \(p\) – autobuso, \(r\) – traukinio bilieto kaina.</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Teisingai</p>
+\[ f'_r = 20 &gt; 0;\qquad g'_p = 15 &gt; 0 \]
+<p>Abi kryžminės paklausos išvestinės teigiamos, todėl bilietai yra pakaitalai.</p>
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Klaidinga</p>
+\[ f'_p = -30 &lt; 0;\qquad g'_r = -40 &lt; 0 \]
+<p>„Todėl bilietai yra papildai.“ Tai išvestinės pagal pačios prekės kainą – jos prekių ryšio neparodo.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-8-pakaitalai-ir-papildai.html#pavyzdys-1">Visas pavyzdys →</a></p>
+            </div>
+          </li>
+          <li id="req-8-5"><p class="req-text">Dalinėse išvestinėse kintamasis, pagal kurį diferencijuojama, rašomas apatiniame indekse: \(P'_x\), \(MR_y\), \(P''_{xy}\). Užrašas su kintamuoju skliaustuose, pavyzdžiui, \(f'(x)\), reiškia vieno kintamojo \(x\) funkcijos išvestinę, todėl dalinėms išvestinėms žymėti netinka.</p>
+            <div class="req-ex"><p class="req-ex-h">Pavyzdys</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Teisingai</p>
+\[ \begin{aligned} P'_x &amp;= 200 - x - 0{,}2y \\ P'_y &amp;= 290 - 1{,}3y - 0{,}2x \end{aligned} \]
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Klaidinga</p>
+\[ \begin{aligned} P'(x) &amp;= 200 - x - 0{,}2y \\ P'(y) &amp;= 290 - 1{,}3y - 0{,}2x \end{aligned} \]
+<p>Toks užrašas reiškia vieno kintamojo funkcijos išvestinę, o pelnas priklauso nuo dviejų kintamųjų.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-8-ribine-analize.html#pavyzdys-2">Visas pavyzdys →</a></p>
+            </div>
+          </li>
+          <li id="req-8-6"><p class="req-text">Dalinės išvestinės funkciją ir jos reikšmę taške užrašykite atskirai: pirmiausia išvestinės funkcija, tada atskiroje lygybėje – jos reikšmė nurodytame taške.</p>
+            <div class="req-ex"><p class="req-ex-h">Pavyzdys</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Teisingai</p>
+\[ MR_x = 320 - 0{,}8x - 0{,}2y \]
+<div class="m-wide">\[ MR_x(100;\,150) = 320 - 80 - 30 = 210 \]</div>
+<div class="m-narrow">\[ \begin{aligned} MR_x(100;\,150) &amp;= 320 - 80 - 30 \\ &amp;= 210 \end{aligned} \]</div>
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Klaidinga</p>
+\[ \begin{aligned} MR_x &amp;= 320 - 0{,}8x - 0{,}2y \\ &amp;= 320 - 80 - 30 = 210 \end{aligned} \]
+<p>Funkcija prilyginta jos reikšmei taške \((100;\,150)\), nors su kitomis \(x\) ir \(y\) reikšmėmis ribinės pajamos kitokios.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-8-ribine-analize.html#pavyzdys-2">Visas pavyzdys →</a></p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </details>
+
+    <!-- ============ 9 TEMA ============ -->
+    <details class="more req" id="req-9">
+      <summary><span class="topic-no" aria-hidden="true">9</span><span class="req-title">Kelių kintamųjų funkcijų ekstremumai<span class="count">5 punktai</span></span></summary>
+      <div class="more-body">
+        <ol>
+          <li id="req-9-1"><p class="req-text">Ieškokite tos funkcijos ekstremumų, kurios didžiausios ar mažiausios reikšmės klausiama. Jei sąlygoje duotos kainos ir sąnaudos, o klausiama didžiausio pelno, pirmiausia sudarykite pelno funkciją.</p>
+            <div class="req-ex"><p class="req-ex-h">Pavyzdys</p>
+<p>Sodo suolas parduodamas už 180 eurų, stalas – už 190 eurų, duota bendrųjų sąnaudų funkcija \(TC(x;\,y)\). Klausiama didžiausio pelno.</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Teisingai</p>
+<p>Sudaroma pelno funkcija – pajamų \(R(x;\,y) = 180x + 190y\) ir sąnaudų skirtumas:</p>
+\[ P(x;\,y) = R(x;\,y) - TC(x;\,y) \]
+<p>Kritinio taško ieškoma iš pelno dalinių išvestinių:</p>
+\[ \begin{aligned} P'_x &amp;= 160 - 0{,}8x - 0{,}2y \\ P'_y &amp;= 150 - 0{,}6y - 0{,}2x \end{aligned} \]
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Klaidinga</p>
+\[ \begin{aligned} TC'_x &amp;= 0{,}8x + 0{,}2y + 20 \\ TC'_y &amp;= 0{,}6y + 0{,}2x + 40 \end{aligned} \]
+<p>Diferencijuojamos sąnaudos: taip ieškoma mažiausių sąnaudų, o ne didžiausio pelno.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-9-optimizavimas.html#pavyzdys-2">Visas pavyzdys →</a></p>
+            </div>
+          </li>
+          <li id="req-9-2"><p class="req-text">Būtinosios sąlygos lygčių sistemą spręskite nuosekliai ir rastą sprendinį patikrinkite, įstatę jį į abi lygtis. Dažniausios klaidos: dauginant ar dalijant lygtį pertvarkomas ne kiekvienas jos narys, perkeliant narį į kitą pusę nepakeičiamas jo ženklas, įstatant reiškinį praleidžiami skliaustai.</p>
+            <div class="req-ex"><p class="req-ex-h">Pavyzdys</p>
+<p>Iš sistemos \(3x + y = 600\), \(x + 2y = 500\) išreiškiama \(y = 600 - 3x\) ir įstatoma į antrąją lygtį.</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Teisingai</p>
+\[ x + 2(600 - 3x) = 500 \]
+\[ \begin{gathered} x + 1200 - 6x = 500 \\ \Longrightarrow\; -5x = -700 \;\Longrightarrow\; x = 140 \end{gathered} \]
+<p>\(y = 600 - 3\cdot 140 = 180\). Patikrinimas: \(3\cdot 140 + 180 = 600\) ir \(140 + 2\cdot 180 = 500\).</p>
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Klaidinga</p>
+\[ x + 2\cdot 600 - 3x = 500 \]
+<p>Praleisti skliaustai: iš 2 padaugintas tik skaičius 600, o ne visas reiškinys. Gaunama \(x = 350\) ir \(y = -450\): neigiamas kiekis rodo klaidą, o patikrinimas ją atskleistų: antrojoje lygtyje gaunama \(350 + 2\cdot(-450)\)&#8203;\({}= -550\), o ne 500.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-9-optimizavimas.html#pavyzdys-1">Visas pavyzdys →</a></p>
+            </div>
+          </li>
+          <li id="req-9-3"><p class="req-text">Radę kritinį tašką, taikykite pakankamąją sąlygą: apskaičiuokite \(A\), \(B\), \(C\) ir \(D = AC - B^2\) ir pagal \(D\) bei \(A\) ženklus nustatykite, ar tai maksimumo, minimumo, ar balno taškas.</p>
+            <div class="req-ex"><p class="req-ex-h">Pavyzdys</p>
+<p>Baldų gamyklos pelno kritinis taškas \(K(140;\,180)\).</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Teisingai</p>
+\[ \begin{aligned} A &amp;= P''_{xx}(K) = -0{,}6 \\ B &amp;= P''_{xy}(K) = -0{,}2 \\ C &amp;= P''_{yy}(K) = -0{,}4 \\ D &amp;= AC - B^2 \\ &amp;= 0{,}24 - 0{,}04 = 0{,}2 &gt; 0 \end{aligned} \]
+<p>\(D &gt; 0\) ir \(A &lt; 0\), todėl \(K(140;\,180)\) yra maksimumo taškas.</p>
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Klaidinga</p>
+<p>„Kritinis taškas \(K(140;\,180)\), todėl pelnas didžiausias.“ Pakankamoji sąlyga netaikyta: kritinis taškas gali būti ir minimumo, ir balno taškas.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-9-optimizavimas.html#pavyzdys-1">Visas pavyzdys →</a></p>
+            </div>
+          </li>
+          <li id="req-9-4"><p class="req-text">Skaičiai \(A\), \(B\), \(C\) yra antros eilės dalinių išvestinių reikšmės kritiniame taške, o ne pačios išvestinių funkcijos. Jei išvestinės priklauso nuo kintamųjų arba nuo \(\lambda\), į jas įstatykite kritinio taško koordinates ir \(\lambda\) reikšmę.</p>
+            <div class="req-ex"><p class="req-ex-h">Pavyzdys</p>
+<p>Pelno funkcijos \(N(x;\,y)\), kurioje yra narys \(60\ln(x + 1)\), kritinis taškas \(K(19;\,17)\).</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Teisingai</p>
+\[ N''_{xx} = -\frac{60}{(x + 1)^2} \]
+\[ \begin{aligned} A &amp;= N''_{xx}(K) = -\frac{60}{(19 + 1)^2} \\ &amp;= -0{,}15 \end{aligned} \]
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Klaidinga</p>
+\[ A = N''_{xx} = -\frac{60}{(x + 1)^2} \]
+<p>Skaičiui \(A\) priskirta funkcija. \(A\) turi būti skaičius – išvestinės reikšmė taške \(K(19;\,17)\), kitaip \(D\) apskaičiuoti negalima.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-9-optimizavimas.html#pavyzdys-9">Visas pavyzdys →</a></p>
+            </div>
+          </li>
+          <li id="req-9-5"><p class="req-text">Sąlyginio ekstremumo uždavinyje negalima ignoruoti apribojimo. Sudarykite Lagranžo funkciją, raskite jos dalines išvestines \(L'_x\) ir \(L'_y\) ir į lygčių sistemą įtraukite apribojimo lygtį: sistemoje turi būti trys lygtys su trimis nežinomaisiais \(x\), \(y\) ir \(\lambda\).</p>
+            <div class="req-ex"><p class="req-ex-h">Pavyzdys</p>
+<p>Gamykla per mėnesį turi pagaminti lygiai 400 dviračių: \(x + y = 400\).</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Teisingai</p>
+<div class="m-wide">\[ L(x;\,y;\,\lambda) = P(x;\,y) - \lambda(x + y - 400) \]</div>
+<div class="m-narrow">\[ \begin{aligned} &amp;L(x;\,y;\,\lambda) \\ &amp;= P(x;\,y) - \lambda(x + y - 400) \end{aligned} \]</div>
+<div class="fit-sm">\[ \left\{ \begin{aligned} -0{,}4x - 0{,}1y + 100 - \lambda &amp;= 0 \\ -0{,}2y - 0{,}1x + 80 - \lambda &amp;= 0 \\ x + y &amp;= 400 \end{aligned} \right. \]</div>
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Klaidinga</p>
+<p>Apribojimas ignoruojamas ir sprendžiama sistema \(P'_x = 0\), \(P'_y = 0\). Gaunamas taškas, kuriame \(x + y \approx 486\), o ne 400, – sąlyga netenkinama.</p>
+<p>Į sistemą neįtraukta apribojimo lygtis: iš dviejų lygčių \(L'_x = 0\) ir \(L'_y = 0\) trijų nežinomųjų rasti negalima.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-9-salyginis-optimizavimas.html#pavyzdys-1">Visas pavyzdys →</a></p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </details>
+
+    <!-- ============ 10 TEMA ============ -->
+    <details class="more req" id="req-10">
+      <summary><span class="topic-no" aria-hidden="true">10</span><span class="req-title">Neapibrėžtinis integralas<span class="count">4 punktai</span></span></summary>
+      <div class="more-body">
+        <ol>
+          <li id="req-10-1"><p class="req-text">Jei pointegrinė funkcija yra kelių narių suma ar skirtumas arba prasideda minuso ženklu, ją rašykite skliaustuose: \(\int\left(\ldots\right) dx\). Be skliaustų neaišku, kuri reiškinio dalis integruojama.</p>
+            <div class="req-ex"><p class="req-ex-h">Pavyzdys</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Teisingai</p>
+<div class="m-wide">\[ TC(x) = \int\left(0{,}006x^2 - 1{,}2x + 90\right) dx \]</div>
+<div class="m-narrow">\[ \begin{aligned} &amp;TC(x) \\ &amp;= \int\left(0{,}006x^2 - 1{,}2x + 90\right) dx \end{aligned} \]</div>
+\[ V(t) = \int\left(-9600e^{-0{,}2t}\right) dt \]
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Klaidinga</p>
+\[ TC(x) = \int 0{,}006x^2 - 1{,}2x + 90\, dx \]
+\[ V(t) = \int -9600e^{-0{,}2t}\, dt \]
+<p>Neaišku, kurie nariai integruojami, o kurie tik pridedami ar atimami.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-10-ribine-analize.html#pavyzdys-1">Visas pavyzdys →</a></p>
+            </div>
+          </li>
+          <li id="req-10-2"><p class="req-text">Integravimo būdą rinkitės pagal pointegrinės funkcijos pavidalą. Sandaugos ar dalmens negalima integruoti daugiklis po daugiklio: integralas nelygus daugiklių integralų sandaugai ar dalmeniui. Pirmiausia pointegrinę funkciją pertvarkykite (atskliauskite, padalykite panariui) arba keiskite kintamąjį. Naudingosios formulės tinka tik tada, kai vidinė funkcija tiesinė.</p>
+            <div class="req-ex"><p class="req-ex-h">Pavyzdys</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Teisingai</p>
+\[ \begin{aligned} &amp;\int (2x - 3)(x + 4)\, dx \\ &amp;= \int\left(2x^2 + 5x - 12\right) dx \\ &amp;= \frac{2}{3}x^3 + \frac{5}{2}x^2 - 12x + C \end{aligned} \]
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Klaidinga</p>
+\[ \begin{aligned} &amp;\int (2x - 3)(x + 4)\, dx \\ &amp;= \int (2x - 3)\, dx\cdot\int (x + 4)\, dx \end{aligned} \]
+<p>Sandauga integruota daugiklis po daugiklio.</p>
+\[ \int e^{x^2}\, dx = \frac{1}{2x}e^{x^2} + C \]
+<p>Naudingoji formulė pritaikyta netiesinei vidinei funkcijai \(x^2\).</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-10-pagrindines-formules.html#pavyzdys-5">Visas pavyzdys →</a></p>
+            </div>
+          </li>
+          <li id="req-10-3"><p class="req-text">Keisdami kintamąjį, nauju kintamuoju \(a\) žymėkite visą nesutampantį argumentą arba funkciją, kurios (beveik) išvestinė yra po integralu. Po keitimo ir prastinimo integrale turi likti tik \(a\) ir \(da\). Jei lieka \(x\), keitinys parinktas netinkamai.</p>
+            <div class="req-ex"><p class="req-ex-h">Pavyzdys</p>
+<p>Kainos kitimo tempas \(p'(x) = -12xe^{-0{,}04x^2}\); rodiklinės funkcijos argumentas \(-0{,}04x^2\) netiesinis, o daugiklis \(-12x\) yra beveik jo išvestinė.</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Teisingai</p>
+<div class="nfs" style="--n1:0.82;--n2:0.97;--n3:0.9">\[ \left[\begin{array}{l} a = -0{,}04x^2 \\ da = a^{\prime}\,dx = -0{,}08x\,dx \;\big|:(-0{,}08x) \\ dx = -\dfrac{da}{0{,}08x} \end{array}\right] \]</div>
+<div class="fit-sm">\[ \begin{aligned} &amp;\int\left(-12\cancel{x}\,e^{a}\right)\cdot\left(-\frac{da}{0{,}08\cancel{x}}\right) \\ &amp;= 150\int e^{a}\, da = 150e^{-0{,}04x^2} + C \end{aligned} \]</div>
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Klaidinga</p>
+<p>Pasirenkama \(a = -12x\), tada \(dx = -\frac{da}{12}\) ir</p>
+\[ \begin{aligned} &amp;\int\left(-12xe^{-0{,}04x^2}\right) dx \\ &amp;= -\frac{1}{12}\int a\,e^{-0{,}04x^2}\, da \end{aligned} \]
+<p>Integrale liko \(x\), todėl keitinys netinka: \(-12x\) yra daugiklis, o ne argumentas.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-10-funkcijos-atstatymas.html#pavyzdys-10">Visas pavyzdys →</a></p>
+            </div>
+          </li>
+          <li id="req-10-4"><p class="req-text">Iš taikomosios sąlygos nustatykite, ar reikia diferencijuoti, ar integruoti. Jei duota funkcija (pajamos, sąnaudos, vertė), o klausiama ribinio dydžio ar kitimo tempo, ją diferencijuojame. Jei duotas ribinis dydis ar kitimo tempas, o klausiama pačios funkcijos, jį integruojame, o integravimo konstantą randame iš papildomos sąlygos.</p>
+            <div class="req-ex"><p class="req-ex-h">Pavyzdys</p>
+<p>„Ribinės sąnaudos yra \(MC(x)\)&#8203;\({}= 0{,}006x^2 - 1{,}2x + 90\) eurų už kėdę, pastoviosios sąnaudos – 2000 eurų per mėnesį. Raskite bendrųjų sąnaudų funkciją.“ Duotas ribinis dydis, klausiama funkcijos, todėl integruojame.</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Teisingai</p>
+<div class="m-wide">\[ \begin{aligned} TC(x) &amp;= \int\left(0{,}006x^2 - 1{,}2x + 90\right) dx \\ &amp;= 0{,}002x^3 - 0{,}6x^2 + 90x + C \end{aligned} \]</div>
+<div class="m-narrow">\[ \begin{aligned} &amp;TC(x) \\ &amp;= \int\left(0{,}006x^2 - 1{,}2x + 90\right) dx \\ &amp;= 0{,}002x^3 - 0{,}6x^2 + 90x + C \end{aligned} \]</div>
+<p>Iš sąlygos \(TC(0) = 2000\) gaunama \(C = 2000\).</p>
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Klaidinga</p>
+\[ MC'(x) = 0{,}012x - 1{,}2 \]
+<p>Ribinės sąnaudos diferencijuotos: gautas ribinių sąnaudų kitimo greitis, o ne bendrosios sąnaudos.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-10-ribine-analize.html#pavyzdys-1">Visas pavyzdys →</a></p>
+              <p class="ex-link"><a href="#metodas">Kaip iš sąlygos pasirinkti metodą →</a></p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </details>
+
+    <!-- ============ 11 TEMA ============ -->
+    <details class="more req" id="req-11">
+      <summary><span class="topic-no" aria-hidden="true">11</span><span class="req-title">Apibrėžtinis integralas<span class="count">5 punktai</span></span></summary>
+      <div class="more-body">
+        <ol>
+          <li id="req-11-1"><p class="req-text">Teisingai sudarykite apibrėžtinį integralą. Pointegrinė funkcija – tas dydis, kurio pokytis ar suma skaičiuojama (ribinis dydis, kitimo tempas arba skirtumas „viršutinė kreivė minus apatinė“). Rėžiai – nagrinėjamo intervalo galai. Integruojama tinkamu būdu (pagal formules arba keičiant kintamąjį).</p>
+            <div class="req-ex"><p class="req-ex-h">Pavyzdys</p>
+<p>Ribinės pajamos \(MR(x) = 60 - 0{,}04x\) eurų už virdulį. Klausiama papildomų pajamų, kai mėnesio pardavimo kiekis padidėja nuo 500 iki 800 virdulių.</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Teisingai</p>
+\[ \int_{500}^{800} (60 - 0{,}04x)\, dx = 10\,200 \]
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Klaidinga</p>
+\[ \int_0^{800} (60 - 0{,}04x)\, dx \]
+<p>Apatinis rėžis turi būti 500. Taip apskaičiuojamos visos pajamos už 800 virdulių, o ne papildomos pajamos.</p>
+<p>Panaši klaida dinaminiuose modeliuose: „penktieji metai“ – tai intervalas \([4;\, 5]\), o ne \([0;\, 5]\) ar \([5;\, 6]\).</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-11-sukauptas-kiekis.html#pavyzdys-1">Visas pavyzdys →</a></p>
+            </div>
+          </li>
+          <li id="req-11-2"><p class="req-text">Formulę pasirinkite pagal tai, ko klausiama: sukauptas kiekis ar pokytis – \(\int_a^b f(x)\, dx\); vidutinė reikšmė – \(\frac{1}{b - a}\int_a^b f(x)\, dx\); kiek daugiau gaunama ar kiek sutaupoma – plotas tarp kreivių; pajamų nelygybė – Gini indeksas; kiek sutaupo vartotojai ar papildomai gauna gamintojai – vartotojų ir gamintojų perviršiai.</p>
+            <div class="req-ex"><p class="req-ex-h">Pavyzdys</p>
+<p>„Apskaičiuokite vidutines ribines sąnaudas, kai tiražas didėja nuo 50 iki 150 šimtų egzempliorių“; \(MC(x)\)&#8203;\({}= 0{,}006x^2 - 1{,}2x + 80\).</p>
+<ul class="dodont">
+          <li class="do"><span class="mk" aria-hidden="true">✓</span><span>Klausiama vidutinės reikšmės: \(\overline{y} = \frac{1}{150 - 50}\int_{50}^{150} MC(x)\, dx\)&#8203;\({}= \frac{2500}{100} = 25\) eurai už šimtą egzempliorių.</span></li>
+          <li class="dont"><span class="mk" aria-hidden="true">✗</span><span>\(\int_{50}^{150} MC(x)\, dx = 2500\) – tai bendrųjų sąnaudų padidėjimas, o ne vidutinės ribinės sąnaudos: nepadalyta iš intervalo ilgio.</span></li>
+          <li class="dont"><span class="mk" aria-hidden="true">✗</span><span>Lorenco kreivei \(L(x) = x^2\) parašoma \(G = \int_0^1 \left(x - x^2\right) dx = \frac{1}{6}\). Tai tik plotas tarp tiesės \(y = x\) ir kreivės; Gini indeksas \(G = 2\cdot\frac{1}{6} = \frac{1}{3}\).</span></li>
+        </ul>
+              <p class="ex-link"><a href="tema-11-vidutine-reiksme.html#pavyzdys-1">Visas pavyzdys →</a></p>
+              <p class="ex-link"><a href="#metodas">Kaip iš sąlygos pasirinkti formulę →</a></p>
+            </div>
+          </li>
+          <li id="req-11-3"><p class="req-text">Keisdami kintamąjį apibrėžtiniame integrale, pakeiskite ir rėžius: pradinius rėžius įrašykite į naujo kintamojo lygybę, o naujus rėžius užrašykite laužtiniuose skliaustuose. Į pirmykštę funkciją, užrašytą kintamuoju \(a\), įrašomi nauji rėžiai.</p>
+            <div class="req-ex"><p class="req-ex-h">Pavyzdys</p>
+<p>Integralas \(\int_0^2 x\sqrt{2x^2 + 1}\,dx\), naujas kintamasis \(a = 2x^2 + 1\).</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Teisingai</p>
+<div class="m-wide bp-lg">\[ \left[\begin{array}{l} a = 2x^2 + 1 \\ da = a'\,dx = 4x\,dx \;\;|:4x \\ dx = \dfrac{da}{4x} \end{array}\qquad \begin{array}{c|c|c} x &amp; 0 &amp; 2 \\ \hline a &amp; 1 &amp; 9 \end{array}\;\right] \]</div>
+<div class="m-narrow bp-lg">\[ \left[\begin{array}{l} a = 2x^2 + 1 \\ da = a'dx = 4x\,dx\,|:4x \\ dx = \dfrac{da}{4x} \\[8pt] \begin{array}{c|c|c} x &amp; 0 &amp; 2 \\ \hline a &amp; 1 &amp; 9 \end{array} \end{array}\right] \]</div>
+\[ \begin{aligned} \frac14\int_1^9 a^{\frac12}\,da &amp;= \left.\frac16 a^{\frac32}\right|_1^9 \\ &amp;= \frac16\,(27 - 1) = \frac{13}{3} \end{aligned} \]
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Klaidinga</p>
+\[ \left.\frac16 a^{\frac32}\right|_0^2 = \frac16\left(2^{\frac32} - 0^{\frac32}\right) \approx 0{,}47 \]
+<p>Į kintamojo \(a\) pirmykštę funkciją įrašyti kintamojo \(x\) rėžiai 0 ir 2.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-11.html#keitimas">Visas pavyzdys →</a></p>
+            </div>
+          </li>
+          <li id="req-11-4"><p class="req-text">Skaičiuodami vartotojų ir gamintojų perviršius, pirmiausia iš lygties \(d(x) = s(x)\) raskite pusiausvyros kiekį \(x_e\) ir kainą \(p_e\). Kiekis \(x_e\) yra viršutinis integravimo rėžis, o kaina \(p_e\) atimama po integralu: \(CS = \int_0^{x_e} \big(d(x) - p_e\big)\, dx\), \(PS = \int_0^{x_e} \big(p_e - s(x)\big)\, dx\).</p>
+            <div class="req-ex"><p class="req-ex-h">Pavyzdys</p>
+<p>Paklausa \(p = 100 - 2x\), pasiūla \(p = 20 + 2x\); \(x\) – kiekis tūkstančiais porų.</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Teisingai</p>
+\[ 100 - 2x = 20 + 2x \;\Longrightarrow\; x_e = 20 \]
+\[ p_e = 100 - 2\cdot 20 = 60 \]
+\[ \begin{aligned} CS &amp;= \int_0^{20} \big((100 - 2x) - 60\big)\, dx \\ &amp;= 400 \end{aligned} \]
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Klaidinga</p>
+\[ CS = \int_0^{60} (100 - 2x)\, dx \]
+<p>Viršutinis rėžis turi būti kiekis \(x_e = 20\), o ne kaina \(p_e = 60\). Be to, po integralu neatimta kaina \(p_e\): \(\int_0^{x_e} d(x)\, dx\) – tai suma, kurią vartotojai sutiktų mokėti, o ne jų perviršis.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-11-vartotoju-ir-gamintoju-pervirsis.html#pavyzdys-1">Visas pavyzdys →</a></p>
+            </div>
+          </li>
+          <li id="req-11-5"><p class="req-text">Atskirkite, kada taikoma išvestinė, kada neapibrėžtinis, o kada apibrėžtinis integralas. Išvestinė – kai iš funkcijos reikia gauti ribinį dydį ar kitimo tempą. Neapibrėžtinis integralas – kai iš ribinio dydžio ar kitimo tempo reikia atkurti pačią funkciją. Apibrėžtinis integralas – kai reikia pokyčio, sukaupto kiekio ar vidutinės reikšmės nurodytame intervale.</p>
+            <div class="req-ex"><p class="req-ex-h">Pavyzdys</p>
+<p>Duotos ribinės pajamos \(MR(x) = 60 - 0{,}04x\) eurų už virdulį.</p>
+<ul class="dodont">
+          <li class="do"><span class="mk" aria-hidden="true">✓</span><span>„Raskite pajamų funkciją“ – neapibrėžtinis integralas \(R(x) = \int (60 - 0{,}04x)\, dx\), o konstanta randama iš sąlygos \(R(0) = 0\).</span></li>
+          <li class="do"><span class="mk" aria-hidden="true">✓</span><span>„Kiek padidėja pajamos, kai pardavimo kiekis padidėja nuo 500 iki 800?“ – apibrėžtinis integralas \(\int_{500}^{800} (60 - 0{,}04x)\, dx = 10\,200\) eurų.</span></li>
+          <li class="dont"><span class="mk" aria-hidden="true">✗</span><span>Tam pačiam klausimui skaičiuojama \(MR(800) - MR(500)\). Tai ribinių pajamų, o ne pajamų pokytis.</span></li>
+          <li class="dont"><span class="mk" aria-hidden="true">✗</span><span>„Raskite pajamų funkciją“ sprendžiama diferencijuojant: \(MR'(x) = -0{,}04\). Ribinės pajamos jau yra išvestinė, todėl pajamas gauname jas integruodami.</span></li>
+        </ul>
+              <p class="ex-link"><a href="tema-11-sukauptas-kiekis.html#pavyzdys-1">Visas pavyzdys →</a></p>
+              <p class="ex-link"><a href="#metodas">Kaip iš sąlygos pasirinkti metodą →</a></p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </details>
+  </section>
+
+  <!-- ============ METODO PASIRINKIMAS ============ -->
+  <section class="section" id="metodas" aria-labelledby="h-method">
+    <h2 id="h-method">Išvestinė ar integralas?</h2>
+    <p class="section-intro">Taikomojo uždavinio sąlygoje metodas paprastai neįvardijamas – jį reikia atpažinti iš to, kas duota ir ko klausiama.</p>
+
+    <article class="card concept" id="du-klausimai">
+      <div class="concept-head"><span class="num">1</span><h3>Du klausimai prieš sprendžiant</h3></div>
+      <ol class="req-steps">
+        <li><strong>Kas duota?</strong> Pati funkcija – pajamos \(R(x)\), sąnaudos \(TC(x)\), pelnas \(P(x)\), vertė \(V(t)\), naudingumas \(U(x;\,y)\) – ar jos kitimo tempas: ribinis dydis (\(MR\), \(MC\), \(MP\)), „kitimo tempas“, „kinta greičiu“, „per metus padidėja“.</li>
+        <li><strong>Ko klausiama?</strong> Dydžio reikšmės, jo kitimo ties tam tikra reikšme, kitimo krypties ar didžiausios (mažiausios) reikšmės, pačios funkcijos, pokyčio ar sukaupto kiekio per intervalą, vidutinės reikšmės ar dviejų alternatyvų palyginimo.</li>
+      </ol>
+      <p>Kai duota funkcija, o klausiama, kaip ji kinta, – <strong>diferencijuojame</strong>. Kai duotas kitimo tempas, o klausiama pačios funkcijos, – integruojame <strong>neapibrėžtiniu integralu</strong> ir konstantą randame iš papildomos sąlygos. Kai duotas kitimo tempas, o klausiama pokyčio ar sukaupto kiekio nurodytame intervale, – skaičiuojame <strong>apibrėžtinį integralą</strong>; konstantos ieškoti nereikia. Kai duota funkcija ir klausiama tik jos reikšmės, nei diferencijuoti, nei integruoti nereikia – į funkciją įstatoma kintamojo reikšmė.</p>
+    </article>
+
+    <article class="card concept" id="salygos-ir-metodai">
+      <div class="concept-head"><span class="num">2</span><h3>Sąlygos ir metodai</h3></div>
+      <div class="tbl-wrap">
+        <table class="vtable mth-tbl">
+          <thead>
+            <tr><th scope="col">Sąlygoje</th><th scope="col">Ką skaičiuojame</th><th scope="col">Kur rasti</th></tr>
+          </thead>
+          <tbody>
+            <tr><td data-l="Sąlygoje">Duota funkcija; klausiama dydžio reikšmės („kokios pajamos, kai parduodama 1000 vienetų“).</td><td data-l="Ką skaičiuojame">Funkcijos reikšmę: \(R(1000)\).</td><td data-l="Kur rasti"><a href="#viena-funkcija">Žemiau</a></td></tr>
+            <tr><td data-l="Sąlygoje">Duota funkcija; klausiama ribinio dydžio, kitimo greičio arba „kiek apytiksliai pasikeis, padidėjus vienetu“.</td><td data-l="Ką skaičiuojame">Išvestinę, tada jos reikšmę taške: \(MR(x) = R'(x)\), \(MR(1000)\). Dviejų kintamųjų funkcijai – dalines išvestines \(MR_x\), \(MR_y\).</td><td data-l="Kur rasti"><a href="tema-6-ribine-analize.html">6 tema</a>, <a href="tema-8-ribine-analize.html">8 tema</a></td></tr>
+            <tr><td data-l="Sąlygoje">Duota funkcija; klausiama, kada ji didėja ar mažėja, kada jos reikšmė didžiausia ar mažiausia.</td><td data-l="Ką skaičiuojame">Pirmąją išvestinę, kritinius taškus, ženklų schemą arba antrąjį pakankamąjį požymį; dviejų kintamųjų funkcijai – \(D = AC - B^2\), su apribojimu – Lagranžo metodą.</td><td data-l="Kur rasti"><a href="tema-6.html">6</a>, <a href="tema-7-optimizavimas.html">7</a>, <a href="tema-9.html">9 tema</a></td></tr>
+            <tr><td data-l="Sąlygoje">Duota funkcija; klausiama, ar jos augimas (mažėjimas) spartėja, ar lėtėja, apie iškilumą ar vingio tašką.</td><td data-l="Ką skaičiuojame">Antrąją išvestinę ir jos ženklų schemą.</td><td data-l="Kur rasti"><a href="tema-7.html">7 tema</a></td></tr>
+            <tr><td data-l="Sąlygoje">Duotas ribinis dydis ar kitimo tempas; klausiama pačios funkcijos („raskite bendrųjų sąnaudų funkciją“, „kokia bus vertė po 5 metų“).</td><td data-l="Ką skaičiuojame">Neapibrėžtinį integralą, tada konstantą \(C\) iš papildomos sąlygos: \(TC(0) = FC\), \(R(0) = 0\), \(V(0) = \ldots\)</td><td data-l="Kur rasti"><a href="tema-10-ribine-analize.html">10 tema</a></td></tr>
+            <tr><td data-l="Sąlygoje">Duotas ribinis dydis ar kitimo tempas; klausiama pokyčio ar sukaupto kiekio per intervalą („nuo 500 iki 800 vienetų“, „per trečiuosius metus“, „už pirmuosius 100 vienetų“).</td><td data-l="Ką skaičiuojame">Apibrėžtinį integralą \(\int_a^b f(x)\, dx\).</td><td data-l="Kur rasti"><a href="tema-11-sukauptas-kiekis.html">Sukauptas kiekis</a></td></tr>
+            <tr><td data-l="Sąlygoje">Klausiama vidutinės reikšmės intervale („vidutiniškai“, „vidutinė kaina per metus“).</td><td data-l="Ką skaičiuojame">\(\overline{y} = \frac{1}{b - a}\int_a^b f(x)\, dx\)</td><td data-l="Kur rasti"><a href="tema-11-vidutine-reiksme.html">Vidutinė reikšmė</a></td></tr>
+            <tr><td data-l="Sąlygoje">Lyginamos dvi alternatyvos (du kitimo tempai, dvi technologijos); klausiama, kiek daugiau gaunama ar kiek sutaupoma.</td><td data-l="Ką skaičiuojame">Plotą tarp kreivių: \(\int_a^b \big(f(x) - g(x)\big)\, dx\), kai \(f\) – viršutinė kreivė.</td><td data-l="Kur rasti"><a href="tema-11-alternatyvu-palyginimas.html">Alternatyvų palyginimas</a></td></tr>
+            <tr><td data-l="Sąlygoje">Duota Lorenco kreivė; klausiama, kokia pajamų nelygybė.</td><td data-l="Ką skaičiuojame">\(G = 2\int_0^1 \big(x - L(x)\big)\, dx\)</td><td data-l="Kur rasti"><a href="tema-11-gini-indeksas.html">Gini indeksas</a></td></tr>
+            <tr><td data-l="Sąlygoje">Duotos paklausos ir pasiūlos funkcijos; klausiama, kiek sutaupo vartotojai ar papildomai gauna gamintojai.</td><td data-l="Ką skaičiuojame">\(x_e\) ir \(p_e\) iš \(d(x) = s(x)\); \(CS = \int_0^{x_e} \big(d(x) - p_e\big)\, dx\), \(PS = \int_0^{x_e} \big(p_e - s(x)\big)\, dx\).</td><td data-l="Kur rasti"><a href="tema-11-vartotoju-ir-gamintoju-pervirsis.html">Perviršiai</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="card concept" id="viena-funkcija">
+      <div class="concept-head"><span class="num">3</span><h3>Viena funkcija – skirtingi klausimai</h3></div>
+      <p>Tarkime, pardavus \(x\) vienetų, pajamos yra \(R(x) = -0{,}02x^2 + 60x\) eurų, o ribinės pajamos \(MR(x) = R'(x) = 60 - 0{,}04x\) eurų už vienetą. Tie patys skaičiai naudojami stalo žaidimo (6 tema) ir virdulių (11 tema) pavyzdžiuose. Kas duota ir ko klausiama, lemia, ką skaičiuojame:</p>
+      <ol class="badge-list">
+        <li><span class="bn">1</span><span><strong>Duota \(R(x)\). Kokios pajamos, kai parduodama 1000 vienetų?</strong> Funkcijos reikšmė: \(R(1000)\)&#8203;\({}= -0{,}02\cdot 1000^2 + 60\cdot 1000\)&#8203;\({}= 40\,000\) eurų.</span></li>
+        <li><span class="bn">2</span><span><strong>Duota \(R(x)\). Kokios ribinės pajamos, kai parduodama 1000 vienetų?</strong> Išvestinė ir jos reikšmė: \(MR(1000)\)&#8203;\({}= -0{,}04\cdot 1000 + 60\)&#8203;\({}= 20\). Pardavimo kiekiui padidėjus nuo 1000 iki 1001 vieneto, pajamos padidėja apytiksliai 20 eurų.</span></li>
+        <li><span class="bn">3</span><span><strong>Duota \(R(x)\). Kiek vienetų reikia parduoti, kad pajamos būtų didžiausios?</strong> Optimizavimas: iš \(R'(x) = 0\) gaunama \(-0{,}04x + 60 = 0\)&#8203;\({}\Rightarrow x = 1500\); \(R''(x) = -0{,}04 &lt; 0\), todėl tai maksimumas, \(R(1500) = 45\,000\) eurų.</span></li>
+        <li><span class="bn">4</span><span><strong>Duota \(MR(x)\). Raskite pajamų funkciją.</strong> Neapibrėžtinis integralas: \(R(x) = \int (60 - 0{,}04x)\, dx\)&#8203;\({}= 60x - 0{,}02x^2 + C\); iš \(R(0) = 0\) gaunama \(C = 0\).</span></li>
+        <li><span class="bn">5</span><span><strong>Duota \(MR(x)\). Kiek padidėja pajamos, kai pardavimo kiekis padidėja nuo 500 iki 800 vienetų?</strong> Apibrėžtinis integralas: \(\int_{500}^{800} (60 - 0{,}04x)\, dx = 10\,200\) eurų.</span></li>
+        <li><span class="bn">6</span><span><strong>Duota \(MR(x)\). Kokios vidutinės ribinės pajamos, kai pardavimo kiekis didėja nuo 500 iki 800 vienetų?</strong> Vidutinė reikšmė: \(\frac{1}{800 - 500}\int_{500}^{800} (60 - 0{,}04x)\, dx\)&#8203;\({}= \frac{10\,200}{300} = 34\) eurai už vienetą.</span></li>
+      </ol>
+      <p style="margin-top:12px">Visi sprendimai: <a href="tema-6-ribine-analize.html#pavyzdys-3">ribinės pajamos (6 tema)</a>, <a href="tema-7-optimizavimas.html">optimizavimas (7 tema)</a>, <a href="tema-10-ribine-analize.html">funkcijos atkūrimas (10 tema)</a>, <a href="tema-11-sukauptas-kiekis.html#pavyzdys-1">sukauptas kiekis (11 tema)</a>, <a href="tema-11-vidutine-reiksme.html">vidutinė reikšmė (11 tema)</a>.</p>
+    </article>
   </section>
 
   <section class="section sources" aria-labelledby="h-lit">
