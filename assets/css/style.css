@@ -1203,3 +1203,33 @@ svg .rs-strip { fill: var(--exam); fill-opacity: .35; }
 @media (max-width: 440px) { .nfs.nfs.nfs.nfs .katex-display > .katex { font-size: calc(.86em * var(--n2, 1)); } }
 @media (max-width: 359px) { .nfs.nfs.nfs.nfs .katex-display > .katex { font-size: calc(.86em * var(--n1, 1)); } }
 .vtable.txt-tbl th, .vtable.txt-tbl td { text-align: left; }
+
+/* ---------- Baigiamasis egzaminas: teisingas ir klaidingas užrašymas (.vs), metodo pasirinkimo lentelė (.mth-tbl) ---------- */
+.vs { display: grid; gap: 8px; margin: 6px 0 0; }
+.vs > div { min-width: 0; padding: 8px 12px 10px; border-radius: 10px; }
+.vs-do { background: var(--success-soft); }
+.vs-dont { background: var(--danger-soft); }
+.req-ex .vs p { margin: 0 0 4px; }
+.req-ex .vs p.vs-h { display: flex; align-items: center; gap: 6px; margin: 0 0 4px; font-size: .74rem; font-weight: 750; letter-spacing: .07em; text-transform: uppercase; }
+.vs-h .mk { font-size: .95rem; font-weight: 800; letter-spacing: 0; }
+.vs-do .vs-h { color: var(--success); }
+.vs-dont .vs-h { color: var(--danger); }
+.vs .katex-display { margin: .5em 0; }
+.req-ex .vs .fig { margin: 6px 0; }
+.vtable.mth-tbl { width: 100%; margin: 12px 0 6px; font-size: .9rem; }
+.vtable.mth-tbl th, .vtable.mth-tbl td { text-align: left; vertical-align: top; }
+.vtable.mth-tbl td:last-child { white-space: nowrap; }
+@media (max-width: 640px) {
+  .vtable.mth-tbl, .vtable.mth-tbl tbody, .vtable.mth-tbl tr, .vtable.mth-tbl td { display: block; width: 100%; }
+  .vtable.mth-tbl thead { display: none; }
+  .vtable.mth-tbl tr { border: 1px solid var(--border); border-radius: 10px; margin: 0 0 8px; overflow: hidden; }
+  .vtable.mth-tbl td { border: 0; padding: 6px 10px; }
+  .vtable.mth-tbl td:first-child { background: var(--surface-2); }
+  .vtable.mth-tbl td:last-child { white-space: normal; }
+  .vtable.mth-tbl td[data-l]::before { content: attr(data-l); display: block; margin-bottom: 2px; font-size: .7rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+}
+.req-steps { margin: 8px 0 4px; padding-left: 1.3em; }
+.req-steps li + li { margin-top: .4em; }
+@media (max-width: 560px) { .vs > div { padding: 8px 9px 9px; } .vs .katex-display > .katex { font-size: .88em; } }
+@media (max-width: 359px) { .vs .katex-display > .katex { font-size: .82em; } }
+.badge-list li > span:last-child { min-width: 0; }
