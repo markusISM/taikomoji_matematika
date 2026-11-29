@@ -561,7 +561,7 @@
       { id: 'm114', status: 'active', href: { lt: 'tema-11-gini-indeksas.html', en: 'tema-11-gini-indeksas.html' },
         title: { lt: 'Gini indeksas', en: 'Gini Index' },
         desc: { lt: 'Lorenco kreivė ir pajamų, turto ar pardavimų pasiskirstymo nelygybės matas – Gini indeksas.', en: 'The Lorenz curve and the measure of inequality in the distribution of income, wealth or sales – the Gini index.' } },
-      { id: 'm115', status: 'active', href: { lt: 'tema-11-vartotoju-ir-gamintoju-pervirsis.html' },
+      { id: 'm115', status: 'active', href: { lt: 'tema-11-vartotoju-ir-gamintoju-pervirsis.html', en: 'tema-11-vartotoju-ir-gamintoju-pervirsis.html' },
         title: { lt: 'Vartotojų ir gamintojų perviršis', en: 'Consumers’ and Producers’ Surplus' },
         desc: { lt: 'Vartotojų ir gamintojų nauda rinkos pusiausvyros sąlygomis – plotai tarp paklausos, pasiūlos kreivių ir kainos tiesės.', en: 'The benefit to consumers and producers at market equilibrium – the areas between the demand and supply curves and the price line.' } }
     ]
@@ -706,7 +706,7 @@
                title: { lt: 'Alternatyvų palyginimas', en: 'Comparison of Alternatives' } },
     m114:    { parent: 't11', topic: 't11', model: 'm114', href: { lt: 'tema-11-gini-indeksas.html', en: 'tema-11-gini-indeksas.html' },
                title: { lt: 'Gini indeksas', en: 'Gini Index' } },
-    m115:    { parent: 't11', topic: 't11', model: 'm115', href: { lt: 'tema-11-vartotoju-ir-gamintoju-pervirsis.html', en: null },
+    m115:    { parent: 't11', topic: 't11', model: 'm115', href: { lt: 'tema-11-vartotoju-ir-gamintoju-pervirsis.html', en: 'tema-11-vartotoju-ir-gamintoju-pervirsis.html' },
                title: { lt: 'Vartotojų ir gamintojų perviršis', en: 'Consumers’ and Producers’ Surplus' } },
     means:   { parent: 't1', topic: 't1', model: 'means', href: { lt: 'tema-1-gamybos-priemoniu-pasirinkimas.html', en: 'tema-1-gamybos-priemoniu-pasirinkimas.html' },
                title: { lt: 'Gamybos priemonių pasirinkimas', en: 'Choice of the Means of Production' } },
