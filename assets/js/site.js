@@ -537,7 +537,7 @@
         desc: { lt: 'Dydžio funkcijos atstatymas pagal jo kitimo tempą ir vieną žinomą reikšmę.', en: 'Recovering the function of a quantity from its rate of change and one known value.' } }
     ],
     t11: [
-      { id: 'm111', status: 'soon',
+      { id: 'm111', status: 'active', href: { lt: 'tema-11-sukauptas-kiekis.html' },
         title: { lt: 'Sukaupto kiekio skaičiavimas', en: 'Accumulated Amount' },
         desc: { lt: 'Bendras dydžio pokytis per laikotarpį arba gamybos kiekių intervale, kai žinomas jo kitimo tempas ar ribinio dydžio funkcija.', en: 'The total change of a quantity over a period of time or an interval of output when its rate of change or marginal function is known.' } },
       { id: 'm112', status: 'soon',
@@ -686,6 +686,8 @@
                title: { lt: 'Ribinė analizė', en: 'Marginal Analysis' } },
     m102:    { parent: 't10', topic: 't10', model: 'm102', href: { lt: 'tema-10-funkcijos-atstatymas.html', en: 'tema-10-funkcijos-atstatymas.html' },
                title: { lt: 'Funkcijos atstatymas', en: 'Recovering a Function' } },
+    m111:    { parent: 't11', topic: 't11', model: 'm111', href: { lt: 'tema-11-sukauptas-kiekis.html', en: null },
+               title: { lt: 'Sukaupto kiekio skaičiavimas', en: 'Accumulated Amount' } },
     means:   { parent: 't1', topic: 't1', model: 'means', href: { lt: 'tema-1-gamybos-priemoniu-pasirinkimas.html', en: 'tema-1-gamybos-priemoniu-pasirinkimas.html' },
                title: { lt: 'Gamybos priemonių pasirinkimas', en: 'Choice of the Means of Production' } },
     midterm: { parent: 'home', href: { lt: 'tarpinis-egzaminas.html', en: 'tarpinis-egzaminas.html' },
