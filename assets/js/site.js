@@ -361,7 +361,7 @@
       title: { lt: 'Kelių kintamųjų funkcijos ir dalinės išvestinės', en: 'Functions of Several Variables and Partial Derivatives' } },
     { id: 't9', num: 9, status: 'active', href: { lt: 'tema-9.html', en: 'tema-9.html' }, title: { lt: 'Kelių kintamųjų funkcijų ekstremumai', en: 'Extrema of Functions of Several Variables, the Lagrange Problem' } },
     { id: 't10', num: 10, status: 'active', href: { lt: 'tema-10.html', en: 'tema-10.html' }, title: { lt: 'Neapibrėžtinis integralas', en: 'Indefinite Integral' } },
-    { id: 't11', num: 11, status: 'active', href: { lt: 'tema-11.html' }, title: { lt: 'Apibrėžtinis integralas', en: 'Definite Integral' } },
+    { id: 't11', num: 11, status: 'active', href: { lt: 'tema-11.html', en: 'tema-11.html' }, title: { lt: 'Apibrėžtinis integralas', en: 'Definite Integral' } },
     { id: 'final', type: 'exam', href: { lt: 'baigiamasis-egzaminas.html' },
       title: { lt: 'Baigiamasis egzaminas', en: 'Final exam' } }
   ];
@@ -684,7 +684,7 @@
                title: { lt: 'Sudėtingesni sąlyginio optimizavimo uždaviniai', en: 'Advanced Constrained Optimization Problems' } },
     t10:     { parent: 'home', href: { lt: 'tema-10.html', en: 'tema-10.html' },
                title: { lt: '10 tema', en: 'Topic 10' } },
-    t11:     { parent: 'home', href: { lt: 'tema-11.html', en: null },
+    t11:     { parent: 'home', href: { lt: 'tema-11.html', en: 'tema-11.html' },
                title: { lt: '11 tema', en: 'Topic 11' } },
     m10a:    { parent: 't10', topic: 't10', model: 'm10a', href: { lt: 'tema-10-pagrindines-formules.html', en: 'tema-10-pagrindines-formules.html' },
                title: { lt: 'Pagrindinės integravimo formulės', en: 'Basic Integration Formulas' } },
