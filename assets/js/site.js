@@ -133,6 +133,15 @@
       icNoteFam: 'Ties ta pačia x₀ reikšme visų kreivių liestinės lygiagrečios – jų nuolydis lygus f(x₀) = 2x₀. Keičiant C, kreivė tik pasislenka vertikaliai.',
       icNoteYes: 'Kreivė eina per tašką P(1; 3): kai x = 1, y = 1² + 2 = 3. Funkcija F(x) = x² + 2 yra atskiroji funkcija.',
       icNoteNo1: 'Kai x = 1, šios kreivės y reikšmė lygi ', icNoteNo2: ', o ne 3, todėl kreivė per tašką P neina.',
+      rsHint: 'Slankikliu n keiskite stačiakampių skaičių, o mygtukais pasirinkite, kuriame kiekvieno intervalo taške imamas stačiakampio aukštis.',
+      rsAria: 'Funkcijos f(x) = 0,3x² + 1 grafikas intervale [0; 5] ir stačiakampiai, kurių plotų suma yra Rymano suma',
+      rsGroup: 'Taškas, kuriame imamas stačiakampio aukštis',
+      rsLeft: 'Kairysis galas', rsMid: 'Vidurio taškas', rsRight: 'Dešinysis galas',
+      rsCur: 'kreivė y = 0,3x² + 1', rsRect: 'Rymano sumos stačiakampiai',
+      rsNoteL: 'Funkcija didėja, todėl, imant kairiuosius intervalų galus, stačiakampiai yra po kreive ir jų plotų suma mažesnė už tikslų plotą.',
+      rsNoteR: 'Funkcija didėja, todėl, imant dešiniuosius intervalų galus, stačiakampiai išsikiša virš kreivės ir jų plotų suma didesnė už tikslų plotą.',
+      rsNoteM: 'Imant intervalų vidurio taškus, išsikišusios ir trūkstamos stačiakampių dalys beveik kompensuoja viena kitą, todėl suma artima tiksliam plotui jau esant nedideliam n.',
+      rsNoteN: ' Didinant n, Rymano suma artėja prie tikslaus ploto 17,5.',
       sfCdLess: 'Abu išteklių kiekius padidinus ta pačia proporcija, gamybos apimtis padidėja mažesne proporcija. Todėl lygio linijos, atitinkančios vienodu dydžiu didėjančią gamybos apimtį, tolsta viena nuo kitos.',
       sfCdEq: 'Abu išteklių kiekius padidinus ta pačia proporcija, gamybos apimtis padidėja ta pačia proporcija. Todėl lygio linijos, atitinkančios vienodu dydžiu didėjančią gamybos apimtį, išsidėsčiusios vienodais atstumais.',
       sfCdMore: 'Abu išteklių kiekius padidinus ta pačia proporcija, gamybos apimtis padidėja didesne proporcija. Todėl lygio linijos, atitinkančios vienodu dydžiu didėjančią gamybos apimtį, artėja viena prie kitos.',
@@ -275,6 +284,15 @@
       icNoteFam: 'At the same value x₀ the tangent lines of all the curves are parallel – their slope is f(x₀) = 2x₀. Changing C only shifts the curve vertically.',
       icNoteYes: 'The curve passes through P(1; 3): at x = 1, y = 1² + 2 = 3. The function F(x) = x² + 2 is the particular antiderivative.',
       icNoteNo1: 'At x = 1 the value of y on this curve is ', icNoteNo2: ', not 3, so the curve does not pass through P.',
+      rsHint: 'Use the slider n to change the number of rectangles, and the buttons to choose the point of each subinterval that gives the height of the rectangle.',
+      rsAria: 'Graph of f(x) = 0.3x² + 1 on [0, 5] and the rectangles whose areas add up to the Riemann sum',
+      rsGroup: 'Point that gives the height of a rectangle',
+      rsLeft: 'Left endpoint', rsMid: 'Midpoint', rsRight: 'Right endpoint',
+      rsCur: 'curve y = 0.3x² + 1', rsRect: 'rectangles of the Riemann sum',
+      rsNoteL: 'The function is increasing, so with the left endpoints the rectangles lie below the curve, and the sum of their areas is smaller than the exact area.',
+      rsNoteR: 'The function is increasing, so with the right endpoints the rectangles stick out above the curve, and the sum of their areas is larger than the exact area.',
+      rsNoteM: 'With the midpoints, the parts of the rectangles that stick out and the missing parts almost cancel each other, so the sum is close to the exact area already for a small n.',
+      rsNoteN: ' As n increases, the Riemann sum approaches the exact area 17.5.',
       sfCdLess: 'When both inputs are increased in the same proportion, output increases in a smaller proportion. Hence the level curves for equally spaced output levels move further apart.',
       sfCdEq: 'When both inputs are increased in the same proportion, output increases in the same proportion. Hence the level curves for equally spaced output levels are evenly spaced.',
       sfCdMore: 'When both inputs are increased in the same proportion, output increases in a greater proportion. Hence the level curves for equally spaced output levels get closer together.',
@@ -331,7 +349,7 @@
       title: { lt: 'Kelių kintamųjų funkcijos ir dalinės išvestinės', en: 'Functions of Several Variables and Partial Derivatives' } },
     { id: 't9', num: 9, status: 'active', href: { lt: 'tema-9.html', en: 'tema-9.html' }, title: { lt: 'Kelių kintamųjų funkcijų ekstremumai', en: 'Extrema of Functions of Several Variables, the Lagrange Problem' } },
     { id: 't10', num: 10, status: 'active', href: { lt: 'tema-10.html', en: 'tema-10.html' }, title: { lt: 'Neapibrėžtinis integralas', en: 'Indefinite Integral' } },
-    { id: 't11', num: 11, status: 'soon', title: { lt: 'Apibrėžtinis integralas', en: 'Definite Integral' } },
+    { id: 't11', num: 11, status: 'active', href: { lt: 'tema-11.html' }, title: { lt: 'Apibrėžtinis integralas', en: 'Definite Integral' } },
     { id: 'final', type: 'exam', href: { lt: 'baigiamasis-egzaminas.html' },
       title: { lt: 'Baigiamasis egzaminas', en: 'Final exam' } }
   ];
@@ -517,6 +535,23 @@
       { id: 'm102', status: 'active', href: { lt: 'tema-10-funkcijos-atstatymas.html', en: 'tema-10-funkcijos-atstatymas.html' },
         title: { lt: 'Funkcijos atstatymas', en: 'Recovering a Function' },
         desc: { lt: 'Dydžio funkcijos atstatymas pagal jo kitimo tempą ir vieną žinomą reikšmę.', en: 'Recovering the function of a quantity from its rate of change and one known value.' } }
+    ],
+    t11: [
+      { id: 'm111', status: 'soon',
+        title: { lt: 'Sukaupto kiekio skaičiavimas', en: 'Accumulated Amount' },
+        desc: { lt: 'Bendras dydžio pokytis per laikotarpį arba gamybos kiekių intervale, kai žinomas jo kitimo tempas ar ribinio dydžio funkcija.', en: 'The total change of a quantity over a period of time or an interval of output when its rate of change or marginal function is known.' } },
+      { id: 'm112', status: 'soon',
+        title: { lt: 'Vidutinė funkcijos reikšmė', en: 'Average Value of a Function' },
+        desc: { lt: 'Tolydžiai kintančio dydžio – kainos, klientų skaičiaus ar ribinių sąnaudų – vidutinė reikšmė intervale.', en: 'The average value of a continuously changing quantity – a price, the number of customers or the marginal cost – over an interval.' } },
+      { id: 'm113', status: 'soon',
+        title: { lt: 'Alternatyvų palyginimas', en: 'Comparison of Alternatives' },
+        desc: { lt: 'Dviejų technologijų, strategijų ar prekybos vietų palyginimas pagal plotą tarp jų tempų kreivių.', en: 'Comparing two technologies, strategies or sales locations by the area between their rate curves.' } },
+      { id: 'm114', status: 'soon',
+        title: { lt: 'Gini indeksas', en: 'Gini Index' },
+        desc: { lt: 'Lorenco kreivė ir pajamų, turto ar pardavimų pasiskirstymo nelygybės matas – Gini indeksas.', en: 'The Lorenz curve and the measure of inequality in the distribution of income, wealth or sales – the Gini index.' } },
+      { id: 'm115', status: 'soon',
+        title: { lt: 'Vartotojų ir gamintojų perviršis', en: 'Consumers’ and Producers’ Surplus' },
+        desc: { lt: 'Vartotojų ir gamintojų nauda rinkos pusiausvyros sąlygomis – plotai tarp paklausos, pasiūlos kreivių ir kainos tiesės.', en: 'The benefit to consumers and producers at market equilibrium – the areas between the demand and supply curves and the price line.' } }
     ]
   };
 
@@ -637,6 +672,8 @@
                title: { lt: 'Sudėtingesni sąlyginio optimizavimo uždaviniai', en: 'Advanced Constrained Optimization Problems' } },
     t10:     { parent: 'home', href: { lt: 'tema-10.html', en: 'tema-10.html' },
                title: { lt: '10 tema', en: 'Topic 10' } },
+    t11:     { parent: 'home', href: { lt: 'tema-11.html', en: null },
+               title: { lt: '11 tema', en: 'Topic 11' } },
     m10a:    { parent: 't10', topic: 't10', model: 'm10a', href: { lt: 'tema-10-pagrindines-formules.html', en: 'tema-10-pagrindines-formules.html' },
                title: { lt: 'Pagrindinės integravimo formulės', en: 'Basic Integration Formulas' } },
     m10b:    { parent: 't10', topic: 't10', model: 'm10b', href: { lt: 'tema-10-naudingosios-formules.html', en: 'tema-10-naudingosios-formules.html' },
@@ -2494,6 +2531,92 @@
   }
 
   /* ------------------------------------------------------------------
+     11a. RYMANO SUMA  (<div data-widget="riemann">)
+     f(x) = 0,3x² + 1 intervale [0; 5], tikslus plotas 17,5.
+     Slankiklis n (1–50) – stačiakampių skaičius; mygtukai – stačiakampio
+     aukščio taškas (kairysis galas, vidurio taškas, dešinysis galas).
+     ------------------------------------------------------------------ */
+  var rsCount = 0;
+  function initRiemann(box) {
+    var uid = 'rs' + (++rsCount);
+    var A = 0, B = 5, EX = 17.5, f = function (x) { return 0.3 * x * x + 1; };
+    var X0 = -0.45, X1 = 5.6, Y0 = -0.9, Y1 = 9.6;
+    var W = 360, PL = 14, PR = 340, PT = 14, PB = 250, H = PB + 26;
+    var X = function (x) { return PL + (x - X0) / (X1 - X0) * (PR - PL); };
+    var Y = function (y) { return PB - (y - Y0) / (Y1 - Y0) * (PB - PT); };
+    var r1 = function (v) { return Math.round(v * 10) / 10; };
+    var g = '', i, ax = r1(X(0)), ay = r1(Y(0)), p = [];
+    for (i = 1; i <= 5; i++) {
+      g += '<line class="grid" x1="' + r1(X(i)) + '" y1="' + PT + '" x2="' + r1(X(i)) + '" y2="' + PB + '"/>';
+      g += '<text class="muted" x="' + r1(X(i)) + '" y="' + r1(ay + 16) + '" text-anchor="middle">' + i + '</text>';
+    }
+    for (i = 2; i <= 8; i += 2) {
+      g += '<line class="grid" x1="' + PL + '" y1="' + r1(Y(i)) + '" x2="' + PR + '" y2="' + r1(Y(i)) + '"/>';
+      g += '<text class="muted" x="' + r1(ax - 6) + '" y="' + r1(Y(i) + 4) + '" text-anchor="end">' + i + '</text>';
+    }
+    g += '<line class="ax" x1="' + PL + '" y1="' + ay + '" x2="' + PR + '" y2="' + ay + '"/><path class="ah" d="M' + (PR + 10) + ' ' + ay + 'L' + PR + ' ' + (ay - 4.5) + 'L' + PR + ' ' + (ay + 4.5) + 'Z"/>';
+    g += '<line class="ax" x1="' + ax + '" y1="' + PB + '" x2="' + ax + '" y2="' + PT + '"/><path class="ah" d="M' + ax + ' ' + (PT - 10) + 'L' + (ax - 4.5) + ' ' + PT + 'L' + (ax + 4.5) + ' ' + PT + 'Z"/>';
+    g += '<text class="m" x="' + (PR + 2) + '" y="' + (ay - 9) + '">x</text><text class="m" x="' + (ax + 9) + '" y="' + (PT - 2) + '">y</text>';
+    for (i = 0; i <= 120; i++) { var xx = X0 + 0.25 + i / 120 * (X1 - X0 - 0.4); p.push(r1(X(xx)) + ' ' + r1(Y(f(xx)))); }
+    var meth = [['L', T.rsLeft, ''], ['M', T.rsMid, ' sd-b1'], ['R', T.rsRight, ' sd-b2']];
+    box.classList.add('tryit');
+    box.innerHTML =
+      '<p class="tryit-title">' + ICON.slider + esc(T.tryIt) + '</p>' +
+      '<p class="tryit-note" style="margin:0 0 6px">' + esc(T.rsHint) + '</p>' +
+      '<div class="sd-btns" role="group" aria-label="' + esc(T.rsGroup) + '">' +
+        meth.map(function (m) {
+          return '<button type="button" class="sd-btn' + m[2] + '" data-m="' + m[0] + '" aria-pressed="' + (m[0] === 'L') + '"><span class="dot" aria-hidden="true"></span>' + esc(m[1]) + '</button>';
+        }).join('') + '</div>' +
+      '<svg class="plot" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(T.rsAria) + '">' + g +
+        '<g class="js-rects"></g>' +
+        '<path class="ln" d="M' + p.join('L') + '"/>' +
+        '<g class="js-pts"></g>' +
+        '<text class="muted" x="' + r1(X(0) + 4) + '" y="' + r1(ay + 16) + '">0</text>' +
+      '</svg>' +
+      '<ul class="chart-legend"><li><span class="sw" aria-hidden="true"></span>' + esc(T.rsCur) + '</li>' +
+        '<li><span class="sw sw-env" aria-hidden="true"></span>' + esc(T.rsRect) + '</li></ul>' +
+      '<div class="ctrl"><label for="' + uid + '-n" class="js-nlab"></label><input id="' + uid + '-n" type="range" min="1" max="50" step="1" value="4"><output for="' + uid + '-n"></output></div>' +
+      '<div class="tryit-eq js-e1" aria-live="polite"></div>' +
+      '<div class="tryit-eq js-e2"></div>' +
+      '<div class="tryit-eq js-e3"></div>' +
+      '<p class="tryit-note js-note"></p>';
+    var el = function (c) { return $('.' + c, box); };
+    var inN = $('#' + uid + '-n', box), outN = $('output[for="' + uid + '-n"]', box), m = 'L';
+    renderInline(el('js-nlab'), 'n');
+    var num = function (v, d) { var t = String(Number(v.toFixed(d))); return T.decimal === ',' ? t.replace('.', '{,}') : t; };
+    function draw() {
+      var n = parseInt(inN.value, 10), dx = (B - A) / n, s = 0, r = '', q = '', k;
+      outN.textContent = n;
+      for (k = 0; k < n; k++) {
+        var xl = A + k * dx, xs = m === 'L' ? xl : m === 'R' ? xl + dx : xl + dx / 2, h = f(xs);
+        s += h * dx;
+        r += '<rect class="rs-rect" x="' + r1(X(xl)) + '" y="' + r1(Y(h)) + '" width="' + r1(X(xl + dx) - X(xl)) + '" height="' + r1(ay - Y(h)) + '"/>';
+        if (n <= 25) q += '<circle class="pt-hi" cx="' + r1(X(xs)) + '" cy="' + r1(Y(h)) + '" r="' + (n <= 10 ? 4.5 : 3) + '"/>';
+      }
+      el('js-rects').innerHTML = r;
+      el('js-pts').innerHTML = q;
+      el('js-e1').innerHTML = '<span class="js-m1"></span>';
+      el('js-e2').innerHTML = '<span class="js-m2"></span> <span class="js-m2b"></span>';
+      el('js-e3').innerHTML = '<span class="js-m3"></span>';
+      renderInline(el('js-m1'), '\\Delta x = \\dfrac{5 - 0}{' + n + '}' + (n > 1 ? ' = ' + num(dx, 4) : ''));
+      var exact = Math.abs(s - Math.round(s * 1000) / 1000) < 1e-9;
+      renderInline(el('js-m2'), 'S_{' + n + '} = \\big(f(x_1)' + (n > 2 ? ' + \\ldots' : '') + (n > 1 ? ' + f(x_{' + n + '})' : '') + '\\big)\\Delta x');
+      renderInline(el('js-m2b'), (exact ? '= ' : '\\approx ') + num(s, 3));
+      renderInline(el('js-m3'), 'S_{' + n + '} - 17{,}5 '.replace('{,}', T.decimal === ',' ? '{,}' : '.') + (Math.abs(s - EX - Math.round((s - EX) * 1000) / 1000) < 1e-9 ? '= ' : '\\approx ') + num(s - EX, 3));
+      el('js-note').textContent = (m === 'L' ? T.rsNoteL : m === 'R' ? T.rsNoteR : T.rsNoteM) + T.rsNoteN;
+    }
+    $all('.sd-btn', box).forEach(function (b) {
+      b.addEventListener('click', function () {
+        m = b.getAttribute('data-m');
+        $all('.sd-btn', box).forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+        draw();
+      });
+    });
+    inN.addEventListener('input', draw);
+    draw();
+  }
+
+  /* ------------------------------------------------------------------
      8b4. RIBINĖ PAKEITIMO NORMA  (<div data-widget="mrs-chart">)
      Naudingumo funkcija U = xy, abejingumo kreivės U = 16, 36, 64.
      Slankikliu keičiama krepšelio A(x0; 36/x0) padėtis kreivėje U = 36
@@ -2925,6 +3048,7 @@
     $all('[data-widget="mrs-chart"]').forEach(initMrsChart);
     $all('[data-widget="lagrange-chart"]').forEach(initLagrange);
     $all('[data-widget="int-curves"]').forEach(initIntCurves);
+    $all('[data-widget="riemann"]').forEach(initRiemann);
     initTerms();
   }
 

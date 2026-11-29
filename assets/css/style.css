@@ -1184,3 +1184,17 @@ a.dsch-out:hover strong, a.dsch-out:focus-visible strong { text-decoration: unde
   .dsch-step, .dsch-no { grid-template-columns: minmax(0, 1fr); }
   .dsch-yes { margin-left: 24px; padding: 8px 0 0 10px; border-left: 2px solid var(--muted); }
 }
+
+/* 11 tema: Rymano sumos valdiklis */
+svg .rs-rect { fill: var(--chart); fill-opacity: .18; stroke: var(--chart); stroke-opacity: .55; stroke-width: 1; }
+svg .rs-area { fill: var(--chart); fill-opacity: .18; }
+svg .rs-area2 { fill: var(--chart-2); fill-opacity: .2; }
+svg .rs-strip { fill: var(--exam); fill-opacity: .35; }
+/* 11 tema: du brėžiniai greta */
+.fig-pair { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 14px 0 4px; }
+@media (min-width: 640px) { .fig-pair { grid-template-columns: 1fr 1fr; } }
+.fig-pair figure { margin: 0; padding: 8px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); }
+.fig-pair svg { display: block; width: 100%; max-width: 340px; margin: 0 auto; }
+.fig-pair figcaption { font-size: .9rem; color: var(--muted); text-align: center; margin-top: 4px; }
+.vtable.rs-tbl th { font-size: .85rem; }
+@media (max-width: 440px) { .vtable.rs-tbl { font-size: .85rem; } .vtable.rs-tbl th, .vtable.rs-tbl td { padding: 5px 4px; } .vtable.rs-tbl th { font-size: .78rem; } }
