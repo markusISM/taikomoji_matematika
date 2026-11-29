@@ -1198,3 +1198,7 @@ svg .rs-strip { fill: var(--exam); fill-opacity: .35; }
 .fig-pair figcaption { font-size: .9rem; color: var(--muted); text-align: center; margin-top: 4px; }
 .vtable.rs-tbl th { font-size: .85rem; }
 @media (max-width: 440px) { .vtable.rs-tbl { font-size: .85rem; } .vtable.rs-tbl th, .vtable.rs-tbl td { padding: 5px 4px; } .vtable.rs-tbl th { font-size: .78rem; } }
+/* Siaurame ekrane per plati viena lygybių grandinės grandis: --n3 (441–720 px), --n2 (360–440 px), --n1 (< 360 px) */
+@media (max-width: 720px) { .nfs.nfs.nfs.nfs .katex-display > .katex { font-size: calc(1em * var(--n3, 1)); } }
+@media (max-width: 440px) { .nfs.nfs.nfs.nfs .katex-display > .katex { font-size: calc(.86em * var(--n2, 1)); } }
+@media (max-width: 359px) { .nfs.nfs.nfs.nfs .katex-display > .katex { font-size: calc(.86em * var(--n1, 1)); } }
