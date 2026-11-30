@@ -362,7 +362,7 @@
     { id: 't9', num: 9, status: 'active', href: { lt: 'tema-9.html', en: 'tema-9.html' }, title: { lt: 'Kelių kintamųjų funkcijų ekstremumai', en: 'Extrema of Functions of Several Variables, the Lagrange Problem' } },
     { id: 't10', num: 10, status: 'active', href: { lt: 'tema-10.html', en: 'tema-10.html' }, title: { lt: 'Neapibrėžtinis integralas', en: 'Indefinite Integral' } },
     { id: 't11', num: 11, status: 'active', href: { lt: 'tema-11.html', en: 'tema-11.html' }, title: { lt: 'Apibrėžtinis integralas', en: 'Definite Integral' } },
-    { id: 'final', type: 'exam', href: { lt: 'baigiamasis-egzaminas.html' },
+    { id: 'final', type: 'exam', href: { lt: 'baigiamasis-egzaminas.html', en: 'baigiamasis-egzaminas.html' },
       title: { lt: 'Baigiamasis egzaminas', en: 'Final exam' } }
   ];
 
@@ -712,7 +712,7 @@
                title: { lt: 'Gamybos priemonių pasirinkimas', en: 'Choice of the Means of Production' } },
     midterm: { parent: 'home', href: { lt: 'tarpinis-egzaminas.html', en: 'tarpinis-egzaminas.html' },
                title: { lt: 'Tarpinis egzaminas', en: 'Midterm exam' } },
-    final:   { parent: 'home', href: { lt: 'baigiamasis-egzaminas.html', en: null },
+    final:   { parent: 'home', href: { lt: 'baigiamasis-egzaminas.html', en: 'baigiamasis-egzaminas.html' },
                title: { lt: 'Baigiamasis egzaminas', en: 'Final exam' } }
   };
 

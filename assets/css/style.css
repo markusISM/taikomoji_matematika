@@ -1218,7 +1218,9 @@ svg .rs-strip { fill: var(--exam); fill-opacity: .35; }
 .req-ex .vs .fig { margin: 6px 0; }
 .vtable.mth-tbl { width: 100%; margin: 12px 0 6px; font-size: .9rem; }
 .vtable.mth-tbl th, .vtable.mth-tbl td { text-align: left; vertical-align: top; }
-.vtable.mth-tbl td:last-child { white-space: nowrap; }
+@media (min-width: 641px) { .vtable.mth-tbl td:first-child { width: 40%; } }
+.vtable.mth-tbl td:last-child { min-width: 8em; }
+.vtable.mth-tbl td:last-child a { white-space: nowrap; }
 @media (max-width: 640px) {
   .vtable.mth-tbl, .vtable.mth-tbl tbody, .vtable.mth-tbl tr, .vtable.mth-tbl td { display: block; width: 100%; }
   .vtable.mth-tbl thead { display: none; }

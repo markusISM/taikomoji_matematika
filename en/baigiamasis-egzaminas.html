@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final exam · Applied Mathematics</title>
+<meta name="description" content="Final exam: guidelines for presenting solutions to applied mathematics problems, the most common mistakes and choosing the method from the statement of an applied problem.">
+<meta name="theme-color" content="#001a52">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="lt" href="../lt/baigiamasis-egzaminas.html">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/style.css?v=104">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/site.js?v=104"></script>
+</head>
+<body data-page="final">
+<noscript><p class="noscript">Please enable JavaScript for this website to work.</p></noscript>
+<header id="site-header" class="site-header"></header>
+
+<main id="main" class="wrap">
+  <nav id="crumbs" class="crumbs"></nav>
+
+  <header class="page-head">
+    <span class="eyebrow eyebrow--exam">Exam</span>
+    <h1>Final exam</h1>
+  </header>
+
+  <section class="section" aria-labelledby="h-req">
+    <h2 id="h-req">Guidelines for Presenting Solutions to Applied Mathematics Problems</h2>
+    <p class="section-intro">The requirements are based on the most common mistakes in exam solutions. Each requirement is accompanied by an example from this website: ✓ marks a correct way of writing the solution, and ✗ marks a common mistake. The link below the example leads to the full solution. How to decide from the problem whether to calculate a derivative or an integral is explained in the section <a href="#metodas">“Derivative or integral?”</a>.</p>
+
+    <!-- ============ 6 TEMA ============ -->
+    <details class="more req" id="req-6">
+      <summary><span class="topic-no" aria-hidden="true">6</span><span class="req-title">The First Order Derivative<span class="count">9 items</span></span></summary>
+      <div class="more-body">
+        <ol>
+          <li id="req-6-1"><p class="req-text">Calculate the derivative of the function whose marginal value or rate of change is asked for. For example, marginal revenue is the derivative of the revenue function, not of the price (demand) function.</p>
+            <div class="req-ex"><p class="req-ex-h">Example</p>
+<p>The price of one copy is \(p = -0.02x + 60\), and the marginal revenue is asked for.</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Correct</p>
+<p>First the revenue function is built, and then it is differentiated:</p>
+<div class="m-wide">\[ \begin{aligned} R(x) &amp;= x\cdot p(x) = -0.02x^2 + 60x \\ MR(x) &amp;= R'(x) = -0.04x + 60 \end{aligned} \]</div>
+<div class="m-narrow">\[ \begin{aligned} R(x) &amp;= x\cdot p(x) \\ &amp;= -0.02x^2 + 60x \\ MR(x) &amp;= R'(x) = -0.04x + 60 \end{aligned} \]</div>
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Incorrect</p>
+\[ MR(x) = p'(x) = -0.02 \]
+<p>The price is differentiated instead of the revenue: the result is the rate of change of the price, not the marginal revenue.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-6-ribine-analize.html#pavyzdys-3">Full example →</a></p>
+            </div>
+          </li>
+          <li id="req-6-2"><p class="req-text">Write the derivative function and the value of the derivative at a point separately. First write the derivative function, for example \(f'(x) = 2x\), and then, in a separate equality, its value at the point: \(f'(3) = 2\cdot 3 = 6\). Do not write \(f'(x) = 2x = 2\cdot 3\).</p>
+            <div class="req-ex"><p class="req-ex-h">Example</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Correct</p>
+\[ MR(x) = -0.04x + 60 \]
+<div class="m-wide">\[ MR(1000) = -0.04\cdot 1000 + 60 = 20 \]</div>
+<div class="m-narrow">\[ \begin{aligned} MR(1000) &amp;= -0.04\cdot 1000 + 60 \\ &amp;= 20 \end{aligned} \]</div>
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Incorrect</p>
+\[ \begin{aligned} MR(x) &amp;= -0.04x + 60 \\ &amp;= -0.04\cdot 1000 + 60 = 20 \end{aligned} \]
+<p>Such an equality states that \(MR(x) = 20\) for all values of \(x\), although this is true only when \(x = 1000\).</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-6-ribine-analize.html#pavyzdys-3">Full example →</a></p>
+            </div>
+          </li>
+          <li id="req-6-3"><p class="req-text">If the problem asks for it, interpret the result. The interpretation of a marginal value states from which value the variable increases by one unit, which quantity changes, by approximately how much and in which units.</p>
+            <div class="req-ex"><p class="req-ex-h">Example</p>
+<p>In the board game problem, \(MR(1000) = 20\) euros per copy was found.</p>
+<ul class="dodont">
+          <li class="do"><span class="mk" aria-hidden="true">✓</span><span>“Increasing monthly sales from 1000 to 1001 copies raises revenue by approximately 20 euros.”</span></li>
+          <li class="dont"><span class="mk" aria-hidden="true">✗</span><span>“The marginal revenue is 20.” This is only the result, not its interpretation.</span></li>
+          <li class="dont"><span class="mk" aria-hidden="true">✗</span><span>“When 1000 copies are sold, the revenue is 20 euros.” The 20 euros are the change in revenue from selling one more copy, not the total revenue.</span></li>
+        </ul>
+              <p class="ex-link"><a href="tema-6-ribine-analize.html#pavyzdys-3">Full example →</a></p>
+            </div>
+          </li>
+          <li id="req-6-4"><p class="req-text">If the problem asks where a function is increasing or decreasing, or asks to show that it is increasing (decreasing) on a whole interval, it is not enough to calculate the derivative at the endpoints of the interval or at a single point. You must check that the interval contains no points at which the monotonicity changes: find the critical points and determine the sign of the derivative on each interval between them.</p>
+            <div class="req-ex"><p class="req-ex-h">Example</p>
+<p>The problem asks during which parts of the period \(0 \le t \le 16\) the monthly sales \(S(t)\)&#8203;\({}= 2t^3 - 48t^2\)&#8203;\({}+ 288t + 2000\) are increasing and during which they are decreasing.</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Correct</p>
+<p>The critical points are found:</p>
+\[ S'(t) = 6t^2 - 96t + 288 \]
+\[ \begin{gathered} 6t^2 - 96t + 288 = 0 \\ \Longrightarrow\; t_1 = 4;\quad t_2 = 12 \end{gathered} \]
+<p>The sign of the derivative is checked on each interval between them:</p>
+\[ \begin{aligned} S'(1) &amp;= 198 &gt; 0 \\ S'(8) &amp;= -96 &lt; 0 \\ S'(14) &amp;= 120 &gt; 0 \end{aligned} \]
+<figure class="fig"><div data-widget="sign-chart" data-spec='{"fp":"S&#39;(t)","f":"S(t)","v":"t","pts":[{"x":"0"},{"x":"4","z":true},{"x":"12","z":true},{"x":"16"}],"s":["+","-","+"]}'></div></figure>
+<p>Monthly sales are increasing on \((0,\, 4)\) and \((12,\, 16)\), and decreasing on \((4,\, 12)\).</p>
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Incorrect</p>
+\[ \begin{gathered} S'(0) = 288 &gt; 0 \\ S'(16) = 288 &gt; 0 \end{gathered} \]
+<p>“So the sales are increasing over the whole period.” Only the endpoints of the interval are checked. On \((4,\, 12)\) the derivative is negative, for example \(S'(8) = -96 &lt; 0\), so the sales are decreasing there.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-6-didejimas-ir-mazejimas.html#pavyzdys-2">Full example →</a></p>
+            </div>
+          </li>
+          <li id="req-6-5"><p class="req-text">When solving an optimization problem, differentiate the function whose largest or smallest value is sought. If the largest profit is asked for, first build the profit function and find its derivative, not the derivative of the revenue, the cost or the price.</p>
+            <div class="req-ex"><p class="req-ex-h">Example</p>
+<p>In the print shop problem, the price \(p = -0.002x + 30\) and the cost \(TC(x)\)&#8203;\({}= 0.001x^2 + 6x + 4000\) are given, and the largest profit is asked for.</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Correct</p>
+\[ \begin{aligned} P(x) &amp;= R(x) - TC(x) \\ &amp;= -0.003x^2 + 24x - 4000 \end{aligned} \]
+\[ P'(x) = -0.006x + 24 \]
+\[ -0.006x + 24 = 0 \;\Longrightarrow\; x = 4000 \]
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Incorrect</p>
+\[ R'(x) = -0.004x + 30 \]
+\[ -0.004x + 30 = 0 \;\Longrightarrow\; x = 7500 \]
+<p>The revenue is differentiated, so the output found gives the largest revenue, not the largest profit.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-6-vietiniai-ekstremumai.html#pavyzdys-3">Full example →</a></p>
+            </div>
+          </li>
+          <li id="req-6-6"><p class="req-text">After finding a critical point, apply a sufficient test for an extremum. The equality \(f'(x) = 0\) alone does not prove that the point is a maximum or a minimum: draw the sign chart of the derivative and determine whether the sign changes at the critical point (or apply the second derivative test, <a href="tema-7-optimizavimas.html">Topic 7</a>).</p>
+            <div class="req-ex"><p class="req-ex-h">Example</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Correct</p>
+\[ \begin{gathered} P'(2000) = 12 &gt; 0 \\ P'(6000) = -12 &lt; 0 \end{gathered} \]
+<figure class="fig"><div data-widget="sign-chart" data-spec='{"fp":"P&#39;(x)","f":"P(x)","v":"x","pts":[{"x":"0"},{"x":"4000","z":true,"t":"max"}],"s":["+","-"],"outR":false}'></div></figure>
+<p>The derivative changes from positive to negative at \(x = 4000\), so this point is a maximum.</p>
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Incorrect</p>
+<p>“\(P'(4000) = 0\), so the profit is largest at \(x = 4000\).” It is not checked whether this point is a maximum: the derivative is also zero at a minimum and at a point where there is no extremum.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-6-vietiniai-ekstremumai.html#pavyzdys-3">Full example →</a></p>
+            </div>
+          </li>
+          <li id="req-6-7"><p class="req-text">Answer all the questions of the problem. If the quantity, the price and the profit are asked for, all three must be given in the answer, with their units.</p>
+            <div class="req-ex"><p class="req-ex-h">Example</p>
+<ul class="dodont">
+          <li class="do"><span class="mk" aria-hidden="true">✓</span><span>“Maximum monthly profit is 44&nbsp;000 euros at 4000 copies per month and a unit price of 22 euros.”</span></li>
+          <li class="dont"><span class="mk" aria-hidden="true">✗</span><span>“\(x = 4000\).” Only the question about the quantity is answered; the price and the maximum profit are missing.</span></li>
+        </ul>
+              <p class="ex-link"><a href="tema-6-vietiniai-ekstremumai.html#pavyzdys-3">Full example →</a></p>
+            </div>
+          </li>
+          <li id="req-6-8"><p class="req-text">The sign chart must contain all its elements. A sign chart is a line whose arrow points in the direction in which the variable increases, and the variable of the function is written next to the arrow. On the other side, above the line, the derivative is written, for example \(f'(x)\): this shows that the sign of the derivative is determined in this row. Below the line, the function \(f(x)\) is written: this row shows whether the function is increasing or decreasing.</p>
+            <div class="req-ex"><p class="req-ex-h">Example</p>
+<p>The profit is \(P(x)\)&#8203;\({}= -0.02x^2 + 24x - 3000\), where \(0 \le x \le 800\); the critical point is \(x = 600\).</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Correct</p>
+<figure class="fig"><div data-widget="sign-chart" data-spec='{"fp":"P&#39;(x)","f":"P(x)","v":"x","pts":[{"x":"0"},{"x":"600","z":true},{"x":"800"}],"s":["+","-"],"ann":true}'></div></figure>
+<ol class="badge-list">
+          <li><span class="bn">1</span><span>A line with an arrow pointing in the direction in which the variable increases.</span></li>
+          <li><span class="bn">2</span><span>Next to the arrow – the variable \(x\).</span></li>
+          <li><span class="bn">3</span><span>On the other side, above the line – \(P'(x)\): the signs of the derivative \(+\) and \(-\) are written in this row.</span></li>
+          <li><span class="bn">4</span><span>Below the line – \(P(x)\): arrows in this row show where the function is increasing and where it is decreasing.</span></li>
+        </ol>
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Incorrect</p>
+<figure class="fig"><div data-widget="sign-chart" data-spec='{"fp":"","f":"","v":"","pts":[{"x":"0"},{"x":"600","z":true},{"x":"800"}],"s":["+","-"],"aria":"Incomplete sign chart: the derivative, the function and the variable are not labelled"}'></div></figure>
+<p>The labels \(P'(x)\), \(P(x)\) and the variable \(x\) are missing: it is not clear whose signs are determined and whose change is examined.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-6-didejimas-ir-mazejimas.html#pavyzdys-1">Full example →</a></p>
+            </div>
+          </li>
+          <li id="req-6-9"><p class="req-text">Apply the correct differentiation formulas and rules. The derivative of a product is not the product of the derivatives of the factors, and the derivative of a composite function is multiplied by the derivative of the inner function.</p>
+            <div class="req-ex"><p class="req-ex-h">Example</p>
+<p>The revenue \(R(x) = 120xe^{-0.002x}\) is the product of the factors \(120x\) and \(e^{-0.002x}\).</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Correct</p>
+<p>The product rule is applied, and the chain rule is used for the exponential factor:</p>
+<div class="m-wide">\[ \begin{aligned} MR(x) &amp;= 120\cdot e^{-0.002x} + 120x\cdot e^{-0.002x}\cdot(-0.002) \\ &amp;= 120e^{-0.002x}(1 - 0.002x) \end{aligned} \]</div>
+<div class="m-narrow nfs" style="--n1:0.71;--n2:0.86;--n3:0.88">\[ \begin{aligned} MR(x) &amp;= 120e^{-0.002x} + 120xe^{-0.002x}\cdot(-0.002) \\ &amp;= 120e^{-0.002x}(1 - 0.002x) \end{aligned} \]</div>
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Incorrect</p>
+\[ MR(x) = 120\cdot e^{-0.002x}\cdot(-0.002) \]
+<p>The derivatives of the factors are multiplied – the product rule is not applied.</p>
+\[ MR(x) = 120e^{-0.002x} + 120xe^{-0.002x} \]
+<p>The factor \(-0.002\), the derivative of the inner function, is missing.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-6-ribine-analize.html#pavyzdys-4">Full example →</a></p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </details>
+
+    <!-- ============ 7 TEMA ============ -->
+    <details class="more req" id="req-7">
+      <summary><span class="topic-no" aria-hidden="true">7</span><span class="req-title">The Higher Order Derivative<span class="count">5 items</span></span></summary>
+      <div class="more-body">
+        <ol>
+          <li id="req-7-1"><p class="req-text">If the problem asks for the concavity of a function on an interval, the sign of the second derivative must be determined on the whole interval, not at a single point. Find the points at which the second derivative is zero or does not exist, and check the sign on each interval between them.</p>
+            <div class="req-ex"><p class="req-ex-h">Example</p>
+<p>The daily cost of a plant is \(C(x)\)&#8203;\({}= 0.2x^3 - 6x^2\)&#8203;\({}+ 80x + 500\), where \(0 \le x \le 20\).</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Correct</p>
+\[ C''(x) = 1.2x - 12 \]
+\[ 1.2x - 12 = 0 \;\Longrightarrow\; x = 10 \]
+\[ \begin{gathered} C''(5) = -6 &lt; 0 \\ C''(15) = 6 &gt; 0 \end{gathered} \]
+<p>The graph is concave on \((0,\, 10)\) and convex on \((10,\, 20)\).</p>
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Incorrect</p>
+\[ C''(15) = 6 &gt; 0 \]
+<p>“So the graph is convex on \([0,\, 20]\).” The sign is checked at one point only. On \((0,\, 10)\) the second derivative is negative, for example \(C''(5) = -6 &lt; 0\), so the graph is concave there.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-7-vingio-taskai.html#pavyzdys-1">Full example →</a></p>
+            </div>
+          </li>
+          <li id="req-7-2"><p class="req-text">A point at which the second derivative is zero or does not exist is only a possible inflection point. You must check whether the sign of the second derivative changes at that point.</p>
+            <div class="req-ex"><p class="req-ex-h">Example</p>
+<p>The revenue is \(R(t)\)&#8203;\({}= t^4 - 8t^3 + 24t^2 + 100\), where \(0 \le t \le 6\).</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Correct</p>
+\[ R''(t) = 12t^2 - 48t + 48 \]
+<p>The equation \(R''(t) = 0\) has a repeated root \(t = 2\). The sign is checked on each side of this point:</p>
+\[ \begin{gathered} R''(1) = 12 &gt; 0 \\ R''(3) = 12 &gt; 0 \end{gathered} \]
+<figure class="fig"><div data-widget="sign-chart" data-spec='{"fp":"R&#39;&#39;(t)","f":"R(t)","v":"t","pts":[{"x":"0"},{"x":"2","z":true},{"x":"6"}],"s":["+","+"],"cc":true}'></div></figure>
+<p>The sign does not change, so there are no inflection points.</p>
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Incorrect</p>
+<p>“\(R''(2) = 0\), so \(t = 2\) is an inflection point.” It is not checked whether the sign of the second derivative changes at this point. Here it does not change.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-7-vingio-taskai.html#pavyzdys-5">Full example →</a></p>
+            </div>
+          </li>
+          <li id="req-7-3"><p class="req-text">When the second derivative test is applied, the critical point is found from the first derivative: \(f'(x) = 0\). The second derivative is used only to check the critical point found – its value at the critical point is calculated and its sign determined.</p>
+            <div class="req-ex"><p class="req-ex-h">Example</p>
+<p>The weekly profit is \(P(x)\)&#8203;\({}= -0.05x^2 + 70x - 5000\).</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Correct</p>
+\[ P'(x) = -0.1x + 70 \]
+\[ -0.1x + 70 = 0 \;\Longrightarrow\; x = 700 \]
+\[ P''(x) = -0.1 \]
+\[ P''(700) = -0.1 &lt; 0 \]
+<p>So \(x = 700\) is a maximum point.</p>
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Incorrect</p>
+<p>The critical point is sought from the equation \(P''(x) = 0\). The equation \(f''(x) = 0\) gives possible inflection points, not extrema. In this example \(P''(x) = -0.1\), so this equation has no solutions at all.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-7-optimizavimas.html#pavyzdys-2">Full example →</a></p>
+            </div>
+          </li>
+          <li id="req-7-4"><p class="req-text">When interpreting how a function changes, link monotonicity with concavity: state whether the function is increasing or decreasing and whether this change is speeding up or slowing down (fast or slow increasing, fast or slow decreasing).</p>
+            <div class="req-ex"><p class="req-ex-h">Example</p>
+<p>For the courier firm’s cost \(C(x)\)&#8203;\({}= 20x^2 + 300x + 2000\), \(C'(x) = 40x + 300 &gt; 0\) and \(C''(x) = 40 &gt; 0\) were found for \(0 \le x \le 15\).</p>
+<ul class="dodont">
+          <li class="do"><span class="mk" aria-hidden="true">✓</span><span>“The cost is increasing and convex, so it is fast increasing: every further hundred parcels costs the firm more than the hundred before it.”</span></li>
+          <li class="dont"><span class="mk" aria-hidden="true">✗</span><span>“The graph of the function is convex.” It is not stated that the cost is increasing, and it is not explained what convexity means for the change of the cost.</span></li>
+          <li class="dont"><span class="mk" aria-hidden="true">✗</span><span>“The cost is increasing.” Concavity is not taken into account: it is not clear whether the increase is fast or slow.</span></li>
+        </ul>
+              <p class="ex-link"><a href="tema-7-funkcijos-iskilumas.html#pavyzdys-1">Full example →</a></p>
+            </div>
+          </li>
+          <li id="req-7-5"><p class="req-text">The sign chart of the second derivative is drawn in the same way as for the first derivative: a line with an arrow pointing in the direction in which the variable increases, and the variable next to the arrow. Above the line, the second derivative is written, for example \(f''(x)\), with its signs, and below the line the function \(f(x)\) with its concavity (convex or concave).</p>
+            <div class="req-ex"><p class="req-ex-h">Example</p>
+<p>The second derivative of the plant’s cost \(C(x)\), \(C''(x) = 1.2x - 12\), is zero at \(x = 10\).</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Correct</p>
+<figure class="fig"><div data-widget="sign-chart" data-spec='{"fp":"C&#39;&#39;(x)","f":"C(x)","v":"x","pts":[{"x":"0"},{"x":"10","z":true},{"x":"20"}],"s":["-","+"],"cc":true,"ann":true}'></div></figure>
+<ol class="badge-list">
+          <li><span class="bn">1</span><span>A line with an arrow pointing in the direction in which the variable increases.</span></li>
+          <li><span class="bn">2</span><span>Next to the arrow – the variable \(x\).</span></li>
+          <li><span class="bn">3</span><span>On the other side, above the line – \(C''(x)\): the signs of the second derivative are written in this row.</span></li>
+          <li><span class="bn">4</span><span>Below the line – \(C(x)\): this row shows where the function is convex and where it is concave.</span></li>
+        </ol>
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Incorrect</p>
+<figure class="fig"><div data-widget="sign-chart" data-spec='{"fp":"C&#39;&#39;(x)","f":"C(x)","v":"x","pts":[{"x":"0"},{"x":"10","z":true},{"x":"20"}],"s":["-","+"],"aria":"Incorrect sign chart of the second derivative: decrease and increase are marked below the line instead of concavity"}'></div></figure>
+<p>Below the line, the function is marked as decreasing and increasing. The sign of the second derivative shows concavity, not increase or decrease: \(C''(x) &lt; 0\) – concave, \(C''(x) &gt; 0\) – convex.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-7-vingio-taskai.html#pavyzdys-1">Full example →</a></p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </details>
+
+    <!-- ============ 8 TEMA ============ -->
+    <details class="more req" id="req-8">
+      <summary><span class="topic-no" aria-hidden="true">8</span><span class="req-title">Functions of Several Variables and Partial Derivatives<span class="count">6 items</span></span></summary>
+      <div class="more-body">
+        <ol>
+          <li id="req-8-1"><p class="req-text">Calculate the quantity that is asked for: a marginal value (for example, the marginal utility \(MU_x\)) or the marginal rate of substitution \(MRS\). These are different quantities: the marginal rate of substitution is calculated from the marginal utilities, \(MRS = -\frac{MU_x}{MU_y}\).</p>
+            <div class="req-ex"><p class="req-ex-h">Example</p>
+<p>The utility is \(U(x;\,y) = x^{0.6}y^{0.4}\), and the marginal rate of substitution at the basket \((8;\,12)\) is asked for.</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Correct</p>
+\[ \begin{aligned} MU_x &amp;= 0.6x^{-0.4}y^{0.4} \\ MU_y &amp;= 0.4x^{0.6}y^{-0.6} \end{aligned} \]
+\[ MRS = -\frac{MU_x}{MU_y} = -1.5\cdot\frac{y}{x} \]
+\[ MRS(8;\,12) = -1.5\cdot\frac{12}{8} = -2.25 \]
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Incorrect</p>
+<p>Only the marginal utilities \(MU_x(8;\,12)\) and \(MU_y(8;\,12)\) are calculated and given as the answer. These are marginal values, not the marginal rate of substitution. It is equally wrong to calculate \(MRS\) when the marginal utilities are asked for.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-8-naudingumo-funkcija.html#pavyzdys-3">Full example →</a></p>
+            </div>
+          </li>
+          <li id="req-8-2"><p class="req-text">Differentiate the function whose marginal value is asked for: the marginal revenue is found from the partial derivatives of the revenue \(R(x;\,y)\), the marginal cost from those of the cost \(TC(x;\,y)\), and the marginal profit from those of the profit \(P(x;\,y)\).</p>
+            <div class="req-ex"><p class="req-ex-h">Example</p>
+<p>The revenue function \(R(x;\,y)\) and the cost function \(TC(x;\,y)\) are given; \(x\) is the number of city bikes and \(y\) the number of mountain bikes. The marginal revenue with respect to city bikes is asked for.</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Correct</p>
+<div class="m-wide">\[ MR_x = R'_x = 320 - 0.8x - 0.2y \]</div>
+<div class="m-narrow">\[ \begin{aligned} MR_x &amp;= R'_x \\ &amp;= 320 - 0.8x - 0.2y \end{aligned} \]</div>
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Incorrect</p>
+\[ P'_x = 200 - x - 0.2y \]
+<p>The profit is differentiated: the result is the marginal profit, not the marginal revenue.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-8-ribine-analize.html#pavyzdys-2">Full example →</a></p>
+            </div>
+          </li>
+          <li id="req-8-3"><p class="req-text">If the problem asks for it, give an interpretation. The interpretation of a partial derivative states which variable increases by one unit and from which value, that the other variable does not change, and by approximately how much the function changes, in which units.</p>
+            <div class="req-ex"><p class="req-ex-h">Example</p>
+<p>\(MR_x(100;\,150) = 210\) euros was found.</p>
+<ul class="dodont">
+          <li class="do"><span class="mk" aria-hidden="true">✓</span><span>“If the output of city bikes increases by one unit from 100, while the output of mountain bikes stays 150, the revenue will increase by approximately 210 euros.”</span></li>
+          <li class="dont"><span class="mk" aria-hidden="true">✗</span><span>“The revenue increases by 210 euros.” It is not stated which output increases and from which value, that the other output does not change, and that the change is approximate.</span></li>
+        </ul>
+              <p class="ex-link"><a href="tema-8-ribine-analize.html#pavyzdys-2">Full example →</a></p>
+            </div>
+          </li>
+          <li id="req-8-4"><p class="req-text">Whether commodities are substitutes or complements is determined by the cross derivatives of demand – the derivatives of the demand for one commodity with respect to the price of the other. If both cross derivatives are positive, the commodities are substitutes; if both are negative, they are complements.</p>
+            <div class="req-ex"><p class="req-ex-h">Example</p>
+<p>The daily demand for bus and train tickets: \(x = f(p;\,r)\)&#8203;\({}= 1200 - 30p + 20r\), \(y = g(p;\,r)\)&#8203;\({}= 900 + 15p - 40r\), where \(p\) is the price of a bus ticket and \(r\) the price of a train ticket.</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Correct</p>
+\[ f'_r = 20 &gt; 0;\qquad g'_p = 15 &gt; 0 \]
+<p>Both cross derivatives of demand are positive, so the tickets are substitutes.</p>
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Incorrect</p>
+\[ f'_p = -30 &lt; 0;\qquad g'_r = -40 &lt; 0 \]
+<p>“So the tickets are complements.” These are own-price derivatives – they do not show how the commodities are related.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-8-pakaitalai-ir-papildai.html#pavyzdys-1">Full example →</a></p>
+            </div>
+          </li>
+          <li id="req-8-5"><p class="req-text">In partial derivatives, the variable with respect to which the function is differentiated is written as a subscript: \(P'_x\), \(MR_y\), \(P''_{xy}\). Notation with the variable in brackets, for example \(f'(x)\), means the derivative of a function of one variable \(x\), so it is not suitable for partial derivatives.</p>
+            <div class="req-ex"><p class="req-ex-h">Example</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Correct</p>
+\[ \begin{aligned} P'_x &amp;= 200 - x - 0.2y \\ P'_y &amp;= 290 - 1.3y - 0.2x \end{aligned} \]
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Incorrect</p>
+\[ \begin{aligned} P'(x) &amp;= 200 - x - 0.2y \\ P'(y) &amp;= 290 - 1.3y - 0.2x \end{aligned} \]
+<p>This notation means the derivative of a function of one variable, while the profit depends on two variables.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-8-ribine-analize.html#pavyzdys-2">Full example →</a></p>
+            </div>
+          </li>
+          <li id="req-8-6"><p class="req-text">Write the partial derivative function and its value at a point separately: first the derivative function, and then, in a separate equality, its value at the given point.</p>
+            <div class="req-ex"><p class="req-ex-h">Example</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Correct</p>
+\[ MR_x = 320 - 0.8x - 0.2y \]
+<div class="m-wide">\[ MR_x(100;\,150) = 320 - 80 - 30 = 210 \]</div>
+<div class="m-narrow">\[ \begin{aligned} MR_x(100;\,150) &amp;= 320 - 80 - 30 \\ &amp;= 210 \end{aligned} \]</div>
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Incorrect</p>
+\[ \begin{aligned} MR_x &amp;= 320 - 0.8x - 0.2y \\ &amp;= 320 - 80 - 30 = 210 \end{aligned} \]
+<p>The function is set equal to its value at the point \((100;\,150)\), although for other values of \(x\) and \(y\) the marginal revenue is different.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-8-ribine-analize.html#pavyzdys-2">Full example →</a></p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </details>
+
+    <!-- ============ 9 TEMA ============ -->
+    <details class="more req" id="req-9">
+      <summary><span class="topic-no" aria-hidden="true">9</span><span class="req-title">Extrema of Functions of Several Variables, the Lagrange Problem<span class="count">5 items</span></span></summary>
+      <div class="more-body">
+        <ol>
+          <li id="req-9-1"><p class="req-text">Look for the extrema of the function whose largest or smallest value is asked for. If prices and costs are given and the largest profit is asked for, first build the profit function.</p>
+            <div class="req-ex"><p class="req-ex-h">Example</p>
+<p>A garden bench sells at 180 euros and a garden table at 190 euros, and the total cost function \(TC(x;\,y)\) is given. The largest profit is asked for.</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Correct</p>
+<p>The profit function is built – the revenue \(R(x;\,y) = 180x + 190y\) minus the cost:</p>
+\[ P(x;\,y) = R(x;\,y) - TC(x;\,y) \]
+<p>The critical point is sought from the partial derivatives of the profit:</p>
+\[ \begin{aligned} P'_x &amp;= 160 - 0.8x - 0.2y \\ P'_y &amp;= 150 - 0.6y - 0.2x \end{aligned} \]
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Incorrect</p>
+\[ \begin{aligned} TC'_x &amp;= 0.8x + 0.2y + 20 \\ TC'_y &amp;= 0.6y + 0.2x + 40 \end{aligned} \]
+<p>The cost is differentiated: this way the smallest cost is sought, not the largest profit.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-9-optimizavimas.html#pavyzdys-2">Full example →</a></p>
+            </div>
+          </li>
+          <li id="req-9-2"><p class="req-text">Solve the system of the necessary condition step by step, and check the solution found by substituting it into both equations. The most common mistakes: when an equation is multiplied or divided, not every term is transformed; a term moved to the other side does not change its sign; brackets are left out when an expression is substituted.</p>
+            <div class="req-ex"><p class="req-ex-h">Example</p>
+<p>From the system \(3x + y = 600\), \(x + 2y = 500\), \(y = 600 - 3x\) is expressed and substituted into the second equation.</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Correct</p>
+\[ x + 2(600 - 3x) = 500 \]
+\[ \begin{gathered} x + 1200 - 6x = 500 \\ \Longrightarrow\; -5x = -700 \;\Longrightarrow\; x = 140 \end{gathered} \]
+<p>\(y = 600 - 3\cdot 140 = 180\). Check: \(3\cdot 140 + 180 = 600\) and \(140 + 2\cdot 180 = 500\).</p>
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Incorrect</p>
+\[ x + 2\cdot 600 - 3x = 500 \]
+<p>The brackets are left out: only the number 600 is multiplied by 2, not the whole expression. This gives \(x = 350\) and \(y = -450\): a negative quantity indicates a mistake, and the check would reveal it, since the second equation gives \(350 + 2\cdot(-450)\)&#8203;\({}= -550\), not 500.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-9-optimizavimas.html#pavyzdys-1">Full example →</a></p>
+            </div>
+          </li>
+          <li id="req-9-3"><p class="req-text">After finding a critical point, apply the sufficient condition: calculate \(A\), \(B\), \(C\) and \(D = AC - B^2\), and from the signs of \(D\) and \(A\) determine whether it is a maximum point, a minimum point or a saddle point.</p>
+            <div class="req-ex"><p class="req-ex-h">Example</p>
+<p>The critical point of the furniture factory’s profit is \(K(140;\,180)\).</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Correct</p>
+\[ \begin{aligned} A &amp;= P''_{xx}(K) = -0.6 \\ B &amp;= P''_{xy}(K) = -0.2 \\ C &amp;= P''_{yy}(K) = -0.4 \\ D &amp;= AC - B^2 \\ &amp;= 0.24 - 0.04 = 0.2 &gt; 0 \end{aligned} \]
+<p>\(D &gt; 0\) and \(A &lt; 0\), so \(K(140;\,180)\) is a maximum point.</p>
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Incorrect</p>
+<p>“The critical point is \(K(140;\,180)\), so the profit is largest.” The sufficient condition is not applied: a critical point can also be a minimum point or a saddle point.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-9-optimizavimas.html#pavyzdys-1">Full example →</a></p>
+            </div>
+          </li>
+          <li id="req-9-4"><p class="req-text">The numbers \(A\), \(B\), \(C\) are the values of the second order partial derivatives at the critical point, not the derivative functions themselves. If the derivatives depend on the variables or on \(\lambda\), substitute the coordinates of the critical point and the value of \(\lambda\).</p>
+            <div class="req-ex"><p class="req-ex-h">Example</p>
+<p>The critical point of the profit function \(N(x;\,y)\), which contains the term \(60\ln(x + 1)\), is \(K(19;\,17)\).</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Correct</p>
+\[ N''_{xx} = -\frac{60}{(x + 1)^2} \]
+\[ \begin{aligned} A &amp;= N''_{xx}(K) = -\frac{60}{(19 + 1)^2} \\ &amp;= -0.15 \end{aligned} \]
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Incorrect</p>
+\[ A = N''_{xx} = -\frac{60}{(x + 1)^2} \]
+<p>A function is assigned to the number \(A\). \(A\) must be a number – the value of the derivative at the point \(K(19;\,17)\); otherwise \(D\) cannot be calculated.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-9-optimizavimas.html#pavyzdys-9">Full example →</a></p>
+            </div>
+          </li>
+          <li id="req-9-5"><p class="req-text">In a constrained optimization problem the constraint must not be ignored. Build the Lagrangian function, find its partial derivatives \(L'_x\) and \(L'_y\), and add the constraint equation to the system: the system must have three equations in three unknowns \(x\), \(y\) and \(\lambda\).</p>
+            <div class="req-ex"><p class="req-ex-h">Example</p>
+<p>The factory has to produce exactly 400 bicycles a month: \(x + y = 400\).</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Correct</p>
+<div class="m-wide">\[ L(x;\,y;\,\lambda) = P(x;\,y) - \lambda(x + y - 400) \]</div>
+<div class="m-narrow">\[ \begin{aligned} &amp;L(x;\,y;\,\lambda) \\ &amp;= P(x;\,y) - \lambda(x + y - 400) \end{aligned} \]</div>
+<div class="fit-sm">\[ \left\{ \begin{aligned} -0.4x - 0.1y + 100 - \lambda &amp;= 0 \\ -0.2y - 0.1x + 80 - \lambda &amp;= 0 \\ x + y &amp;= 400 \end{aligned} \right. \]</div>
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Incorrect</p>
+<p>The constraint is ignored, and the system \(P'_x = 0\), \(P'_y = 0\) is solved. The point obtained has \(x + y \approx 486\), not 400 – the condition is not satisfied.</p>
+<p>The constraint equation is not included in the system: three unknowns cannot be found from the two equations \(L'_x = 0\) and \(L'_y = 0\).</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-9-salyginis-optimizavimas.html#pavyzdys-1">Full example →</a></p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </details>
+
+    <!-- ============ 10 TEMA ============ -->
+    <details class="more req" id="req-10">
+      <summary><span class="topic-no" aria-hidden="true">10</span><span class="req-title">Indefinite Integral<span class="count">4 items</span></span></summary>
+      <div class="more-body">
+        <ol>
+          <li id="req-10-1"><p class="req-text">If the integrand is a sum or a difference of several terms, or begins with a minus sign, write it in brackets: \(\int\left(\ldots\right) dx\). Without brackets it is not clear which part of the expression is integrated.</p>
+            <div class="req-ex"><p class="req-ex-h">Example</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Correct</p>
+<div class="m-wide">\[ TC(x) = \int\left(0.006x^2 - 1.2x + 90\right) dx \]</div>
+<div class="m-narrow">\[ \begin{aligned} &amp;TC(x) \\ &amp;= \int\left(0.006x^2 - 1.2x + 90\right) dx \end{aligned} \]</div>
+\[ V(t) = \int\left(-9600e^{-0.2t}\right) dt \]
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Incorrect</p>
+\[ TC(x) = \int 0.006x^2 - 1.2x + 90\, dx \]
+\[ V(t) = \int -9600e^{-0.2t}\, dt \]
+<p>It is not clear which terms are integrated and which are only added or subtracted.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-10-ribine-analize.html#pavyzdys-1">Full example →</a></p>
+            </div>
+          </li>
+          <li id="req-10-2"><p class="req-text">Choose the integration method according to the form of the integrand. A product or a quotient cannot be integrated factor by factor: the integral is not the product or the quotient of the integrals of the factors. First rearrange the integrand (expand the brackets, divide term by term) or substitute. The useful integration formulas apply only when the inner function is linear.</p>
+            <div class="req-ex"><p class="req-ex-h">Example</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Correct</p>
+\[ \begin{aligned} &amp;\int (2x - 3)(x + 4)\, dx \\ &amp;= \int\left(2x^2 + 5x - 12\right) dx \\ &amp;= \frac{2}{3}x^3 + \frac{5}{2}x^2 - 12x + C \end{aligned} \]
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Incorrect</p>
+\[ \begin{aligned} &amp;\int (2x - 3)(x + 4)\, dx \\ &amp;= \int (2x - 3)\, dx\cdot\int (x + 4)\, dx \end{aligned} \]
+<p>The product is integrated factor by factor.</p>
+\[ \int e^{x^2}\, dx = \frac{1}{2x}e^{x^2} + C \]
+<p>A useful formula is applied to the non-linear inner function \(x^2\).</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-10-pagrindines-formules.html#pavyzdys-5">Full example →</a></p>
+            </div>
+          </li>
+          <li id="req-10-3"><p class="req-text">When substituting, let the new variable \(a\) be the whole argument that differs from the variable of integration, or the function whose (almost) derivative is in the integrand. After the substitution and simplification only \(a\) and \(da\) must remain in the integral. If \(x\) remains, the substitution has been chosen wrongly.</p>
+            <div class="req-ex"><p class="req-ex-h">Example</p>
+<p>The price is changing at the rate \(p'(x) = -12xe^{-0.04x^2}\); the argument \(-0.04x^2\) of the exponential function is not linear, and the factor \(-12x\) is its almost derivative.</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Correct</p>
+<div class="nfs" style="--n1:0.82;--n2:0.97;--n3:0.9">\[ \left[\begin{array}{l} a = -0.04x^2 \\ da = a^{\prime}\,dx = -0.08x\,dx \;\big|:(-0.08x) \\ dx = -\dfrac{da}{0.08x} \end{array}\right] \]</div>
+<div class="fit-sm">\[ \begin{aligned} &amp;\int\left(-12\cancel{x}\,e^{a}\right)\cdot\left(-\frac{da}{0.08\cancel{x}}\right) \\ &amp;= 150\int e^{a}\, da = 150e^{-0.04x^2} + C \end{aligned} \]</div>
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Incorrect</p>
+<p>\(a = -12x\) is chosen; then \(dx = -\frac{da}{12}\) and</p>
+\[ \begin{aligned} &amp;\int\left(-12xe^{-0.04x^2}\right) dx \\ &amp;= -\frac{1}{12}\int a\,e^{-0.04x^2}\, da \end{aligned} \]
+<p>\(x\) remains in the integral, so the substitution does not work: \(-12x\) is a factor, not the argument.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-10-funkcijos-atstatymas.html#pavyzdys-10">Full example →</a></p>
+            </div>
+          </li>
+          <li id="req-10-4"><p class="req-text">Decide from the applied problem whether to differentiate or to integrate. If a function (revenue, cost, value) is given and its marginal value or rate of change is asked for, it is differentiated. If a marginal value or a rate of change is given and the function itself is asked for, it is integrated, and the integration constant is found from an additional condition.</p>
+            <div class="req-ex"><p class="req-ex-h">Example</p>
+<p>“The marginal cost is \(MC(x)\)&#8203;\({}= 0.006x^2 - 1.2x + 90\) euros per chair, and the fixed costs are 2000 euros per month. Find the total cost function.” A marginal value is given and the function is asked for, so we integrate.</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Correct</p>
+<div class="m-wide">\[ \begin{aligned} TC(x) &amp;= \int\left(0.006x^2 - 1.2x + 90\right) dx \\ &amp;= 0.002x^3 - 0.6x^2 + 90x + C \end{aligned} \]</div>
+<div class="m-narrow">\[ \begin{aligned} &amp;TC(x) \\ &amp;= \int\left(0.006x^2 - 1.2x + 90\right) dx \\ &amp;= 0.002x^3 - 0.6x^2 + 90x + C \end{aligned} \]</div>
+<p>The condition \(TC(0) = 2000\) gives \(C = 2000\).</p>
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Incorrect</p>
+\[ MC'(x) = 0.012x - 1.2 \]
+<p>The marginal cost is differentiated: the result is the rate of change of the marginal cost, not the total cost.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-10-ribine-analize.html#pavyzdys-1">Full example →</a></p>
+              <p class="ex-link"><a href="#metodas">How to choose the method from the problem →</a></p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </details>
+
+    <!-- ============ 11 TEMA ============ -->
+    <details class="more req" id="req-11">
+      <summary><span class="topic-no" aria-hidden="true">11</span><span class="req-title">Definite Integral<span class="count">5 items</span></span></summary>
+      <div class="more-body">
+        <ol>
+          <li id="req-11-1"><p class="req-text">Set up the definite integral correctly. The integrand is the quantity whose change or total is calculated (a marginal function, a rate of change, or the difference “upper curve minus lower curve”). The limits are the endpoints of the interval considered. The integral is evaluated by a suitable method (by the formulas or by substitution).</p>
+            <div class="req-ex"><p class="req-ex-h">Example</p>
+<p>The marginal revenue is \(MR(x) = 60 - 0.04x\) euros per kettle. The additional revenue when monthly sales increase from 500 to 800 kettles is asked for.</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Correct</p>
+\[ \int_{500}^{800} (60 - 0.04x)\, dx = 10\,200 \]
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Incorrect</p>
+\[ \int_0^{800} (60 - 0.04x)\, dx \]
+<p>The lower limit must be 500. This integral gives the whole revenue from 800 kettles, not the additional revenue.</p>
+<p>A similar mistake in dynamic models: “the fifth year” is the interval \([4,\, 5]\), not \([0,\, 5]\) or \([5,\, 6]\).</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-11-sukauptas-kiekis.html#pavyzdys-1">Full example →</a></p>
+            </div>
+          </li>
+          <li id="req-11-2"><p class="req-text">Choose the formula according to what is asked for: an accumulated amount or a change – \(\int_a^b f(x)\, dx\); an average value – \(\frac{1}{b - a}\int_a^b f(x)\, dx\); how much more is gained or how much is saved – the area between the curves; income inequality – the Gini index; how much consumers save or producers additionally receive – the consumers’ and producers’ surplus.</p>
+            <div class="req-ex"><p class="req-ex-h">Example</p>
+<p>“Find the average marginal cost when the print run increases from 50 to 150 hundred copies”; \(MC(x)\)&#8203;\({}= 0.006x^2 - 1.2x + 80\).</p>
+<ul class="dodont">
+          <li class="do"><span class="mk" aria-hidden="true">✓</span><span>The average value is asked for: \(\overline{y} = \frac{1}{150 - 50}\int_{50}^{150} MC(x)\, dx\)&#8203;\({}= \frac{2500}{100} = 25\) euros per hundred copies.</span></li>
+          <li class="dont"><span class="mk" aria-hidden="true">✗</span><span>\(\int_{50}^{150} MC(x)\, dx = 2500\) is the increase in total cost, not the average marginal cost: it is not divided by the length of the interval.</span></li>
+          <li class="dont"><span class="mk" aria-hidden="true">✗</span><span>For the Lorenz curve \(L(x) = x^2\), \(G = \int_0^1 \left(x - x^2\right) dx = \frac{1}{6}\) is written. This is only the area between the line \(y = x\) and the curve; the Gini index is \(G = 2\cdot\frac{1}{6} = \frac{1}{3}\).</span></li>
+        </ul>
+              <p class="ex-link"><a href="tema-11-vidutine-reiksme.html#pavyzdys-1">Full example →</a></p>
+              <p class="ex-link"><a href="#metodas">How to choose the formula from the problem →</a></p>
+            </div>
+          </li>
+          <li id="req-11-3"><p class="req-text">When substituting in a definite integral, change the limits as well: substitute the old limits into the equation of the new variable, and write the new limits in the square brackets. The new limits are substituted into the antiderivative in the variable \(a\).</p>
+            <div class="req-ex"><p class="req-ex-h">Example</p>
+<p>The integral \(\int_0^2 x\sqrt{2x^2 + 1}\,dx\), new variable \(a = 2x^2 + 1\).</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Correct</p>
+<div class="m-wide bp-lg">\[ \left[\begin{array}{l} a = 2x^2 + 1 \\ da = a'\,dx = 4x\,dx \;\;|:4x \\ dx = \dfrac{da}{4x} \end{array}\qquad \begin{array}{c|c|c} x &amp; 0 &amp; 2 \\ \hline a &amp; 1 &amp; 9 \end{array}\;\right] \]</div>
+<div class="m-narrow bp-lg">\[ \left[\begin{array}{l} a = 2x^2 + 1 \\ da = a'dx = 4x\,dx\,|:4x \\ dx = \dfrac{da}{4x} \\[8pt] \begin{array}{c|c|c} x &amp; 0 &amp; 2 \\ \hline a &amp; 1 &amp; 9 \end{array} \end{array}\right] \]</div>
+\[ \begin{aligned} \frac14\int_1^9 a^{\frac12}\,da &amp;= \left.\frac16 a^{\frac32}\right|_1^9 \\ &amp;= \frac16\,(27 - 1) = \frac{13}{3} \end{aligned} \]
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Incorrect</p>
+\[ \left.\frac16 a^{\frac32}\right|_0^2 = \frac16\left(2^{\frac32} - 0^{\frac32}\right) \approx 0.47 \]
+<p>The limits 0 and 2 of the variable \(x\) are substituted into the antiderivative in the variable \(a\).</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-11.html#keitimas">Full example →</a></p>
+            </div>
+          </li>
+          <li id="req-11-4"><p class="req-text">When calculating the consumers’ and producers’ surplus, first find the equilibrium quantity \(x_e\) and the equilibrium price \(p_e\) from the equation \(d(x) = s(x)\). The quantity \(x_e\) is the upper limit of integration, and the price \(p_e\) is subtracted under the integral: \(CS = \int_0^{x_e} \big(d(x) - p_e\big)\, dx\), \(PS = \int_0^{x_e} \big(p_e - s(x)\big)\, dx\).</p>
+            <div class="req-ex"><p class="req-ex-h">Example</p>
+<p>Demand \(p = 100 - 2x\), supply \(p = 20 + 2x\); \(x\) is the quantity in thousands of pairs.</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Correct</p>
+\[ 100 - 2x = 20 + 2x \;\Longrightarrow\; x_e = 20 \]
+\[ p_e = 100 - 2\cdot 20 = 60 \]
+\[ \begin{aligned} CS &amp;= \int_0^{20} \big((100 - 2x) - 60\big)\, dx \\ &amp;= 400 \end{aligned} \]
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Incorrect</p>
+\[ CS = \int_0^{60} (100 - 2x)\, dx \]
+<p>The upper limit must be the quantity \(x_e = 20\), not the price \(p_e = 60\). Also, the price \(p_e\) is not subtracted under the integral: \(\int_0^{x_e} d(x)\, dx\) is what the consumers would be willing to pay, not their surplus.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-11-vartotoju-ir-gamintoju-pervirsis.html#pavyzdys-1">Full example →</a></p>
+            </div>
+          </li>
+          <li id="req-11-5"><p class="req-text">Distinguish when to use a derivative, an indefinite integral or a definite integral. A derivative – when a marginal value or a rate of change has to be obtained from a function. An indefinite integral – when the function itself has to be recovered from a marginal value or a rate of change. A definite integral – when a change, an accumulated amount or an average value over a given interval is needed.</p>
+            <div class="req-ex"><p class="req-ex-h">Example</p>
+<p>The marginal revenue is \(MR(x) = 60 - 0.04x\) euros per kettle.</p>
+<ul class="dodont">
+          <li class="do"><span class="mk" aria-hidden="true">✓</span><span>“Find the revenue function” – an indefinite integral \(R(x) = \int (60 - 0.04x)\, dx\), and the constant is found from the condition \(R(0) = 0\).</span></li>
+          <li class="do"><span class="mk" aria-hidden="true">✓</span><span>“By how much does the revenue increase when sales increase from 500 to 800?” – a definite integral \(\int_{500}^{800} (60 - 0.04x)\, dx = 10\,200\) euros.</span></li>
+          <li class="dont"><span class="mk" aria-hidden="true">✗</span><span>For the same question, \(MR(800) - MR(500)\) is calculated. This is the change in the marginal revenue, not in the revenue.</span></li>
+          <li class="dont"><span class="mk" aria-hidden="true">✗</span><span>“Find the revenue function” is solved by differentiating: \(MR'(x) = -0.04\). The marginal revenue is already a derivative, so the revenue is found by integrating it.</span></li>
+        </ul>
+              <p class="ex-link"><a href="tema-11-sukauptas-kiekis.html#pavyzdys-1">Full example →</a></p>
+              <p class="ex-link"><a href="#metodas">How to choose the method from the problem →</a></p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </details>
+  </section>
+
+  <!-- ============ METODO PASIRINKIMAS ============ -->
+  <section class="section" id="metodas" aria-labelledby="h-method">
+    <h2 id="h-method">Derivative or integral?</h2>
+    <p class="section-intro">In an applied problem the method is usually not named – it has to be recognised from what is given and what is asked.</p>
+
+    <article class="card concept" id="du-klausimai">
+      <div class="concept-head"><span class="num">1</span><h3>Two questions before solving</h3></div>
+      <ol class="req-steps">
+        <li><strong>What is given?</strong> The function itself – the revenue \(R(x)\), the cost \(TC(x)\), the profit \(P(x)\), the value \(V(t)\), the utility \(U(x;\,y)\) – or its rate of change: a marginal function (\(MR\), \(MC\), \(MP\)), “rate of change”, “is changing at the rate of”, “increases by … per year”.</li>
+        <li><strong>What is asked?</strong> The value of a quantity, its change at a given value, the direction of change or the largest (smallest) value, the function itself, the change or the accumulated amount over an interval, the average value, or a comparison of two alternatives.</li>
+      </ol>
+      <p>When a function is given and the question is how it changes, we <strong>differentiate</strong>. When a rate of change is given and the function itself is asked for, we integrate with an <strong>indefinite integral</strong> and find the constant from an additional condition. When a rate of change is given and the change or the accumulated amount over a given interval is asked for, we calculate a <strong>definite integral</strong>; no integration constant is needed. When a function is given and only its value is asked for, neither differentiation nor integration is needed – the value of the variable is substituted into the function.</p>
+    </article>
+
+    <article class="card concept" id="salygos-ir-metodai">
+      <div class="concept-head"><span class="num">2</span><h3>Conditions and methods</h3></div>
+      <div class="tbl-wrap">
+        <table class="vtable mth-tbl">
+          <thead>
+            <tr><th scope="col">In the problem</th><th scope="col">What we calculate</th><th scope="col">Where to find it</th></tr>
+          </thead>
+          <tbody>
+            <tr><td data-l="In the problem">A function is given; the value of a quantity is asked for (“what is the revenue when 1000 units are sold”).</td><td data-l="What we calculate">The function value: \(R(1000)\).</td><td data-l="Where to find it"><a href="#viena-funkcija">Below</a></td></tr>
+            <tr><td data-l="In the problem">A function is given; a marginal value, a rate of change or “by approximately how much will it change if … increases by one unit” is asked for.</td><td data-l="What we calculate">The derivative, then its value at the point: \(MR(x) = R'(x)\), \(MR(1000)\). For a function of two variables – the partial derivatives \(MR_x\), \(MR_y\).</td><td data-l="Where to find it"><a href="tema-6-ribine-analize.html">Topic 6</a>, <a href="tema-8-ribine-analize.html">Topic 8</a></td></tr>
+            <tr><td data-l="In the problem">A function is given; it is asked where it is increasing or decreasing, or where its value is largest or smallest.</td><td data-l="What we calculate">The first derivative, the critical points, the sign chart or the second derivative test; for a function of two variables – \(D = AC - B^2\), with a constraint – the method of Lagrange multipliers.</td><td data-l="Where to find it">Topics <a href="tema-6.html">6</a>, <a href="tema-7-optimizavimas.html">7</a>, <a href="tema-9.html">9</a></td></tr>
+            <tr><td data-l="In the problem">A function is given; it is asked whether its increase (decrease) is speeding up or slowing down, or about concavity or an inflection point.</td><td data-l="What we calculate">The second derivative and its sign chart.</td><td data-l="Where to find it"><a href="tema-7.html">Topic 7</a></td></tr>
+            <tr><td data-l="In the problem">A marginal function or a rate of change is given; the function itself is asked for (“find the total cost function”, “what will the value be after 5 years”).</td><td data-l="What we calculate">The indefinite integral, then the constant \(C\) from an additional condition: \(TC(0) = FC\), \(R(0) = 0\), \(V(0) = \ldots\)</td><td data-l="Where to find it"><a href="tema-10-ribine-analize.html">Topic 10</a></td></tr>
+            <tr><td data-l="In the problem">A marginal function or a rate of change is given; the change or the accumulated amount over an interval is asked for (“from 500 to 800 units”, “in the third year”, “for the first 100 units”).</td><td data-l="What we calculate">The definite integral \(\int_a^b f(x)\, dx\).</td><td data-l="Where to find it"><a href="tema-11-sukauptas-kiekis.html">Accumulated amount</a></td></tr>
+            <tr><td data-l="In the problem">The average value over an interval is asked for (“on average”, “the average price over the year”).</td><td data-l="What we calculate">\(\overline{y} = \frac{1}{b - a}\int_a^b f(x)\, dx\)</td><td data-l="Where to find it"><a href="tema-11-vidutine-reiksme.html">Average value</a></td></tr>
+            <tr><td data-l="In the problem">Two alternatives are compared (two rates of change, two technologies); it is asked how much more is gained or how much is saved.</td><td data-l="What we calculate">The area between the curves: \(\int_a^b \big(f(x) - g(x)\big)\, dx\), where \(f\) is the upper curve.</td><td data-l="Where to find it"><a href="tema-11-alternatyvu-palyginimas.html">Comparison of alternatives</a></td></tr>
+            <tr><td data-l="In the problem">A Lorenz curve is given; the income inequality is asked about.</td><td data-l="What we calculate">\(G = 2\int_0^1 \big(x - L(x)\big)\, dx\)</td><td data-l="Where to find it"><a href="tema-11-gini-indeksas.html">Gini index</a></td></tr>
+            <tr><td data-l="In the problem">The demand and supply functions are given; it is asked how much consumers save or producers additionally receive.</td><td data-l="What we calculate">\(x_e\) and \(p_e\) from \(d(x) = s(x)\); \(CS = \int_0^{x_e} \big(d(x) - p_e\big)\, dx\), \(PS = \int_0^{x_e} \big(p_e - s(x)\big)\, dx\).</td><td data-l="Where to find it"><a href="tema-11-vartotoju-ir-gamintoju-pervirsis.html">Surpluses</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="card concept" id="viena-funkcija">
+      <div class="concept-head"><span class="num">3</span><h3>One function – different questions</h3></div>
+      <p>Suppose that when \(x\) units are sold, the revenue is \(R(x) = -0.02x^2 + 60x\) euros and the marginal revenue is \(MR(x) = R'(x) = 60 - 0.04x\) euros per unit. The same numbers are used in the board game (Topic 6) and electric kettle (Topic 11) examples. What is given and what is asked determines what we calculate:</p>
+      <ol class="badge-list">
+        <li><span class="bn">1</span><span><strong>Given \(R(x)\). What is the revenue when 1000 units are sold?</strong> The function value: \(R(1000)\)&#8203;\({}= -0.02\cdot 1000^2 + 60\cdot 1000\)&#8203;\({}= 40\,000\) euros.</span></li>
+        <li><span class="bn">2</span><span><strong>Given \(R(x)\). What is the marginal revenue when 1000 units are sold?</strong> The derivative and its value: \(MR(1000)\)&#8203;\({}= -0.04\cdot 1000 + 60\)&#8203;\({}= 20\). Increasing sales from 1000 to 1001 units raises revenue by approximately 20 euros.</span></li>
+        <li><span class="bn">3</span><span><strong>Given \(R(x)\). How many units should be sold to make the revenue largest?</strong> Optimization: \(R'(x) = 0\) gives \(-0.04x + 60 = 0\)&#8203;\({}\Rightarrow x = 1500\); \(R''(x) = -0.04 &lt; 0\), so this is a maximum, \(R(1500) = 45\,000\) euros.</span></li>
+        <li><span class="bn">4</span><span><strong>Given \(MR(x)\). Find the revenue function.</strong> An indefinite integral: \(R(x) = \int (60 - 0.04x)\, dx\)&#8203;\({}= 60x - 0.02x^2 + C\); \(R(0) = 0\) gives \(C = 0\).</span></li>
+        <li><span class="bn">5</span><span><strong>Given \(MR(x)\). By how much does the revenue increase when sales increase from 500 to 800 units?</strong> A definite integral: \(\int_{500}^{800} (60 - 0.04x)\, dx = 10\,200\) euros.</span></li>
+        <li><span class="bn">6</span><span><strong>Given \(MR(x)\). What is the average marginal revenue when sales increase from 500 to 800 units?</strong> The average value: \(\frac{1}{800 - 500}\int_{500}^{800} (60 - 0.04x)\, dx\)&#8203;\({}= \frac{10\,200}{300} = 34\) euros per unit.</span></li>
+      </ol>
+      <p style="margin-top:12px">Full solutions: <a href="tema-6-ribine-analize.html#pavyzdys-3">marginal revenue (Topic 6)</a>, <a href="tema-7-optimizavimas.html">optimization (Topic 7)</a>, <a href="tema-10-ribine-analize.html">recovering a function (Topic 10)</a>, <a href="tema-11-sukauptas-kiekis.html#pavyzdys-1">accumulated amount (Topic 11)</a>, <a href="tema-11-vidutine-reiksme.html">average value (Topic 11)</a>.</p>
+    </article>
+  </section>
+
+  <section class="section sources" aria-labelledby="h-lit">
+    <h2 id="h-lit">Readings</h2>
+    <p class="section-intro">The main course textbooks in Lithuanian and English. The textbook chapters for each topic are listed on the topic page.</p>
+    <ul class="src-list">
+      <li><span class="src-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5C4 4.3 7.5 4 10 5.5V20c-2.5-1.5-6-1.2-8 0z"/><path d="M22 5.5C20 4.3 16.5 4 14 5.5V20c2.5-1.5 6-1.2 8 0z"/><path d="M10 5.5c.7-.4 1.3-.6 2-.6s1.3.2 2 .6"/></svg></span><span class="src-body">V. Būda. <cite>Matematiniai ekonominės analizės pagrindai</cite>. Vilnius, TEV, 2008.</span></li>
+      <li><span class="src-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5C4 4.3 7.5 4 10 5.5V20c-2.5-1.5-6-1.2-8 0z"/><path d="M22 5.5C20 4.3 16.5 4 14 5.5V20c2.5-1.5 6-1.2 8 0z"/><path d="M10 5.5c.7-.4 1.3-.6 2-.6s1.3.2 2 .6"/></svg></span><span class="src-body">V. Būda, J. Granskas. <cite>Diskretieji matematiniai modeliai: ekonomika ir vadyba</cite>. Vilnius, TEV, 2015.</span></li>
+      <li><span class="src-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5C4 4.3 7.5 4 10 5.5V20c-2.5-1.5-6-1.2-8 0z"/><path d="M22 5.5C20 4.3 16.5 4 14 5.5V20c2.5-1.5 6-1.2 8 0z"/><path d="M10 5.5c.7-.4 1.3-.6 2-.6s1.3.2 2 .6"/></svg></span><span class="src-body">S. T. Tan. <cite>Finite Mathematics for the Managerial, Life, and Social Sciences</cite>. 9th ed. Cengage Learning, 2009.</span></li>
+      <li><span class="src-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5C4 4.3 7.5 4 10 5.5V20c-2.5-1.5-6-1.2-8 0z"/><path d="M22 5.5C20 4.3 16.5 4 14 5.5V20c2.5-1.5 6-1.2 8 0z"/><path d="M10 5.5c.7-.4 1.3-.6 2-.6s1.3.2 2 .6"/></svg></span><span class="src-body">S. T. Tan. <cite>Applied Mathematics for the Managerial, Life, and Social Sciences</cite>. 3rd ed. Cengage Learning, 2010.</span></li>
+    </ul>
+  </section>
+
+  <nav id="pager" class="pager" aria-label="Pages"></nav>
+</main>
+
+<footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>
