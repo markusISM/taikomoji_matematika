@@ -472,7 +472,7 @@
 
     <!-- ============ 10 TEMA ============ -->
     <details class="more req" id="req-10">
-      <summary><span class="topic-no" aria-hidden="true">10</span><span class="req-title">Indefinite Integral<span class="count">4 items</span></span></summary>
+      <summary><span class="topic-no" aria-hidden="true">10</span><span class="req-title">Indefinite Integral<span class="count">6 items</span></span></summary>
       <div class="more-body">
         <ol>
           <li id="req-10-1"><p class="req-text">If the integrand is a sum or a difference of several terms, or begins with a minus sign, write it in brackets: \(\int\left(\ldots\right) dx\). Without brackets it is not clear which part of the expression is integrated.</p>
@@ -525,7 +525,44 @@
               <p class="ex-link"><a href="tema-10-funkcijos-atstatymas.html#pavyzdys-10">Full example →</a></p>
             </div>
           </li>
-          <li id="req-10-4"><p class="req-text">Decide from the applied problem whether to differentiate or to integrate. If a function (revenue, cost, value) is given and its marginal value or rate of change is asked for, it is differentiated. If a marginal value or a rate of change is given and the function itself is asked for, it is integrated, and the integration constant is found from an additional condition.</p>
+          <li id="req-10-4"><p class="req-text">Always add the integration constant \(C\) to the antiderivative. The indefinite integral includes all the antiderivatives, and in applied problems the particular function is chosen by an additional condition – this cannot be done without \(C\).</p>
+            <div class="req-ex"><p class="req-ex-h">Example</p>
+<p>The marginal cost is \(MC(x)\)&#8203;\({}= 0.006x^2 - 1.2x + 90\) euros per chair, and the fixed costs are 2000 euros per month.</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Correct</p>
+<div class="m-wide">\[ \begin{aligned} TC(x) &amp;= \int\left(0.006x^2 - 1.2x + 90\right) dx \\ &amp;= 0.002x^3 - 0.6x^2 + 90x + C \end{aligned} \]</div>
+<div class="m-narrow">\[ \begin{aligned} &amp;TC(x) \\ &amp;= \int\left(0.006x^2 - 1.2x + 90\right) dx \\ &amp;= 0.002x^3 - 0.6x^2 + 90x + C \end{aligned} \]</div>
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Incorrect</p>
+\[ TC(x) = 0.002x^3 - 0.6x^2 + 90x \]
+<p>The integration constant is forgotten. Without \(C\) the condition \(TC(0) = 2000\) cannot be applied: the function obtained would mean that there are no fixed costs (\(TC(0) = 0\)).</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-10-ribine-analize.html#pavyzdys-1">Full example →</a></p>
+            </div>
+          </li>
+          <li id="req-10-5"><p class="req-text">The integration constant must not be set equal to the fixed costs or to another value of the function given in the problem automatically. The condition from which the constant is obtained must be written: substitute the given value of the variable into the antiderivative, set the expression obtained equal to the given value of the function and find \(C\) from the equation, for example \(TC(0) = 0 + C = 1000\).</p>
+            <div class="req-ex"><p class="req-ex-h">Example</p>
+<p>A printing machine was bought for 52&nbsp;000 euros, and its value is changing at the rate of \(V'(t)\)&#8203;\({}= -9600e^{-0.2t}\) euros per year. Integration gives \(V(t)\)&#8203;\({}= 48\,000e^{-0.2t} + C\).</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Correct</p>
+<p>The condition \(V(0) = 52\,000\) is written: \(t = 0\) is substituted into the antiderivative.</p>
+\[ \begin{aligned} V(0) &amp;= 48\,000e^0 + C \\ &amp;= 48\,000 + C = 52\,000 \\ &amp;\Longrightarrow\; C = 4000 \end{aligned} \]
+\[ V(t) = 48\,000e^{-0.2t} + 4000 \]
+<p>When the other terms are zero, the constant equals the given value, but the condition is still written, for example in the chair problem:</p>
+<div class="m-wide">\[ TC(0) = 0 + C = 2000 \;\Longrightarrow\; C = 2000 \]</div>
+<div class="m-narrow">\[ \begin{gathered} TC(0) = 0 + C = 2000 \\ \Longrightarrow\; C = 2000 \end{gathered} \]</div>
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Incorrect</p>
+\[ C = 52\,000 \]
+<p>The constant is set equal to the purchase price at once. Then \(V(t)\)&#8203;\({}= 48\,000e^{-0.2t} + 52\,000\) and \(V(0) = 100\,000\), not 52&nbsp;000 euros: at \(t = 0\) the term \(48\,000e^{-0.2t}\) is not zero.</p>
+<p>“\(C = FC = 2000\).” Even when the result is correct, the solution does not show the condition from which the constant was obtained.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-10-funkcijos-atstatymas.html#pavyzdys-5">Full example →</a></p>
+            </div>
+          </li>
+          <li id="req-10-6"><p class="req-text">Decide from the applied problem whether to differentiate or to integrate. If a function (revenue, cost, value) is given and its marginal value or rate of change is asked for, it is differentiated. If a marginal value or a rate of change is given and the function itself is asked for, it is integrated, and the integration constant is found from an additional condition.</p>
             <div class="req-ex"><p class="req-ex-h">Example</p>
 <p>“The marginal cost is \(MC(x)\)&#8203;\({}= 0.006x^2 - 1.2x + 90\) euros per chair, and the fixed costs are 2000 euros per month. Find the total cost function.” A marginal value is given and the function is asked for, so we integrate.</p>
 <div class="vs">
@@ -549,7 +586,7 @@
 
     <!-- ============ 11 TEMA ============ -->
     <details class="more req" id="req-11">
-      <summary><span class="topic-no" aria-hidden="true">11</span><span class="req-title">Definite Integral<span class="count">5 items</span></span></summary>
+      <summary><span class="topic-no" aria-hidden="true">11</span><span class="req-title">Definite Integral<span class="count">7 items</span></span></summary>
       <div class="more-body">
         <ol>
           <li id="req-11-1"><p class="req-text">Set up the definite integral correctly. The integrand is the quantity whose change or total is calculated (a marginal function, a rate of change, or the difference “upper curve minus lower curve”). The limits are the endpoints of the interval considered. The integral is evaluated by a suitable method (by the formulas or by substitution).</p>
@@ -568,19 +605,53 @@
               <p class="ex-link"><a href="tema-11-sukauptas-kiekis.html#pavyzdys-1">Full example →</a></p>
             </div>
           </li>
-          <li id="req-11-2"><p class="req-text">Choose the formula according to what is asked for: an accumulated amount or a change – \(\int_a^b f(x)\, dx\); an average value – \(\frac{1}{b - a}\int_a^b f(x)\, dx\); how much more is gained or how much is saved – the area between the curves; income inequality – the Gini index; how much consumers save or producers additionally receive – the consumers’ and producers’ surplus.</p>
+          <li id="req-11-2"><p class="req-text">When calculating a definite integral, do not write only the final result. The antiderivative with the limits must be shown, for example \(\left.F(x)\right|_a^b\), together with the difference of its values \(F(b) - F(a)\). If finding the antiderivative requires additional steps (for example, substitution), they must also be shown in the solution.</p>
             <div class="req-ex"><p class="req-ex-h">Example</p>
-<p>“Find the average marginal cost when the print run increases from 50 to 150 hundred copies”; \(MC(x)\)&#8203;\({}= 0.006x^2 - 1.2x + 80\).</p>
-<ul class="dodont">
-          <li class="do"><span class="mk" aria-hidden="true">✓</span><span>The average value is asked for: \(\overline{y} = \frac{1}{150 - 50}\int_{50}^{150} MC(x)\, dx\)&#8203;\({}= \frac{2500}{100} = 25\) euros per hundred copies.</span></li>
-          <li class="dont"><span class="mk" aria-hidden="true">✗</span><span>\(\int_{50}^{150} MC(x)\, dx = 2500\) is the increase in total cost, not the average marginal cost: it is not divided by the length of the interval.</span></li>
-          <li class="dont"><span class="mk" aria-hidden="true">✗</span><span>For the Lorenz curve \(L(x) = x^2\), \(G = \int_0^1 \left(x - x^2\right) dx = \frac{1}{6}\) is written. This is only the area between the line \(y = x\) and the curve; the Gini index is \(G = 2\cdot\frac{1}{6} = \frac{1}{3}\).</span></li>
-        </ul>
-              <p class="ex-link"><a href="tema-11-vidutine-reiksme.html#pavyzdys-1">Full example →</a></p>
-              <p class="ex-link"><a href="#metodas">How to choose the formula from the problem →</a></p>
+<p>The additional revenue when monthly sales increase from 500 to 800 kettles; \(MR(x) = 60 - 0.04x\).</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Correct</p>
+<div class="m-wide bp-lg">\[ \begin{aligned} \int_{500}^{800} (60 - 0.04x)\, dx &amp;= \left.\left(60x - 0.02x^2\right)\right|_{500}^{800} \\ &amp;= (48\,000 - 12\,800) - (30\,000 - 5000) \\ &amp;= 10\,200 \end{aligned} \]</div>
+<div class="m-narrow bp-lg nfs" style="--n1:0.84">\[ \begin{aligned} &amp;\int_{500}^{800} (60 - 0.04x)\, dx \\ &amp;= \left.\left(60x - 0.02x^2\right)\right|_{500}^{800} \\ &amp;= (48\,000 - 12\,800) - (30\,000 - 5000) \\ &amp;= 10\,200 \end{aligned} \]</div>
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Incorrect</p>
+\[ \int_{500}^{800} (60 - 0.04x)\, dx = 10\,200 \]
+<p>Only the result is written: the antiderivative with the limits is missing, so it is not clear how the result was obtained.</p>
+</div>
+</div>
+<p style="margin-top:10px">When finding the antiderivative requires substitution: how many new customers register during the first 4 weeks if they register at the rate of \(n(t) = \dfrac{600t}{t^2 + 16}\) customers per week?</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Correct</p>
+<p>The substitution with the new limits and the antiderivative with the limits are shown:</p>
+<div class="m-wide bp-lg">\[ \begin{aligned} \int_0^4 \frac{600t}{t^2 + 16}\, dt &amp;= \left[\begin{array}{l} a = t^2 + 16 \\ da = a'\,dt = 2t\, dt \;\;|:2t \\ dt = \dfrac{da}{2t} \end{array}\qquad \begin{array}{c|c|c} t &amp; 0 &amp; 4 \\ \hline a &amp; 16 &amp; 32 \end{array}\;\right] \\ &amp;= \int_{16}^{32} \frac{600\cancel{t}}{a}\cdot\frac{da}{2\cancel{t}} \\ &amp;= 300\left.\ln|a|\,\right|_{16}^{32} \\ &amp;= 300\,(\ln 32 - \ln 16) = 300\ln 2 \approx 208 \end{aligned} \]</div>
+<div class="m-narrow bp-lg">\[ \begin{aligned} &amp;\int_0^4 \frac{600t}{t^2 + 16}\, dt \\ &amp;= \left[\begin{array}{l} a = t^2 + 16 \\ da = a'dt = 2t\, dt \,|:2t \\ dt = \dfrac{da}{2t} \\[8pt] \begin{array}{c|c|c} t &amp; 0 &amp; 4 \\ \hline a &amp; 16 &amp; 32 \end{array} \end{array}\right] \\ &amp;= \int_{16}^{32} \frac{600\cancel{t}}{a}\cdot\frac{da}{2\cancel{t}} \\ &amp;= 300\left.\ln|a|\,\right|_{16}^{32} \\ &amp;= 300\,(\ln 32 - \ln 16) \\ &amp;= 300\ln 2 \approx 208 \end{aligned} \]</div>
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Incorrect</p>
+\[ \int_0^4 \frac{600t}{t^2 + 16}\, dt \approx 208 \]
+<p>Only the result is given: neither the substitution nor the antiderivative with the limits is shown.</p>
+</div>
+</div>
+              <p class="ex-link">Full examples: <a href="tema-11-sukauptas-kiekis.html#pavyzdys-1">revenue from electric kettles</a>, <a href="tema-11-sukauptas-kiekis.html#pavyzdys-9">registration of new customers</a>.</p>
             </div>
           </li>
-          <li id="req-11-3"><p class="req-text">When substituting in a definite integral, change the limits as well: substitute the old limits into the equation of the new variable, and write the new limits in the square brackets. The new limits are substituted into the antiderivative in the variable \(a\).</p>
+          <li id="req-11-3"><p class="req-text">When calculating a definite integral, do not write the integration constant \(C\): it cancels when the difference of the values of the antiderivative is calculated, \(\big(F(b) + C\big) - \big(F(a) + C\big)\)&#8203;\({}= F(b) - F(a)\). The value of a definite integral is a number.</p>
+            <div class="req-ex"><p class="req-ex-h">Example</p>
+<p>The revenue from the first 500 kettles; \(MR(x) = 60 - 0.04x\).</p>
+<div class="vs">
+<div class="vs-do"><p class="vs-h"><span class="mk" aria-hidden="true">✓</span>Correct</p>
+<div class="m-wide">\[ \begin{aligned} \int_0^{500} (60 - 0.04x)\, dx &amp;= \left.\left(60x - 0.02x^2\right)\right|_0^{500} \\ &amp;= (30\,000 - 5000) - 0 = 25\,000 \end{aligned} \]</div>
+<div class="m-narrow">\[ \begin{aligned} &amp;\int_0^{500} (60 - 0.04x)\, dx \\ &amp;= \left.\left(60x - 0.02x^2\right)\right|_0^{500} \\ &amp;= (30\,000 - 5000) - 0 = 25\,000 \end{aligned} \]</div>
+</div>
+<div class="vs-dont"><p class="vs-h"><span class="mk" aria-hidden="true">✗</span>Incorrect</p>
+<div class="m-wide">\[ \int_0^{500} (60 - 0.04x)\, dx = \left.\left(60x - 0.02x^2 + C\right)\right|_0^{500} \]</div>
+<div class="m-narrow">\[ \begin{aligned} &amp;\int_0^{500} (60 - 0.04x)\, dx \\ &amp;= \left.\left(60x - 0.02x^2 + C\right)\right|_0^{500} \end{aligned} \]</div>
+<p>A constant is added to the antiderivative, although it cancels in the difference.</p>
+<p>“The revenue from the first 500 kettles is \(25\,000 + C\) euros.” There is no constant in the value of a definite integral, so there can be none in the answer either.</p>
+</div>
+</div>
+              <p class="ex-link"><a href="tema-11-sukauptas-kiekis.html#pavyzdys-1">Full example →</a></p>
+            </div>
+          </li>
+          <li id="req-11-4"><p class="req-text">When substituting in a definite integral, change the limits as well: substitute the old limits into the equation of the new variable, and write the new limits in the square brackets. The new limits are substituted into the antiderivative in the variable \(a\).</p>
             <div class="req-ex"><p class="req-ex-h">Example</p>
 <p>The integral \(\int_0^2 x\sqrt{2x^2 + 1}\,dx\), new variable \(a = 2x^2 + 1\).</p>
 <div class="vs">
@@ -597,7 +668,19 @@
               <p class="ex-link"><a href="tema-11.html#keitimas">Full example →</a></p>
             </div>
           </li>
-          <li id="req-11-4"><p class="req-text">When calculating the consumers’ and producers’ surplus, first find the equilibrium quantity \(x_e\) and the equilibrium price \(p_e\) from the equation \(d(x) = s(x)\). The quantity \(x_e\) is the upper limit of integration, and the price \(p_e\) is subtracted under the integral: \(CS = \int_0^{x_e} \big(d(x) - p_e\big)\, dx\), \(PS = \int_0^{x_e} \big(p_e - s(x)\big)\, dx\).</p>
+          <li id="req-11-5"><p class="req-text">Choose the formula according to what is asked for: an accumulated amount or a change – \(\int_a^b f(x)\, dx\); an average value – \(\frac{1}{b - a}\int_a^b f(x)\, dx\); how much more is gained or how much is saved – the area between the curves; income inequality – the Gini index; how much consumers save or producers additionally receive – the consumers’ and producers’ surplus.</p>
+            <div class="req-ex"><p class="req-ex-h">Example</p>
+<p>“Find the average marginal cost when the print run increases from 50 to 150 hundred copies”; \(MC(x)\)&#8203;\({}= 0.006x^2 - 1.2x + 80\).</p>
+<ul class="dodont">
+          <li class="do"><span class="mk" aria-hidden="true">✓</span><span>The average value is asked for: \(\overline{y} = \frac{1}{150 - 50}\int_{50}^{150} MC(x)\, dx\)&#8203;\({}= \frac{2500}{100} = 25\) euros per hundred copies.</span></li>
+          <li class="dont"><span class="mk" aria-hidden="true">✗</span><span>\(\int_{50}^{150} MC(x)\, dx = 2500\) is the increase in total cost, not the average marginal cost: it is not divided by the length of the interval.</span></li>
+          <li class="dont"><span class="mk" aria-hidden="true">✗</span><span>For the Lorenz curve \(L(x) = x^2\), \(G = \int_0^1 \left(x - x^2\right) dx = \frac{1}{6}\) is written. This is only the area between the line \(y = x\) and the curve; the Gini index is \(G = 2\cdot\frac{1}{6} = \frac{1}{3}\).</span></li>
+        </ul>
+              <p class="ex-link"><a href="tema-11-vidutine-reiksme.html#pavyzdys-1">Full example →</a></p>
+              <p class="ex-link"><a href="#metodas">How to choose the formula from the problem →</a></p>
+            </div>
+          </li>
+          <li id="req-11-6"><p class="req-text">When calculating the consumers’ and producers’ surplus, first find the equilibrium quantity \(x_e\) and the equilibrium price \(p_e\) from the equation \(d(x) = s(x)\). The quantity \(x_e\) is the upper limit of integration, and the price \(p_e\) is subtracted under the integral: \(CS = \int_0^{x_e} \big(d(x) - p_e\big)\, dx\), \(PS = \int_0^{x_e} \big(p_e - s(x)\big)\, dx\).</p>
             <div class="req-ex"><p class="req-ex-h">Example</p>
 <p>Demand \(p = 100 - 2x\), supply \(p = 20 + 2x\); \(x\) is the quantity in thousands of pairs.</p>
 <div class="vs">
@@ -614,7 +697,7 @@
               <p class="ex-link"><a href="tema-11-vartotoju-ir-gamintoju-pervirsis.html#pavyzdys-1">Full example →</a></p>
             </div>
           </li>
-          <li id="req-11-5"><p class="req-text">Distinguish when to use a derivative, an indefinite integral or a definite integral. A derivative – when a marginal value or a rate of change has to be obtained from a function. An indefinite integral – when the function itself has to be recovered from a marginal value or a rate of change. A definite integral – when a change, an accumulated amount or an average value over a given interval is needed.</p>
+          <li id="req-11-7"><p class="req-text">Distinguish when to use a derivative, an indefinite integral or a definite integral. A derivative – when a marginal value or a rate of change has to be obtained from a function. An indefinite integral – when the function itself has to be recovered from a marginal value or a rate of change. A definite integral – when a change, an accumulated amount or an average value over a given interval is needed.</p>
             <div class="req-ex"><p class="req-ex-h">Example</p>
 <p>The marginal revenue is \(MR(x) = 60 - 0.04x\) euros per kettle.</p>
 <ul class="dodont">
